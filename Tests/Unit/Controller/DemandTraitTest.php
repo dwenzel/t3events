@@ -334,4 +334,60 @@ class DemandTraitTest extends UnitTestCase
 
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
+
+    public static function protectedPropertiesDataProvider(): array
+    {
+        return [
+            'storagePages' => ['storagePages', '1,2,3'],
+            'storagePages lower case' => ['storagepages', '1,2,3'],
+            'limit' => ['limit', 100000],
+            'limit upper case' => ['LIMIT', 100000],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider protectedPropertiesDataProvider
+     */
+    public function overwriteDemandObjectDoesNotChangeStoragePagesAndLimitOfEventDemand(string $key, mixed $value): void
+    {
+        $demand = new EventDemand();
+        $demand->setStoragePages('7');
+        $demand->setLimit(10);
+
+        $this->subject->overwriteDemandObject($demand, [$key => $value]);
+
+        self::assertSame('7', $demand->getStoragePages());
+        self::assertSame(10, $demand->getLimit());
+    }
+
+    /**
+     * @test
+     * @dataProvider protectedPropertiesDataProvider
+     */
+    public function overwriteDemandObjectDoesNotChangeStoragePagesAndLimitOfPerformanceDemand(string $key, mixed $value): void
+    {
+        $demand = new PerformanceDemand();
+        $demand->setStoragePages('7');
+        $demand->setLimit(10);
+
+        $this->subject->overwriteDemandObject($demand, [$key => $value]);
+
+        self::assertSame('7', $demand->getStoragePages());
+        self::assertSame(10, $demand->getLimit());
+    }
+
+    /**
+     * @test
+     */
+    public function overwriteDemandObjectStillSetsOtherSettableProperties(): void
+    {
+        $demand = new EventDemand();
+
+        $this->subject->overwriteDemandObject($demand, ['offset' => 20, 'storagePages' => '1', 'limit' => 5]);
+
+        self::assertSame(20, $demand->getOffset());
+        self::assertNull($demand->getStoragePages());
+        self::assertSame(100, $demand->getLimit());
+    }
 }
