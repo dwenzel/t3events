@@ -53,11 +53,20 @@ trait DemandTrait
         $timeZone = new \DateTimeZone(date_default_timezone_get());
 
         foreach ($overwriteDemand as $propertyName => $propertyValue) {
-            if (empty($propertyValue)) {
+            if (empty($propertyValue) || $this->isProtectedDemandProperty((string)$propertyName)) {
                 continue;
             }
             $this->overwriteProperty($demand, $overwriteDemand, $propertyName, $propertyValue, $timeZone);
         }
+    }
+
+    /**
+     * Properties which must not be changed by request arguments:
+     * the storage pages and the limit are set by the plugin configuration only.
+     */
+    protected function isProtectedDemandProperty(string $propertyName): bool
+    {
+        return in_array(strtolower($propertyName), ['storagepages', 'limit'], true);
     }
 
     /**
