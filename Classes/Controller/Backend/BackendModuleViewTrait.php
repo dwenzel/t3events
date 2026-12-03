@@ -56,8 +56,8 @@ trait BackendModuleViewTrait
      */
     protected function hasPageAccess(int $pageId): bool
     {
-        $backendUser = $GLOBALS['BE_USER'] ?? null;
-        if (!$backendUser instanceof BackendUserAuthentication) {
+        $backendUser = $this->getBackendUser();
+        if ($backendUser === null) {
             return false;
         }
 
@@ -65,6 +65,17 @@ trait BackendModuleViewTrait
             $pageId,
             $backendUser->getPagePermsClause(Permission::PAGE_SHOW)
         ) !== false;
+    }
+
+    /**
+     * The backend user is only available as global variable; there is no
+     * request attribute for it.
+     */
+    protected function getBackendUser(): ?BackendUserAuthentication
+    {
+        $backendUser = $GLOBALS['BE_USER'] ?? null;
+
+        return $backendUser instanceof BackendUserAuthentication ? $backendUser : null;
     }
 
     /**

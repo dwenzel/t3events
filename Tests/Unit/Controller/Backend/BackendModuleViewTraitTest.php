@@ -8,6 +8,7 @@ use DWenzel\T3events\Controller\Backend\BackendModuleViewTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 
 class BackendModuleViewTraitTest extends TestCase
@@ -75,16 +76,37 @@ class BackendModuleViewTraitTest extends TestCase
     public function hasPageAccessReturnsFalseWithoutBackendUser(): void
     {
         unset($GLOBALS['BE_USER']);
-        $configurationManager = $this->createMock(ConfigurationManagerInterface::class);
-        $subject = new class ($configurationManager) {
+
+        self::assertFalse($this->createAccessCheckSubject()->hasPageAccess(3));
+    }
+
+    #[Test]
+    public function getBackendUserReturnsBackendUserOfGlobals(): void
+    {
+        $backendUser = $this->createMock(BackendUserAuthentication::class);
+        $GLOBALS['BE_USER'] = $backendUser;
+
+        self::assertSame($backendUser, $this->createAccessCheckSubject()->getBackendUser());
+    }
+
+    #[Test]
+    public function getBackendUserReturnsNullForInvalidGlobal(): void
+    {
+        $GLOBALS['BE_USER'] = new \stdClass();
+
+        self::assertNull($this->createAccessCheckSubject()->getBackendUser());
+    }
+
+    private function createAccessCheckSubject(): object
+    {
+        return new class ($this->createMock(ConfigurationManagerInterface::class)) {
             use BackendModuleViewTrait {
                 hasPageAccess as public;
+                getBackendUser as public;
             }
 
             public function __construct(protected ConfigurationManagerInterface $configurationManager) {}
         };
-
-        self::assertFalse($subject->hasPageAccess(3));
     }
 
     /**
