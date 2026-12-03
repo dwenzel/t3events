@@ -10,6 +10,10 @@ use DWenzel\T3events\Domain\Model\Dto\EventDemand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Context\UserAspect;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 
 class BackendModuleViewTraitTest extends TestCase
@@ -17,6 +21,7 @@ class BackendModuleViewTraitTest extends TestCase
     protected function tearDown(): void
     {
         unset($GLOBALS['BE_USER']);
+        GeneralUtility::purgeInstances();
         parent::tearDown();
     }
 
@@ -90,17 +95,63 @@ class BackendModuleViewTraitTest extends TestCase
     public function accessChecksFailWithoutBackendUser(): void
     {
         unset($GLOBALS['BE_USER']);
-        $subject = new class ($this->createMock(ConfigurationManagerInterface::class)) {
+        $subject = $this->createAccessCheckSubject();
+
+        self::assertFalse($subject->hasPageAccess(3));
+        self::assertFalse($subject->isAdminUser());
+    }
+
+    #[Test]
+    public function getBackendUserReturnsBackendUserOfGlobals(): void
+    {
+        $backendUser = $this->createMock(BackendUserAuthentication::class);
+        $GLOBALS['BE_USER'] = $backendUser;
+
+        self::assertSame($backendUser, $this->createAccessCheckSubject()->getBackendUser());
+    }
+
+    #[Test]
+    public function getBackendUserReturnsNullForInvalidGlobal(): void
+    {
+        $GLOBALS['BE_USER'] = new \stdClass();
+
+        self::assertNull($this->createAccessCheckSubject()->getBackendUser());
+    }
+
+    /**
+     * @return array<string, array{bool}>
+     */
+    public static function adminDataProvider(): array
+    {
+        return [
+            'admin' => [true],
+            'editor' => [false],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('adminDataProvider')]
+    public function isAdminUserReadsBackendUserAspect(bool $isAdmin): void
+    {
+        $backendUser = $this->createMock(BackendUserAuthentication::class);
+        $backendUser->method('isAdmin')->willReturn($isAdmin);
+        $context = GeneralUtility::makeInstance(Context::class);
+        $context->setAspect('backend.user', new UserAspect($backendUser));
+
+        self::assertSame($isAdmin, $this->createAccessCheckSubject()->isAdminUser());
+    }
+
+    private function createAccessCheckSubject(): object
+    {
+        return new class ($this->createMock(ConfigurationManagerInterface::class)) {
             use BackendModuleViewTrait {
                 hasPageAccess as public;
                 isAdminUser as public;
+                getBackendUser as public;
             }
 
             public function __construct(protected ConfigurationManagerInterface $configurationManager) {}
         };
-
-        self::assertFalse($subject->hasPageAccess(3));
-        self::assertFalse($subject->isAdminUser());
     }
 
     /**
