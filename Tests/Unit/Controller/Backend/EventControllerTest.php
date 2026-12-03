@@ -89,10 +89,11 @@ class EventControllerTest extends UnitTestCase
         $mockResponse = $this->getMockBuilder(ResponseInterface::class)->getMockForAbstractClass();
         $this->subject = $this->getAccessibleMock(
             EventController::class,
-            ['emitSignal', 'getFilterOptions', 'overwriteDemandObject', 'addFlashMessage', 'translate', 'callStatic', 'renderWithModuleTemplate'],
+            ['emitSignal', 'getFilterOptions', 'overwriteDemandObject', 'addFlashMessage', 'translate', 'callStatic', 'renderWithModuleTemplate', 'hasPageAccess'],
             [], '', false
         );
         $this->subject->method('renderWithModuleTemplate')->willReturn($mockResponse);
+        $this->subject->method('hasPageAccess')->willReturn(true);
         $this->view = $this->getMockForAbstractClass(
             ViewInterface::class
         );
@@ -228,6 +229,20 @@ class EventControllerTest extends UnitTestCase
         $this->subject->_get('eventRepository')->expects($this->once())
             ->method('findDemanded')
             ->with($this->eventDemand);
+
+        $this->subject->listAction();
+    }
+
+    #[Test]
+    public function listActionSetsStoragePagesOnDemand()
+    {
+        $this->configurationManager->method('getConfiguration')
+            ->willReturn(['persistence' => ['storagePid' => '3,5']]);
+        $this->eventDemandFactory->method('createFromSettings')
+            ->willReturn($this->eventDemand);
+        $this->eventDemand->expects($this->once())
+            ->method('setStoragePages')
+            ->with('3,5');
 
         $this->subject->listAction();
     }

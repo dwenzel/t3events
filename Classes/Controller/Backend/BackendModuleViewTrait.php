@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace DWenzel\T3events\Controller\Backend;
 
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
+use TYPO3\CMS\Backend\Utility\BackendUtility;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Type\Bitmask\Permission;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Fluid\View\TemplatePaths;
@@ -25,7 +28,8 @@ trait BackendModuleViewTrait
      * Storage pages of the module as comma separated list: the page selected
      * in the page tree and its subpages (module.tx_t3events.persistence.recursive),
      * or the storagePid configured in TypoScript.
-     * Returns an empty string if no page is selected and none is configured.
+     * Only pages the backend user has access to are returned (see hasPageAccess()).
+     * Returns an empty string if no accessible page is selected or configured.
      */
     protected function getStoragePages(): string
     {
@@ -37,11 +41,30 @@ trait BackendModuleViewTrait
             return '';
         }
         $storagePages = array_filter(
-            GeneralUtility::intExplode(',', (string)$storagePid, true),
-            static fn(int $pid): bool => $pid > 0
+            array_unique(GeneralUtility::intExplode(',', (string)$storagePid, true)),
+            fn(int $pid): bool => $pid > 0 && $this->hasPageAccess($pid)
         );
 
         return implode(',', $storagePages);
+    }
+
+    /**
+     * Whether the current backend user may show the page: it must be inside
+     * the user's web mounts and readable (Permission::PAGE_SHOW).
+     * The page id comes from the request ('id') or from TypoScript and must
+     * not be trusted.
+     */
+    protected function hasPageAccess(int $pageId): bool
+    {
+        $backendUser = $GLOBALS['BE_USER'] ?? null;
+        if (!$backendUser instanceof BackendUserAuthentication) {
+            return false;
+        }
+
+        return BackendUtility::readPageAccess(
+            $pageId,
+            $backendUser->getPagePermsClause(Permission::PAGE_SHOW)
+        ) !== false;
     }
 
     /**
