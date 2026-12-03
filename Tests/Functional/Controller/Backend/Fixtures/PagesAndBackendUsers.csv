@@ -5,6 +5,8 @@
 ,3,2,"Subpage, readable",254,1,0,31,0,1
 ,4,2,"Subpage, not readable",254,1,0,31,0,0
 ,5,1,"Folder outside the web mount",254,1,0,31,0,1
+,6,3,"Subpage of a subpage, readable",254,1,0,31,0,1
+,7,5,"Subpage outside the web mount, readable",254,1,0,31,0,1
 "be_users"
 ,"uid","pid","username","admin","db_mountpoints","options"
 ,1,0,"admin",1,"",0
