@@ -8,6 +8,7 @@ use DWenzel\T3events\Domain\Model\Dto\AbstractDemand;
 use DWenzel\T3events\Domain\Model\Dto\DemandInterface;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Type\Bitmask\Permission;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
@@ -73,8 +74,8 @@ trait PageAccessTrait
      */
     protected function hasPageAccess(int $pageId): bool
     {
-        $backendUser = $GLOBALS['BE_USER'] ?? null;
-        if (!$backendUser instanceof BackendUserAuthentication) {
+        $backendUser = $this->getBackendUser();
+        if ($backendUser === null) {
             return false;
         }
 
@@ -86,8 +87,18 @@ trait PageAccessTrait
 
     protected function isAdminUser(): bool
     {
+        return (bool)GeneralUtility::makeInstance(Context::class)
+            ->getPropertyFromAspect('backend.user', 'isAdmin', false);
+    }
+
+    /**
+     * The backend user is only available as global variable; there is no
+     * request attribute for it.
+     */
+    protected function getBackendUser(): ?BackendUserAuthentication
+    {
         $backendUser = $GLOBALS['BE_USER'] ?? null;
 
-        return $backendUser instanceof BackendUserAuthentication && $backendUser->isAdmin();
+        return $backendUser instanceof BackendUserAuthentication ? $backendUser : null;
     }
 }
