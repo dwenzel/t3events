@@ -16,6 +16,7 @@ use DWenzel\T3events\Utility\SettingsInterface as SI;
 use DWenzel\T3events\Utility\SettingsUtility;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 
 /**
@@ -67,8 +68,19 @@ class ScheduleController extends PerformanceController
 
         $this->overwriteDemandObject($demand, $overwriteDemand);
 
+        if ($this->restrictDemandToAccessiblePages($demand)) {
+            $performances = $this->performanceRepository->findDemanded($demand);
+        } else {
+            $performances = [];
+            $this->addFlashMessage(
+                $this->translate('message.noPageAccess.text'),
+                $this->translate('message.noPageAccess.title'),
+                ContextualFeedbackSeverity::INFO
+            );
+        }
+
         $templateVariables = [
-            'performances' => $this->performanceRepository->findDemanded($demand),
+            'performances' => $performances,
             SI::OVERWRITE_DEMAND => $overwriteDemand,
             'demand' => $demand,
             SI::SETTINGS => $this->settings,
