@@ -30,14 +30,14 @@ class BackendUtility
      *
      * @var array<string, string>
      */
-    public array $removedFieldsInEventQuickMenuView = ['sDEF' => 'settings.cache.makeNonCacheable', 'constraints' => 'settings.statuses,settings.excludeSelectedStatuses,settings.respectEndDate,legend,settings.period,settings.periodType,settings.periodStart,settings.periodDuration,settings.periodStartDate, settings.periodEndDate', 'pages' => 'settings.detailPid,settings.backPid', 'template' => 'settings.hideIfEmptyResult'];
+    public array $removedFieldsInEventQuickMenuView = ['sDEF' => 'settings.cache.makeNonCacheable', 'constraints' => 'settings.statuses,settings.excludeSelectedStatuses,settings.respectEndDate,legend,settings.period,settings.periodType,settings.periodStart,settings.periodDuration,settings.periodStartDate, settings.periodEndDate', 'pages' => 'settings.detailPid', 'template' => 'settings.hideIfEmptyResult'];
 
     /**
      * Fields which are removed in performance quick menu view
      *
      * @var array<string, string>
      */
-    public array $removedFieldsInPerformanceQuickMenuView = ['sDEF' => 'settings.cache.makeNonCacheable', 'constraints' => 'settings.statuses,settings.excludeSelectedStatuses,settings.respectEndDate,legend,settings.period,settings.periodType,settings.periodStart,settings.periodDuration,settings.periodStartDate, settings.periodEndDate', 'pages' => 'settings.detailPid,settings.backPid', 'template' => 'settings.hideIfEmptyResult'];
+    public array $removedFieldsInPerformanceQuickMenuView = ['sDEF' => 'settings.cache.makeNonCacheable', 'constraints' => 'settings.statuses,settings.excludeSelectedStatuses,settings.respectEndDate,legend,settings.period,settings.periodType,settings.periodStart,settings.periodDuration,settings.periodStartDate, settings.periodEndDate', 'pages' => 'settings.detailPid', 'template' => 'settings.hideIfEmptyResult'];
 
     /** @var array<string, string> */
     public array $removedFieldsInEventDetailView = ['sDEF' => 'settings.sortBy,settings.sortDirection,settings.order,settings.maxItems', 'constraints' => 'settings.statuses,settings.excludeSelectedStatuses,settings.respectEndDate,legend,settings.period,settings.periodType,settings.periodStart,settings.periodDuration,

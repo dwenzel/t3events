@@ -37,7 +37,7 @@ class AbstractDemand extends AbstractEntity implements DemandInterface
     /**
      * @var int|null A Limit for the demand
      */
-    protected ?int $limit = 100;
+    protected ?int $limit = 1000;
 
     /**
      * @var int|null An offset
@@ -82,9 +82,9 @@ class AbstractDemand extends AbstractEntity implements DemandInterface
     /**
      * Sets the limit
      *
-     * @param int|null $limit A limit for the demand. Only values > 0 are allowed. Default 100
+     * @param int|null $limit A limit for the demand. Only values > 0 are allowed. Default 1000
      */
-    public function setLimit(?int $limit = 100): void
+    public function setLimit(?int $limit = 1000): void
     {
         if ($limit !== null && $limit > 0) {
             $this->limit = $limit;

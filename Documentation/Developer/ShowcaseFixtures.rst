@@ -133,7 +133,7 @@ settings in the plugin form:
 - tab *Configuration*, sheet "Settings": order, maximum number of items,
   option "Don't cache plugin contents"
 - sheet "Constraints": period, end date handling, event types, statuses
-- sheet "Pages": detail page, list page, back page
+- sheet "Pages": detail page, list page
 
 The command stores the storage folder in the field *Record storage page* of
 each content element. The plugin form does not show this field in 4.0; on

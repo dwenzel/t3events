@@ -57,7 +57,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
      */
     public function getLimitReturnsInitialValueForInteger()
     {
-        $this->assertSame(100, $this->fixture->getLimit());
+        $this->assertSame(1000, $this->fixture->getLimit());
     }
 
     /**
@@ -91,7 +91,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
     {
         $this->fixture->setLimit(-1);
         $this->assertSame(
-            100,
+            1000,
             $this->fixture->getLimit()
         );
     }

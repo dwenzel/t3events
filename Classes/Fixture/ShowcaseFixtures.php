@@ -380,7 +380,7 @@ class ShowcaseFixtures
                 't3events_eventlist',
                 'Event detail',
                 'Event list plugin on the detail page: renders the event selected in an event or performance list.',
-                ['pages' => ['settings.listPid' => 'NEWupcomingPage', 'settings.backPid' => 'NEWupcomingPage']]
+                ['pages' => ['settings.listPid' => 'NEWupcomingPage']]
             ),
         ];
     }
