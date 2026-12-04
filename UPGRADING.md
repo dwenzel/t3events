@@ -225,13 +225,9 @@ TYPO3 v12 only loads TypoScript files with `.typoscript` or `.tsconfig` extensio
 - `Configuration/TypoScript/setup.txt` → add `setup.typoscript`
 
 The `.txt` files can be kept for v11 compatibility. Update all `@import` statements in
-consuming packages (e.g. `abda_course`) to reference `.typoscript` instead of `.txt`.
+consuming packages (extensions and site packages) to reference `.typoscript` instead of `.txt`.
 
-Affected packages in this repo:
-- `t3events`: both `constants.typoscript` and `setup.typoscript` added alongside `.txt`
-- `abda_course/Configuration/TypoScript/constants.typoscript`: updated import
-- `abda_course/Configuration/TypoScript/setup.typoscript`: updated import
-- `abda_sitepackage/.../setup.typoscript`: updated `pdfviewhelpers`, `solr`, `solrfal`, `news` imports
+In `t3events`, both `constants.typoscript` and `setup.typoscript` are added alongside `.txt`.
 
 ### Solr: `s:translate` ViewHelper removed; widget ViewHelpers removed
 
@@ -252,7 +248,7 @@ in EXT:solr v12. Replace with the standard Fluid `f:translate` and add `extensio
 Widget-based ViewHelpers (`s:widget.frequentlySearched`) were also removed.
 Replace with their non-widget equivalents (`s:frequentlySearched`).
 
-Affected templates in `abda_sitepackage/Resources/Private/Base/Extensions/Solr/` and `SolrMeta/`:
+Check overridden Solr templates in site packages, e.g.:
 - `Partials/Search/Form.html`
 - `Partials/Search/FrequentlySearched.html`
 - `Templates/Search/Results.html`

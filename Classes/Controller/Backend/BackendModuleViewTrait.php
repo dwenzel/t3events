@@ -11,8 +11,8 @@ use TYPO3\CMS\Fluid\View\TemplatePaths;
 
 /**
  * Patches the BackendViewFactory view inside a ModuleTemplate with the template paths
- * configured under module.tx_t3events.view in TypoScript, so that extension overlays
- * (e.g. EXT:abda_course) are picked up by the v12 renderResponse() rendering path.
+ * configured under module.tx_t3events.view in TypoScript, so that template overlays
+ * of other extensions are picked up by the v12 renderResponse() rendering path.
  *
  * BackendViewFactory only knows about typo3/cms-backend and the primary extension package.
  * This trait reads the full view path configuration from the ConfigurationManager and appends
