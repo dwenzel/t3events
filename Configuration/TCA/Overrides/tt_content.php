@@ -9,14 +9,20 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 ExtensionUtility::registerPlugin(
     't3events',
     'Events',
-    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:plugin.combined.title',
+    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.combined.title',
+    'ext-t3events-main',
+    'plugins',
+    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.combined.description',
 );
 
 // Register dedicated plugins (replaces switchableControllerActions, removed in TYPO3 v12)
 ExtensionUtility::registerPlugin(
     't3events',
     'EventList',
-    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:plugin.eventlist.title',
+    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.eventlist.title',
+    'ext-t3events-event',
+    'plugins',
+    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.eventlist.description',
 );
 ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 't3events_eventlist', 'after:subheader');
 ExtensionManagementUtility::addPiFlexFormValue(
@@ -28,7 +34,10 @@ ExtensionManagementUtility::addPiFlexFormValue(
 ExtensionUtility::registerPlugin(
     't3events',
     'PerformanceList',
-    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:plugin.performancelist.title',
+    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.performancelist.title',
+    'ext-t3events-performance',
+    'plugins',
+    'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.performancelist.description',
 );
 ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 't3events_performancelist', 'after:subheader');
 ExtensionManagementUtility::addPiFlexFormValue(

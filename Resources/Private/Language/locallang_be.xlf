@@ -80,6 +80,9 @@
               <trans-unit id="plugin.combined.title"><source>Events</source></trans-unit>
               <trans-unit id="plugin.eventlist.title"><source>Event list</source></trans-unit>
               <trans-unit id="plugin.performancelist.title"><source>Performance list</source></trans-unit>
+              <trans-unit id="plugin.combined.description"><source>Former combined plugin without settings; use "Event list" or "Performance list".</source></trans-unit>
+              <trans-unit id="plugin.eventlist.description"><source>List of events with their dates, and the detail view of an event.</source></trans-unit>
+              <trans-unit id="plugin.performancelist.description"><source>List of single dates (performances), one entry per date.</source></trans-unit>
 
         </body>
 	</file>
