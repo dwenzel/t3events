@@ -55,9 +55,10 @@ Changes in 4.0
 *   Records can only be stored in folders by default. To keep records on
     standard pages, turn on the extension setting
     ``allowRecordsOnStandardPages`` (see :ref:`installation`).
-*   The plugin form has no field *Record storage page*; set the storage
-    folder in TypoScript (see :ref:`plugin-storage`). Values stored in
-    existing content elements are still used.
+*   The field *Record storage page* is in the tab *Configuration* of the
+    plugin form (earlier 4.0 versions did not show it; stored values were
+    used nevertheless). Alternatively set the storage folder in TypoScript (see
+    :ref:`plugin-storage`).
 *   Signals and slots were replaced by PSR-14 events (see
     :ref:`developer-events`).
 *   New: manual sorting, readable URLs, the option to render list plugins

@@ -157,9 +157,9 @@ Storage folder
 
 *   ``plugin.tx_t3events.persistence.storagePid`` (constant of the same
     name), optionally with ``plugin.tx_t3events.persistence.recursive``;
-*   the field *Record storage page* (``tt_content.pages``) of the content
-    element, if it has a value. The plugin form does not contain this field
-    in 4.0, but values stored by earlier versions are still used;
+*   the field *Record storage page* (``tt_content.pages``) and its
+    *Recursive* level (``tt_content.recursive``) in the tab *Configuration*
+    of the content element, if it has a value;
 *   the setting ``storagePages`` (see above), which takes precedence.
 
 **Performance lists** ignore the storage folder by default and select

@@ -70,8 +70,9 @@ First setup
 
         plugin.tx_t3events.persistence.storagePid = 42
 
-    The plugin form has no field *Record storage page*, so the storage folder
-    comes from TypoScript (see :ref:`plugin-storage`).
+    Alternatively select the folder in the field *Record storage page* of
+    each plugin (tab *Configuration*), which takes precedence (see
+    :ref:`plugin-storage`).
 
 #.  **Create the pages**: a list page and a detail page. Insert the plugin
     *Event list* on both. On the list page, select the detail page in the

@@ -46,4 +46,32 @@ class PluginRegistrationTest extends FunctionalTestCase
         self::assertStringStartsWith('LLL:EXT:t3events/', (string)($item['description'] ?? ''));
         self::assertSame($icon, $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes'][$cType] ?? null);
     }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function listPluginDataProvider(): array
+    {
+        return [
+            'event list' => ['t3events_eventlist'],
+            'performance list' => ['t3events_performancelist'],
+        ];
+    }
+
+    /**
+     * Field "Record storage page" (tt_content.pages) and its recursion level.
+     */
+    #[Test]
+    #[DataProvider('listPluginDataProvider')]
+    public function pluginFormContainsRecordStoragePage(string $cType): void
+    {
+        $fields = array_map(
+            static fn(string $item): string => trim(explode(';', $item)[0]),
+            explode(',', (string)$GLOBALS['TCA']['tt_content']['types'][$cType]['showitem'])
+        );
+
+        self::assertContains('pages', $fields);
+        self::assertContains('recursive', $fields);
+    }
 }
+

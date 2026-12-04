@@ -24,7 +24,8 @@ ExtensionUtility::registerPlugin(
     'plugins',
     'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.eventlist.description',
 );
-ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 't3events_eventlist', 'after:subheader');
+// Record storage page (tt_content.pages) and recursion level: used by Extbase as storage of the plugin
+ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,pages,recursive,', 't3events_eventlist', 'after:subheader');
 ExtensionManagementUtility::addPiFlexFormValue(
     '*',
     'FILE:EXT:t3events/Configuration/FlexForms/flexform_eventlist.xml',
@@ -39,7 +40,8 @@ ExtensionUtility::registerPlugin(
     'plugins',
     'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.performancelist.description',
 );
-ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 't3events_performancelist', 'after:subheader');
+// Record storage page (tt_content.pages) and recursion level: used by Extbase as storage of the plugin
+ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,pages,recursive,', 't3events_performancelist', 'after:subheader');
 ExtensionManagementUtility::addPiFlexFormValue(
     '*',
     'FILE:EXT:t3events/Configuration/FlexForms/flexform_eventlist.xml',
