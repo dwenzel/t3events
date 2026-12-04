@@ -199,4 +199,32 @@ class SettingsUtilityTraitTest extends UnitTestCase
             $this->fixture->mergeSettings()
         );
     }
+
+    /**
+     * @test
+     */
+    public function mergeSettingsDoesNotReplaceActionSettingsByEmptyValues()
+    {
+        $this->inject($this->fixture, 'actionMethodName', 'listAction');
+        $this->inject($this->fixture, SI::SETTINGS, [
+            'performance' => [
+                'list' => ['order' => 'date|asc', 'maxItems' => '10', 'nested' => ['a' => 'x']],
+            ],
+            'order' => '',
+            'maxItems' => '0',
+            'nested' => ['a' => ''],
+            'other' => '',
+        ]);
+        $this->mockSettingsUtility(['getControllerKey'])
+            ->method('getControllerKey')
+            ->willReturn('performance');
+
+        $settings = $this->fixture->mergeSettings();
+
+        $this->assertSame('date|asc', $settings['order']);
+        // "0" is a value
+        $this->assertSame('0', $settings['maxItems']);
+        $this->assertSame('x', $settings['nested']['a']);
+        $this->assertArrayNotHasKey('other', $settings);
+    }
 }

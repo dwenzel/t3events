@@ -80,10 +80,11 @@ class EventController extends ActionController
         $events = $this->eventRepository->findDemanded($demand);
 
         /** @var QueryResultInterface<int, Event> $events */
-        if (
-            !$events->count()
-            && !($this->settings['hideIfEmptyResult'] ?? false)
-        ) {
+        if (!$events->count() && (bool)($this->settings['hideIfEmptyResult'] ?? false)) {
+            // option "Hide plugin content if empty result"
+            return $this->htmlResponse('');
+        }
+        if (!$events->count()) {
             $this->addFlashMessage(
                 $this->translate('tx_t3events.noEventsForSelectionMessage'),
                 $this->translate('tx_t3events.noEventsForSelectionTitle'),

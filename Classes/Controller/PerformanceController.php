@@ -92,6 +92,10 @@ class PerformanceController
         $demand = $this->performanceDemandFactory->createFromSettings($this->settings);
         $this->overwriteDemandObject($demand, $overwriteDemand);
         $performances = $this->performanceRepository->findDemanded($demand);
+        if (!$performances->count() && (bool)($this->settings['hideIfEmptyResult'] ?? false)) {
+            // option "Hide plugin content if empty result"
+            return $this->htmlResponse('');
+        }
 
         /** @var \TYPO3\CMS\Extbase\Persistence\QueryResultInterface<int, \TYPO3\CMS\Extbase\DomainObject\DomainObjectInterface> $performances */
         /** @var PerformanceListActionEvent $event */
