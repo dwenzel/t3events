@@ -129,6 +129,10 @@ plugin.tx_t3events {
                 #sortBy = date
                 #sortDirection = asc
                 order = date|asc,begin|asc
+
+                # page browser, off by default (performance lists showed all entries before)
+                paginate = 0
+                itemsPerPage = 10
             }
 
             quickMenu {

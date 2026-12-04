@@ -48,7 +48,9 @@ routeEnhancers:
         _controller: 'Performance::show'
         _arguments:
           performance: performance
-      - routePath: '/page-{page}'
+      # not '/page-{page}': the route enhancers apply to all pages, and the
+      # path of the event list would match first
+      - routePath: '/performance-page-{page}'
         _controller: 'Performance::list'
         _arguments:
           page: currentPage

@@ -21,8 +21,10 @@ URLs:
        ``/events/detail/jazz-evening``
    * - Performance detail
      - ``/<detail page>/performance-<uid>``
-   * - Further pages of a paginated list
+   * - Further pages of a paginated event list
      - ``/<list page>/page-2``
+   * - Further pages of a paginated performance list
+     - ``/<list page>/performance-page-2``
 
 The page parts of the URL are the slugs of your pages.
 

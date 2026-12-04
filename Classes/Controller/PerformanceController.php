@@ -16,6 +16,8 @@ namespace DWenzel\T3events\Controller;
  */
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheTag;
+use TYPO3\CMS\Core\Pagination\SimplePagination;
+use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
 use DWenzel\T3events\Domain\Model\Dto\DemandInterface;
 use DWenzel\T3events\Domain\Factory\Dto\PerformanceDemandFactory;
@@ -102,6 +104,18 @@ class PerformanceController
         // @phpstan-ignore-next-line nullsafe.neverNull (contentObject may be null at runtime; nullsafe retained)
         $event = $this->eventDispatcher->dispatch(new PerformanceListActionEvent($performances, $this->settings, $demand, $this->contentObject?->data ?? [], $overwriteDemand));
         $this->view->assignMultiple($event->toArray());
+        if (!empty($this->settings['performance']['list']['paginate'])) {
+            $itemsPerPage = (int)($this->settings['performance']['list']['itemsPerPage'] ?? 10);
+            // read from the request: the backend ScheduleController extends this action
+            $currentPage = $this->request->hasArgument('currentPage')
+                ? max(1, (int)$this->request->getArgument('currentPage'))
+                : 1;
+            $paginator = new QueryResultPaginator($performances, $currentPage, $itemsPerPage > 0 ? $itemsPerPage : 10);
+            $this->view->assignMultiple([
+                'paginator' => $paginator,
+                'pagination' => new SimplePagination($paginator),
+            ]);
+        }
         $this->addPageCacheTags(['tx_t3events_domain_model_performance']);
         return $this->htmlResponse();
     }
