@@ -346,8 +346,23 @@ is 100, also for paginated lists.
 Event lists are paginated if ``settings.event.list.paginate`` is set
 (default ``1``) with ``settings.event.list.itemsPerPage`` items per page
 (default ``5``; not set in the default TypoScript). The page number is the
-argument ``currentPage`` (with readable URLs ``/page-2``). Performance lists
-are not paginated in 4.0.
+argument ``currentPage`` (with readable URLs ``/page-2``).
+
+Performance lists are paginated if ``settings.performance.list.paginate`` is
+set (default ``0``) with ``settings.performance.list.itemsPerPage`` items per
+page (default ``10``). With readable URLs the page is
+``/performance-page-2``: the route configuration applies to all pages of the
+site, so the two lists need different paths.
+
+..  code-block:: typoscript
+
+    plugin.tx_t3events.settings.performance.list {
+        paginate = 1
+        itemsPerPage = 20
+    }
+
+The template layout ``10`` of the performance list rendered a section
+``calenderFilter`` that does not exist; it is removed.
 
 ..  _plugin-detail:
 

@@ -24,8 +24,7 @@ Known problems of 4.0 and their issues on GitHub:
             constant missing.
         -   `#154 <https://github.com/dwenzel/t3events/issues/154>`__
     *   -   Conjunction differs between the plugins; default limit 100;
-            no pagination for
-            performance lists; missing plugin icons; no field *Record
+            missing plugin icons; no field *Record
             storage page*.
         -   `#155 <https://github.com/dwenzel/t3events/issues/155>`__
     *   -   Combined plugin *Events* without settings; order of the upgrade

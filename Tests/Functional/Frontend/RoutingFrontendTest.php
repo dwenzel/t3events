@@ -146,6 +146,33 @@ class RoutingFrontendTest extends AbstractShowcaseFrontendTestCase
     }
 
     /**
+     * Performance list (by date: Workshop1, Theatre, Workshop2, Jazz, Workshop3).
+     */
+    #[Test]
+    public function performanceListPaginationUsesReadablePageUrls(): void
+    {
+        $this->addShowcaseTypoScript(
+            'plugin.tx_t3events.settings.performance.list.paginate = 1' . LF
+            . 'plugin.tx_t3events.settings.performance.list.itemsPerPage = 2'
+        );
+        $firstPage = $this->request(self::SHOWCASE_URL . 'performances');
+        $pageLinks = $this->xpath($firstPage)->query('//a[@href="/t3events-showcase/performances/performance-page-3"]');
+
+        $thirdPage = $this->request(self::SHOWCASE_URL . 'performances/performance-page-3');
+
+        self::assertGreaterThan(0, $pageLinks->length);
+        self::assertSame(
+            $this->uidsOf(self::PERFORMANCE_TABLE, ['NEWperfWorkshop1', 'NEWperfTheatre']),
+            $this->attributeValues($firstPage, 'data-t3events-performance')
+        );
+        self::assertSame(200, $thirdPage->getStatusCode());
+        self::assertSame(
+            $this->uidsOf(self::PERFORMANCE_TABLE, ['NEWperfWorkshop3']),
+            $this->attributeValues($thirdPage, 'data-t3events-performance')
+        );
+    }
+
+    /**
      * Adds TypoScript setup to the extension template of the showcase root page,
      * after the static TypoScript of t3events.
      */
