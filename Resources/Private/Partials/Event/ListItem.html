@@ -2,7 +2,7 @@
 
 <div class="eventWrap" data-t3events-event="{event.uid}">
 	<div class="eventImg">
-		<f:link.action action="show" arguments="{event: event}" pageUid="{settings.detailPid}">
+		<f:link.action action="show" controller="Event" pluginName="EventList" arguments="{event: event}" pageUid="{settings.detailPid}">
 			<f:if condition="{event.images}">
 				<f:then>
 					<f:for each="{event.images}" as="image">
@@ -22,7 +22,7 @@
 		</f:link.action>
 	</div>
 	<div class="eventDescription">
-		<f:link.action action="show" arguments="{event: event}" pageUid="{settings.detailPid}"
+		<f:link.action action="show" controller="Event" pluginName="EventList" arguments="{event: event}" pageUid="{settings.detailPid}"
 			class="buttonTicket blueGradient">
 			<ts:event.performances event="{event}" type="crucialStatus"
 				class="ticketSignal" tagName="span" classChildren="status" />
@@ -31,7 +31,7 @@
 		</f:link.action>
 		<f:if condition="{event.headline} || {event.title}">
 		<h2 class="eventHeader">
-			<f:link.action action="show" arguments="{event: event}" pageUid="{settings.detailPid}">
+			<f:link.action action="show" controller="Event" pluginName="EventList" arguments="{event: event}" pageUid="{settings.detailPid}">
 				{f:if(condition: event.headline, then: event.headline, else: event.title)}
 			</f:link.action>
 		</h2>
@@ -39,7 +39,7 @@
 
 
 		<p class="eventSubtitle">
-			<f:link.action action="show" arguments="{event: event}" pageUid="{settings.detailPid}">
+			<f:link.action action="show" controller="Event" pluginName="EventList" arguments="{event: event}" pageUid="{settings.detailPid}">
 				{event.subtitle}
 			</f:link.action>
 		</p>

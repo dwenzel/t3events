@@ -1,0 +1,50 @@
+<f:comment>
+	Filter and sort form of the plugins "Event list with filter" and
+	"Performance list with filter". Sent with GET to the current page; the
+	field names use the argument namespace of the plugin (pluginNamespace).
+	Arguments: pluginNamespace, filterOptions, overwriteDemand, data, sortOptions
+</f:comment>
+<f:variable name="id" value="tx-t3events-filter-{data.uid}" />
+<form method="get" action="{f:uri.page()}" class="tx-t3events-filter" id="{id}" data-t3events-filter-form="1">
+	<fieldset>
+		<legend><f:translate key="tx_t3events.filter.legend" /></legend>
+
+		<label for="{id}-search"><f:translate key="tx_t3events.extendedSearchForm.searchTerm" /></label>
+		<input type="search" id="{id}-search" name="{pluginNamespace}[overwriteDemand][search][subject]"
+			value="{overwriteDemand.search.subject}"
+			placeholder="{f:translate(key: 'tx_t3events.extendedSearchForm.placeholder.searchTerm')}" />
+
+		<f:render section="select" arguments="{id: '{id}-genre', name: '{pluginNamespace}[overwriteDemand][genre]', label: 'tx_t3events.filter.genre', all: 'tx_t3events.allGenres', options: filterOptions.genres, selected: overwriteDemand.genre}" />
+		<f:render section="select" arguments="{id: '{id}-venue', name: '{pluginNamespace}[overwriteDemand][venue]', label: 'tx_t3events.filter.venue', all: 'tx_t3events.allVenues', options: filterOptions.venues, selected: overwriteDemand.venue}" />
+		<f:render section="select" arguments="{id: '{id}-event-type', name: '{pluginNamespace}[overwriteDemand][eventType]', label: 'tx_t3events.filter.eventType', all: 'tx_t3events.allEventTypes', options: filterOptions.eventTypes, selected: overwriteDemand.eventType}" />
+		<f:render section="select" arguments="{id: '{id}-category', name: '{pluginNamespace}[overwriteDemand][categories]', label: 'tx_t3events.filter.category', all: 'label.allCategories', options: filterOptions.categories, selected: overwriteDemand.categories}" />
+
+		<label for="{id}-sort-by"><f:translate key="tx_t3events.filter.sortBy" /></label>
+		<select id="{id}-sort-by" name="{pluginNamespace}[overwriteDemand][sortBy]">
+			<option value=""></option>
+			<f:for each="{sortOptions}" as="label" key="value">
+				<option value="{value}" {f:if(condition: '{overwriteDemand.sortBy} == {value}', then: 'selected')}><f:translate key="{label}" /></option>
+			</f:for>
+		</select>
+		<label for="{id}-sort-direction"><f:translate key="tx_t3events.sortDirection" /></label>
+		<select id="{id}-sort-direction" name="{pluginNamespace}[overwriteDemand][sortDirection]">
+			<option value="asc" {f:if(condition: '{overwriteDemand.sortDirection} == "asc"', then: 'selected')}><f:translate key="tx_t3events.sortDirection.asc" /></option>
+			<option value="desc" {f:if(condition: '{overwriteDemand.sortDirection} == "desc"', then: 'selected')}><f:translate key="tx_t3events.sortDirection.desc" /></option>
+		</select>
+
+		<button type="submit"><f:translate key="tx_t3events.filter.submit" /></button>
+		<a href="{f:uri.action(action: 'filterList', arguments: {resetDemand: 1})}" data-t3events-filter-reset="1"><f:translate key="button.reset" /></a>
+	</fieldset>
+</form>
+
+<f:section name="select">
+	<f:if condition="{options -> f:count()}">
+		<label for="{id}"><f:translate key="{label}" /></label>
+		<select id="{id}" name="{name}">
+			<option value=""><f:translate key="{all}" /></option>
+			<f:for each="{options}" as="option">
+				<option value="{option.uid}" {f:if(condition: '{selected} == {option.uid}', then: 'selected')}>{option.title}</option>
+			</f:for>
+		</select>
+	</f:if>
+</f:section>

@@ -66,6 +66,18 @@ abstract class AbstractShowcaseFrontendTestCase extends FunctionalTestCase
     }
 
     /**
+     * Adds TypoScript setup to the extension template of the showcase root page,
+     * after the static TypoScript of t3events.
+     */
+    protected function addShowcaseTypoScript(string $typoScript): void
+    {
+        $connection = $this->getConnectionPool()->getConnectionForTable('sys_template');
+        $pid = $this->uids['pages']['NEWshowcaseRoot'];
+        $config = (string)$connection->select(['config'], 'sys_template', ['pid' => $pid])->fetchOne();
+        $connection->update('sys_template', ['config' => $config . LF . $typoScript], ['pid' => $pid]);
+    }
+
+    /**
      * Changes options of a showcase plugin. Values (or items of comma
      * separated values) that are NEW ids of the fixtures are replaced by their uids.
      *

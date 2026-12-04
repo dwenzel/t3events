@@ -227,4 +227,21 @@ class SettingsUtilityTraitTest extends UnitTestCase
         $this->assertSame('x', $settings['nested']['a']);
         $this->assertArrayNotHasKey('other', $settings);
     }
+
+    /**
+     * The lists with filter (action filterList) use settings.<controller>.list.
+     * @test
+     */
+    public function mergeSettingsUsesListSettingsForFilterList()
+    {
+        $this->inject($this->fixture, 'actionMethodName', 'filterListAction');
+        $this->inject($this->fixture, SI::SETTINGS, [
+            'performance' => ['list' => ['order' => 'date|asc']],
+        ]);
+        $this->mockSettingsUtility(['getControllerKey'])
+            ->method('getControllerKey')
+            ->willReturn('performance');
+
+        $this->assertSame('date|asc', $this->fixture->mergeSettings()['order']);
+    }
 }

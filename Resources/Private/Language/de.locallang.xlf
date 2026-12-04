@@ -630,6 +630,34 @@
                 <source>Title</source>
                 <target>Titel</target>
             </trans-unit>
+            <trans-unit id="tx_t3events.filter.legend" approved="yes" xml:space="preserve">
+                <source>Filter</source>
+                <target>Filter</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.filter.genre" approved="yes" xml:space="preserve">
+                <source>Genre</source>
+                <target>Genre</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.filter.venue" approved="yes" xml:space="preserve">
+                <source>Venue</source>
+                <target>Spielstätte</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.filter.eventType" approved="yes" xml:space="preserve">
+                <source>Event type</source>
+                <target>Veranstaltungstyp</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.filter.category" approved="yes" xml:space="preserve">
+                <source>Category</source>
+                <target>Kategorie</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.filter.sortBy" approved="yes" xml:space="preserve">
+                <source>Sort by</source>
+                <target>Sortieren nach</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.filter.submit" approved="yes" xml:space="preserve">
+                <source>Apply</source>
+                <target>Anwenden</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

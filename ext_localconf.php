@@ -48,6 +48,24 @@ ExtensionUtility::configurePlugin(
     [],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
+// Lists with filter and sort form: not cached (USER_INT); pure lists stay cacheable
+ExtensionUtility::configurePlugin(
+    't3events',
+    'EventFilterList',
+    [EventController::class => 'filterList'],
+    [EventController::class => 'filterList'],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);
+ExtensionUtility::configurePlugin(
+    't3events',
+    'PerformanceFilterList',
+    [PerformanceController::class => 'filterList'],
+    [PerformanceController::class => 'filterList'],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);
+// The filter form uses GET: its arguments do not identify the cached page
+$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = '^tx_t3events_eventfilterlist[';
+$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = '^tx_t3events_performancefilterlist[';
 // Modify flexform fields via formEngine: Inject a data provider
 // between TcaFlexPrepare and TcaFlexProcess
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord']

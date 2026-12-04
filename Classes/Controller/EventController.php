@@ -24,6 +24,7 @@ use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use DWenzel\T3events\Domain\Factory\Dto\EventDemandFactory;
 use DWenzel\T3events\Domain\Model\Dto\SearchFactory;
 use DWenzel\T3events\Domain\Model\Event;
+use DWenzel\T3events\Domain\Repository\CategoryRepository;
 use DWenzel\T3events\Domain\Repository\EventRepository;
 use DWenzel\T3events\Domain\Repository\EventTypeRepository;
 use DWenzel\T3events\Domain\Repository\GenreRepository;
@@ -42,7 +43,7 @@ use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
  */
 class EventController extends ActionController
 {
-    use DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait,
+    use DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait, FilterListTrait,
         OverwriteDemandSessionTrait, SettingsUtilityTrait, SearchTrait, TranslateTrait;
 
     const EVENT_QUICK_MENU_ACTION = 'quickMenuAction';
@@ -112,6 +113,56 @@ class EventController extends ActionController
         $this->emitSignal(self::class, self::EVENT_LIST_ACTION, $templateVariables);
         $this->view->assignMultiple($templateVariables);
         $this->addPageCacheTags(['tx_t3events_domain_model_event']);
+        return $this->htmlResponse();
+    }
+
+    protected ?CategoryRepository $categoryRepository = null;
+
+    public function injectCategoryRepository(CategoryRepository $categoryRepository): void
+    {
+        $this->categoryRepository = $categoryRepository;
+    }
+
+    protected function getCategoryRepository(): ?CategoryRepository
+    {
+        return $this->categoryRepository;
+    }
+
+    /**
+     * Event list with filter and sort form (plugin "Event list with filter",
+     * not cached). The selection comes from the GET form and is kept in the
+     * session of the visitor for this content element.
+     *
+     * @param array<string, mixed>|null $overwriteDemand
+     */
+    public function filterListAction(?array $overwriteDemand = null, int $currentPage = 1): ResponseInterface
+    {
+        $overwriteDemand = $this->resolveOverwriteDemand($overwriteDemand);
+
+        $demand = $this->eventDemandFactory->createFromSettings($this->settings);
+        $this->overwriteDemandObject($demand, $overwriteDemand);
+        $events = $this->eventRepository->findDemanded($demand);
+
+        $itemsPerPage = (int)($this->settings['event']['list']['itemsPerPage'] ?? 5);
+        $paginator = new QueryResultPaginator($events, max(1, $currentPage), $itemsPerPage > 0 ? $itemsPerPage : 5);
+        $templateVariables = [
+            'events' => $events,
+            'demand' => $demand,
+            SI::SETTINGS => $this->settings,
+            SI::OVERWRITE_DEMAND => $overwriteDemand,
+            'filterOptions' => $this->getFilterListOptions(),
+            'pluginNamespace' => $this->getPluginNamespace(),
+            'sortOptions' => [
+                'performances.date' => 'tx_t3events.date',
+                'headline' => 'tx_t3events_domain_model_event.headline',
+            ],
+            'paginator' => $paginator,
+            'pagination' => new SimplePagination($paginator),
+            'data' => $this->getContentElementData(),
+        ];
+
+        $this->emitSignal(self::class, self::EVENT_LIST_ACTION, $templateVariables);
+        $this->view->assignMultiple($templateVariables);
         return $this->htmlResponse();
     }
 

@@ -46,7 +46,7 @@ class PerformanceController
     implements FilterableControllerInterface
 {
     use
-        DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait,
+        DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait, FilterListTrait,
         OverwriteDemandSessionTrait, SearchTrait, SessionTrait,
         SettingsUtilityTrait, TranslateTrait;
 
@@ -117,6 +117,46 @@ class PerformanceController
             ]);
         }
         $this->addPageCacheTags(['tx_t3events_domain_model_performance']);
+        return $this->htmlResponse();
+    }
+
+    protected function getCategoryRepository(): ?CategoryRepository
+    {
+        return $this->categoryRepository;
+    }
+
+    /**
+     * Performance list with filter and sort form (plugin "Performance list
+     * with filter", not cached). The selection comes from the GET form and is
+     * kept in the session of the visitor for this content element.
+     *
+     * @param array<string, mixed>|null $overwriteDemand
+     */
+    public function filterListAction(?array $overwriteDemand = null, int $currentPage = 1): ResponseInterface
+    {
+        $overwriteDemand = $this->resolveOverwriteDemand($overwriteDemand);
+
+        $demand = $this->performanceDemandFactory->createFromSettings($this->settings);
+        $this->overwriteDemandObject($demand, $overwriteDemand);
+        $performances = $this->performanceRepository->findDemanded($demand);
+
+        $itemsPerPage = (int)($this->settings['performance']['list']['itemsPerPage'] ?? 10);
+        $paginator = new QueryResultPaginator($performances, max(1, $currentPage), $itemsPerPage > 0 ? $itemsPerPage : 10);
+        $this->view->assignMultiple([
+            'performances' => $performances,
+            'demand' => $demand,
+            SI::SETTINGS => $this->settings,
+            SI::OVERWRITE_DEMAND => $overwriteDemand,
+            'filterOptions' => $this->getFilterListOptions(),
+            'pluginNamespace' => $this->getPluginNamespace(),
+            'sortOptions' => [
+                'date' => 'tx_t3events.date',
+                'event.headline' => 'tx_t3events_domain_model_event.headline',
+            ],
+            'paginator' => $paginator,
+            'pagination' => new SimplePagination($paginator),
+            'data' => $this->getContentElementData(),
+        ]);
         return $this->htmlResponse();
     }
 

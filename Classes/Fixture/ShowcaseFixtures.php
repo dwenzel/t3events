@@ -49,6 +49,8 @@ class ShowcaseFixtures
         'NEWpastPage' => ['Past events', 'past-events', false],
         'NEWconcertsPage' => ['Concerts only', 'concerts', false],
         'NEWperformancesPage' => ['Performances', 'performances', false],
+        'NEWeventFilterPage' => ['Events with filter', 'events-with-filter', false],
+        'NEWperformanceFilterPage' => ['Performances with filter', 'performances-with-filter', false],
         self::EVENT_DETAIL_PAGE => ['Event detail', 'event', true],
         self::STORAGE_FOLDER => ['Event records', 'event-records', true],
     ];
@@ -372,6 +374,34 @@ class ShowcaseFixtures
                         'settings.excludeSelectedStatuses' => '1',
                     ],
                     // the performance list links to the detail view of the event
+                    'pages' => ['settings.detailPid' => self::EVENT_DETAIL_PAGE],
+                ]
+            ),
+            'NEWcontentEventFilter' => $this->plugin(
+                'NEWeventFilterPage',
+                't3events_eventfilterlist',
+                'Events with filter',
+                'Event list with filter: visitors filter by search term, genre, venue and event type and sort the list.'
+                . ' Period future only, respecting end dates. Not cached.',
+                [
+                    'sDEF' => ['settings.order' => self::ORDER_DATE_ASC],
+                    'constraints' => ['settings.period' => 'futureOnly', 'settings.respectEndDate' => '1'],
+                    'pages' => ['settings.detailPid' => self::EVENT_DETAIL_PAGE],
+                ]
+            ),
+            'NEWcontentPerformanceFilter' => $this->plugin(
+                'NEWperformanceFilterPage',
+                't3events_performancefilterlist',
+                'Performances with filter',
+                'Performance list with filter: one entry per date, visitors filter and sort the list.'
+                . ' Period future only, cancelled performances excluded. Not cached.',
+                [
+                    'sDEF' => ['settings.order' => self::ORDER_DATE_ASC],
+                    'constraints' => [
+                        'settings.period' => 'futureOnly',
+                        'settings.statuses' => 'NEWstatusCancelled',
+                        'settings.excludeSelectedStatuses' => '1',
+                    ],
                     'pages' => ['settings.detailPid' => self::EVENT_DETAIL_PAGE],
                 ]
             ),

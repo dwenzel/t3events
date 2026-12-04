@@ -1,19 +1,26 @@
-<f:comment>Page browser of a paginated list. Arguments: paginator, pagination (SimplePagination)</f:comment>
+<f:comment>
+	Page browser of a paginated list.
+	Arguments: paginator, pagination (SimplePagination), optional action (default "list")
+	and overwriteDemand (the filter of the plugins with filter, kept in the page links)
+</f:comment>
+<f:variable name="pageAction" value="{f:if(condition: action, then: action, else: 'list')}" />
 <f:if condition="{pagination.lastPageNumber} > 1">
     <nav class="f3-widget-paginator">
         <ul>
             <f:if condition="{pagination.previousPageNumber}">
-                <li class="previous"><a href="{f:uri.action(action: 'list', arguments: {currentPage: pagination.previousPageNumber})}">«</a></li>
+                <li class="previous"><a href="{f:render(section: 'uri', arguments: {page: pagination.previousPageNumber, pageAction: pageAction, overwriteDemand: overwriteDemand})}">«</a></li>
             </f:if>
             <f:for each="{pagination.allPageNumbers}" as="page">
                 <f:if condition="{page} == {paginator.currentPageNumber}">
                     <f:then><li class="current"><span>{page}</span></li></f:then>
-                    <f:else><li><a href="{f:uri.action(action: 'list', arguments: {currentPage: page})}">{page}</a></li></f:else>
+                    <f:else><li><a href="{f:render(section: 'uri', arguments: {page: page, pageAction: pageAction, overwriteDemand: overwriteDemand})}">{page}</a></li></f:else>
                 </f:if>
             </f:for>
             <f:if condition="{pagination.nextPageNumber}">
-                <li class="next"><a href="{f:uri.action(action: 'list', arguments: {currentPage: pagination.nextPageNumber})}">»</a></li>
+                <li class="next"><a href="{f:render(section: 'uri', arguments: {page: pagination.nextPageNumber, pageAction: pageAction, overwriteDemand: overwriteDemand})}">»</a></li>
             </f:if>
         </ul>
     </nav>
 </f:if>
+
+<f:section name="uri"><f:if condition="{overwriteDemand}"><f:then>{f:uri.action(action: pageAction, arguments: {currentPage: page, overwriteDemand: overwriteDemand})}</f:then><f:else>{f:uri.action(action: pageAction, arguments: {currentPage: page})}</f:else></f:if></f:section>

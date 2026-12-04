@@ -88,6 +88,12 @@ Page tree "t3events showcase" (below the parent page):
    * - Performances
      - Performance list: one entry per date, future dates only, cancelled
        performances excluded
+   * - Events with filter
+     - Event list with filter: future events, filter and sort form for
+       visitors (not cached)
+   * - Performances with filter
+     - Performance list with filter: future dates, cancelled performances
+       excluded, filter and sort form for visitors (not cached)
    * - Event detail
      - Event list plugin that renders the event selected in a list (hidden in
        menu)

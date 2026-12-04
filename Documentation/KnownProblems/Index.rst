@@ -38,8 +38,12 @@ Known problems of 4.0 and their issues on GitHub:
             implemented.
         -   Fixed in the next 4.0.x release, see
             `#157 <https://github.com/dwenzel/t3events/issues/157>`__
-    *   -   Filter form: radius search and category filter do not work.
-        -   `#158 <https://github.com/dwenzel/t3events/issues/158>`__
+    *   -   Filter form: radius search and category filter do not work. The
+            plugins *Event list with filter* and *Performance list with filter*
+            replace the quick menu (no radius search).
+        -   Fixed in the next 4.0.x release, see
+            `#156 <https://github.com/dwenzel/t3events/issues/156>`__,
+            `#158 <https://github.com/dwenzel/t3events/issues/158>`__
     *   -   Visitor selection applies to all lists of the site and can end up
             in the page cache; sorting replaces the stored filter.
         -   Fixed in the next 4.0.x release, see

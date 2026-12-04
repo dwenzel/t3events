@@ -295,6 +295,22 @@
 				<source><![CDATA[List of single dates (performances), one entry per date.]]></source>
 				<target><![CDATA[Liste einzelner Termine, ein Eintrag je Termin.]]></target>
 			</trans-unit>
+			<trans-unit id="plugin.eventfilterlist.title" approved="yes">
+				<source><![CDATA[Event list with filter]]></source>
+				<target><![CDATA[Veranstaltungsliste mit Filter]]></target>
+			</trans-unit>
+			<trans-unit id="plugin.eventfilterlist.description" approved="yes">
+				<source><![CDATA[Event list with a filter and sort form for visitors. Not cached; for lists without visitor input use "Event list".]]></source>
+				<target><![CDATA[Veranstaltungsliste mit Filter- und Sortierformular für Besucher. Nicht gecacht; für Listen ohne Eingaben der Besucher "Veranstaltungsliste" verwenden.]]></target>
+			</trans-unit>
+			<trans-unit id="plugin.performancefilterlist.title" approved="yes">
+				<source><![CDATA[Performance list with filter]]></source>
+				<target><![CDATA[Terminliste mit Filter]]></target>
+			</trans-unit>
+			<trans-unit id="plugin.performancefilterlist.description" approved="yes">
+				<source><![CDATA[Performance list with a filter and sort form for visitors. Not cached; for lists without visitor input use "Performance list".]]></source>
+				<target><![CDATA[Terminliste mit Filter- und Sortierformular für Besucher. Nicht gecacht; für Listen ohne Eingaben der Besucher "Terminliste" verwenden.]]></target>
+			</trans-unit>
 			<trans-unit id="plugin.combined.title" approved="yes">
 				<source><![CDATA[Events]]></source>
 				<target><![CDATA[Veranstaltung]]></target>
