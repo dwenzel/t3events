@@ -151,6 +151,10 @@
 				<source><![CDATA[Pages]]></source>
 				<target><![CDATA[Seiten]]></target>
 			</trans-unit>
+			<trans-unit id="flexforms_general.legendPeriodConstraints" approved="yes">
+				<source><![CDATA[Legend: period]]></source>
+				<target><![CDATA[Legende: Zeitraum]]></target>
+			</trans-unit>
 			<trans-unit id="flexforms_general.period" approved="yes">
 				<source><![CDATA[Period]]></source>
 				<target><![CDATA[Zeitabschnitt]]></target>
