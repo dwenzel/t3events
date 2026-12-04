@@ -215,21 +215,21 @@ For the period *specific*, *constraint by* defines the range:
         -   End of the range
     *   -   Days
         -   today + *Start* days
-        -   today + *Duration* days
+        -   start + *Duration* days
     *   -   Months
         -   first day of the current month + *Start* months
-        -   today + *Duration* months
+        -   start + *Duration* months
     *   -   Years
         -   January 1st of the current year + *Start* years
-        -   today + *Duration* years
+        -   start + *Duration* years
     *   -   Date
         -   the date *Start*
         -   the date *End*, or one day after *Start* if empty
 
-*Start* may be negative. The end of the range is counted from today, not
-from the start; for example *Months*, Start -1, Duration 1 selects from the
-first day of last month to one month from today (see
-:ref:`known-problems`).
+*Start* may be negative. For *Days*, *Months* and *Years* the end itself is
+not part of the range: *Months*, Start -1, Duration 1 selects last month,
+*Days*, Start 0, Duration 7 today and the next six days. Without a duration
+the range ends after 999 days, months or years.
 
 Classification
 --------------
