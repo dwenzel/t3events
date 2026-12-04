@@ -42,8 +42,7 @@ Known problems of 4.0 and their issues on GitHub:
             in the page cache; sorting replaces the stored filter.
         -   Fixed in the next 4.0.x release, see
             `#158 <https://github.com/dwenzel/t3events/issues/158>`__
-    *   -   Frontend findings of the showcase (time offset); time fields shown
-            as dates in the performance form.
+    *   -   Time fields shown as dates in the performance form (TYPO3 14).
         -   `#138 <https://github.com/dwenzel/t3events/issues/138>`__
     *   -   Unused code, iCalendar page types not working.
         -   `#159 <https://github.com/dwenzel/t3events/issues/159>`__

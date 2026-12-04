@@ -87,6 +87,12 @@ templates.
     *   -   ``ts:format.date``
         -   Formats a date (DateTime, string or timestamp); formats with
             ``%`` use the strftime notation.
+    *   -   ``ts:format.time``
+        -   A time of day stored as seconds since midnight (admission,
+            begin and end of a performance), e.g. ``36000`` as ``10:00``
+            (``value``, ``format`` of ``date()``, default ``H:i``). The
+            value is shown as entered, independent of the server's time
+            zone. Use it instead of ``f:format.date`` for these fields.
     *   -   ``ts:event.performances``
         -   Deprecated. Date range or crucial status of the performances of an
             event (``type = dateRange|crucialStatus``).
