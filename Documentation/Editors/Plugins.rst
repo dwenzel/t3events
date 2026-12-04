@@ -76,7 +76,7 @@ Constraints
 
 *Status*, *exclude selected statuses*
     Show only performances with the selected statuses, or all except them.
-    Only for performance lists.
+    Event lists show the events with at least one such performance.
 
 *Period*
     *all*, *future only*, *past only* or *specific*. The graphic below the

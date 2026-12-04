@@ -117,7 +117,7 @@ are mapped:
         -   ``categories``, ``categoryConjunction``
         -   ``categories``, ``categoryConjunction``
     *   -   ``statuses``, ``excludeSelectedStatuses``
-        -   ignored
+        -   status constraint on ``performances.status``
         -   status constraint
 
 Further demand properties have no field in the plugin form but can be set in
@@ -260,9 +260,15 @@ Performance lists check the classification of the performance's event.
 Status
 ------
 
-Only performance lists evaluate *Status*: with *exclude selected statuses*
-off, only performances with one of the selected statuses are listed, with
-the option on, all others.
+With *exclude selected statuses* off, only performances with one of the
+selected statuses are listed, with the option on, all others.
+
+Event lists check the statuses of the event's performances: an event is
+listed if one of its performances has one of the selected statuses or, with
+the option on, one of its performances has none of them. An event whose
+performances all have an excluded status is not listed; its other
+performances are still shown in the list item. Combined with a period, the
+same performance has to match both.
 
 Search
 ------
@@ -296,7 +302,8 @@ paths of the listed record.
         -   ``performances.date|desc,performances.begin|desc``
         -   ``date|desc,begin|desc``
     *   -   Title
-        -   ``event.headline|asc`` – not valid for events in 4.0, see below
+        -   ``headline|asc`` (the stored value ``event.headline|asc`` is
+            mapped to the field of the event)
         -   ``event.headline|asc``
     *   -   Manual sorting
         -   ``sorting|asc``: the order of the events in the storage folder
