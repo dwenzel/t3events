@@ -283,6 +283,18 @@
 				<source><![CDATA[Start]]></source>
 				<target><![CDATA[Beginn]]></target>
 			</trans-unit>
+			<trans-unit id="plugin.combined.description" approved="yes">
+				<source><![CDATA[Former combined plugin without settings; use "Event list" or "Performance list".]]></source>
+				<target><![CDATA[Früheres kombiniertes Plugin ohne Einstellungen; bitte "Veranstaltungsliste" oder "Terminliste" verwenden.]]></target>
+			</trans-unit>
+			<trans-unit id="plugin.eventlist.description" approved="yes">
+				<source><![CDATA[List of events with their dates, and the detail view of an event.]]></source>
+				<target><![CDATA[Liste von Veranstaltungen mit ihren Terminen und Detailansicht einer Veranstaltung.]]></target>
+			</trans-unit>
+			<trans-unit id="plugin.performancelist.description" approved="yes">
+				<source><![CDATA[List of single dates (performances), one entry per date.]]></source>
+				<target><![CDATA[Liste einzelner Termine, ein Eintrag je Termin.]]></target>
+			</trans-unit>
 			<trans-unit id="plugin.combined.title" approved="yes">
 				<source><![CDATA[Events]]></source>
 				<target><![CDATA[Veranstaltung]]></target>
