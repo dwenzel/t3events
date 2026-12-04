@@ -358,6 +358,98 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
     }
 
     /**
+     * @test
+     */
+    public function handleEntityNotFoundErrorShowsPageNotFoundIfNoListenerHandledIt()
+    {
+        $subject = $this->getMockBuilder(EntityNotFoundHandlerTrait::class)
+            ->onlyMethods(['isSSLEnabled', 'pageNotFound'])
+            ->addMethods(['redirect', 'redirectToUri'])
+            ->getMockForTrait();
+        $mockRequest = $this->getMockBuilder(Request::class)->disableOriginalConstructor()->getMock();
+        $this->inject($subject, 'request', $mockRequest);
+        $mockDispatcher = $this->getMockDispatcher();
+        $mockDispatcher->expects(self::once())
+            ->method('dispatch')
+            ->willReturnArgument(0);
+        $this->inject($subject, 'eventDispatcher', $mockDispatcher);
+
+        $subject->expects(self::never())->method('redirect');
+        $subject->expects(self::never())->method('redirectToUri');
+        $subject->expects(self::once())
+            ->method('pageNotFound')
+            ->willThrowException(new \RuntimeException('page not found', 1796371202));
+        $this->expectExceptionCode(1796371202);
+
+        $subject->handleEntityNotFoundError('pageNotFoundHandler');
+    }
+
+    /**
+     * @test
+     */
+    public function handleEntityNotFoundErrorDoesNotShowPageNotFoundForOtherConfiguration()
+    {
+        $subject = $this->getMockBuilder(EntityNotFoundHandlerTrait::class)
+            ->onlyMethods(['isSSLEnabled', 'pageNotFound'])
+            ->addMethods(['redirect', 'redirectToUri'])
+            ->getMockForTrait();
+        $mockRequest = $this->getMockBuilder(Request::class)->disableOriginalConstructor()->getMock();
+        $this->inject($subject, 'request', $mockRequest);
+        $mockDispatcher = $this->getMockDispatcher();
+        $mockDispatcher->method('dispatch')->willReturnArgument(0);
+        $this->inject($subject, 'eventDispatcher', $mockDispatcher);
+
+        $subject->expects(self::never())->method('pageNotFound');
+
+        self::assertNull($subject->handleEntityNotFoundError('customHandling'));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>, string, string|null}>
+     */
+    public static function errorHandlingConfigurationDataProvider(): array
+    {
+        return [
+            'action configuration' => [
+                ['performance' => ['show' => [SI::ERROR_HANDLING => 'redirectToListView']]],
+                'show',
+                'redirectToListView',
+            ],
+            'show falls back to detail' => [
+                ['performance' => ['detail' => [SI::ERROR_HANDLING => 'pageNotFoundHandler']]],
+                'show',
+                'pageNotFoundHandler',
+            ],
+            'action configuration wins over detail' => [
+                ['performance' => [
+                    'show' => [SI::ERROR_HANDLING => 'redirectToListView'],
+                    'detail' => [SI::ERROR_HANDLING => 'pageNotFoundHandler'],
+                ]],
+                'show',
+                'redirectToListView',
+            ],
+            'other actions do not fall back' => [
+                ['performance' => ['detail' => [SI::ERROR_HANDLING => 'pageNotFoundHandler']]],
+                'list',
+                null,
+            ],
+            'no configuration' => [[], 'show', null],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider errorHandlingConfigurationDataProvider
+     */
+    public function getErrorHandlingConfigurationReadsActionOrDetailSettings(array $settings, string $actionName, ?string $expected)
+    {
+        $subject = $this->getAccessibleMock(DummyEntityNotFoundHandlerController::class, ['dummy'], [], '', false);
+        $subject->_set(SI::SETTINGS, $settings);
+
+        self::assertSame($expected, $subject->_call('getErrorHandlingConfiguration', 'performance', $actionName));
+    }
+
+    /**
      * @return \PHPUnit\Framework\MockObject\MockObject
      */
     protected function getMockDispatcher(): \PHPUnit\Framework\MockObject\MockObject

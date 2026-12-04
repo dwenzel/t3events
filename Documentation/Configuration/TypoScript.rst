@@ -111,11 +111,16 @@ Settings without a field in the plugin form can be used to set demand
 properties, e.g. ``offset``, ``storagePages``, ``audiences``, ``sortBy`` and
 ``sortDirection`` (see :ref:`plugin-demand`).
 
+..  _typoscript-error-handling:
+
 Error handling
 ==============
 
-``settings.event.show.errorHandling`` (and the performance equivalent)
-defines what happens if the record of a detail view cannot be found:
+``settings.event.show.errorHandling`` and
+``settings.performance.show.errorHandling`` define what happens if the record
+of a detail view does not exist, is hidden or outside its start/stop time.
+Without a value for ``show``, the value of ``detail`` is used (the constant
+``plugin.tx_t3events.settings.detail.errorHandling``):
 
 ``redirectToListView``
     Redirect to the list action.
@@ -125,12 +130,16 @@ defines what happens if the record of a detail view cannot be found:
     ``redirectToPage,12,301``.
 
 ``pageNotFoundHandler`` (default)
-    Not implemented in 4.0; a PSR-14 listener can handle the event
-    ``handleEntityNotFoundError`` (see :ref:`developer-events`).
+    Shows the "page not found" handling of the site (HTTP status 404, see
+    the error handling of the site configuration).
 
-In practice the event detail view does not use this setting in 4.0: a
-missing or hidden event leads to a 301 redirect to the list page (see
-:ref:`plugin-detail` and :ref:`known-problems`).
+Any other value
+    Dispatches the event ``handleEntityNotFoundError`` (see
+    :ref:`developer-events`). A listener can set a redirect or a forward.
+    With ``pageNotFoundHandler``, the 404 is only shown if no listener did.
+
+An empty value disables the error handling; the exception of Extbase is not
+caught.
 
 Other objects
 =============

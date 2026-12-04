@@ -169,8 +169,8 @@ class ShowcaseFrontendTest extends AbstractShowcaseFrontendTestCase
         return [
             'visible event' => ['NEWeventJazz', 200, ['NEWeventJazz']],
             'past event' => ['NEWeventMatinee', 200, ['NEWeventMatinee']],
-            // EventController::showAction() redirects to the list page (settings.listPid)
-            'hidden event' => ['NEWeventHidden', 301, []],
+            // settings.event.detail.errorHandling = pageNotFoundHandler
+            'hidden event' => ['NEWeventHidden', 404, []],
         ];
     }
 
@@ -201,6 +201,42 @@ class ShowcaseFrontendTest extends AbstractShowcaseFrontendTestCase
         if ($expectedStatus === 301) {
             self::assertStringEndsWith('/t3events-showcase/upcoming-events', $response->getHeaderLine('location'));
         }
+    }
+
+    #[Test]
+    public function eventDetailViewOfUnknownEventIsNotFound(): void
+    {
+        $response = $this->request($this->pluginUrl(
+            ShowcaseFixtures::EVENT_DETAIL_PAGE,
+            'event',
+            'tx_t3events_eventlist',
+            ['action' => 'show', 'controller' => 'Event', 'event' => 999999]
+        ));
+
+        self::assertSame(404, $response->getStatusCode());
+    }
+
+    /**
+     * Without an event the detail view redirects to the list page (settings.listPid).
+     */
+    #[Test]
+    public function eventDetailViewWithoutEventRedirectsToList(): void
+    {
+        $response = $this->request($this->pluginUrl(
+            ShowcaseFixtures::EVENT_DETAIL_PAGE,
+            'event',
+            'tx_t3events_eventlist',
+            ['action' => 'show', 'controller' => 'Event']
+        ));
+
+        self::assertSame([], $this->attributeValues($response, 'data-t3events-event-detail'));
+        if ((new Typo3Version())->getMajorVersion() < 14) {
+            // TYPO3 13 sends the status of a plugin redirect with header(),
+            // which has no effect in a sub request on the CLI.
+            return;
+        }
+        self::assertSame(301, $response->getStatusCode());
+        self::assertStringEndsWith('/t3events-showcase/upcoming-events', $response->getHeaderLine('location'));
     }
 
     /**
@@ -235,5 +271,23 @@ class ShowcaseFrontendTest extends AbstractShowcaseFrontendTestCase
             $this->uidsOf(self::PERFORMANCE_TABLE, [$performance]),
             $this->attributeValues($response, 'data-t3events-performance-detail')
         );
+    }
+
+    /**
+     * settings.performance.show has no errorHandling; it falls back to
+     * settings.performance.detail.errorHandling = pageNotFoundHandler.
+     */
+    #[Test]
+    public function performanceDetailViewOfUnknownPerformanceIsNotFound(): void
+    {
+        $response = $this->request($this->pluginUrl(
+            'NEWperformancesPage',
+            'performances',
+            'tx_t3events_performancelist',
+            ['action' => 'show', 'controller' => 'Performance', 'performance' => 999999]
+        ));
+
+        self::assertSame(404, $response->getStatusCode());
+        self::assertSame([], $this->attributeValues($response, 'data-t3events-performance-detail'));
     }
 }
