@@ -56,25 +56,31 @@ Settings come from three places. Later ones win:
 
 #.  ``plugin.tx_t3events.settings`` from TypoScript.
 #.  The plugin options of the content element (FlexForm). Extbase merges
-    them over the TypoScript settings. **Empty values count**: a field that
-    is stored empty in the FlexForm replaces a TypoScript value of the same
-    name.
+    them over the TypoScript settings. Empty fields do not replace a
+    TypoScript value for the fields listed in
+    ``plugin.tx_t3events.ignoreFlexFormSettingsIfEmpty`` (``order``,
+    ``maxItems``, ``statuses``, ``period``, ``periodType``,
+    ``periodDuration``, ``periodStartDate``, ``periodEndDate``,
+    ``categoryConjunction``, ``venues``, ``genres``, ``eventTypes``,
+    ``categories``, ``templateLayout``, ``listPid``, ``detailPid``). For these
+    fields ``0`` counts as empty as well. Check boxes and *Start* of the
+    period are not in the list: there ``0`` is a value.
 #.  t3events then builds the settings for the controller (``event`` or
     ``performance``) and the action (``list``, ``show``):
 
     *   ``settings.<controller>.search`` and ``settings.<controller>.notify``,
     *   overlaid by ``settings.<controller>.<action>.*``,
-    *   overlaid by all top-level settings (TypoScript and plugin options).
+    *   overlaid by all top-level settings (TypoScript and plugin options)
+        that are not empty.
 
 So ``plugin.tx_t3events.settings.performance.list.order`` becomes
-``settings.order`` for a performance list, unless the plugin options contain
-``order`` (also if empty). The nested settings stay available, so templates
-can read ``settings.event.list.paginate`` as well.
+``settings.order`` for a performance list, unless the plugin option *sort by*
+is set. The nested settings stay available, so templates can read
+``settings.event.list.paginate`` as well.
 
-Consequently, TypoScript defaults for fields of the plugin form (``order``,
-``maxItems``, ``period`` …) only apply to content elements that were never
-saved with the form. TypoScript is suited for settings without a form field.
-Example: all event lists show events for the audience with uid 2 only:
+TypoScript can therefore provide defaults for fields of the plugin form,
+which apply as long as the field is empty in the content element. Example:
+all event lists show events for the audience with uid 2 only:
 
 ..  code-block:: typoscript
 
@@ -312,9 +318,9 @@ paths of the listed record.
         -   no explicit order
         -   ``sorting`` ascending
 
-The plugin option wins over TypoScript. A TypoScript value for ``order`` has
-no effect once the content element has been saved, because the plugin
-options then contain ``order`` (possibly empty) and replace it (see
+The plugin option wins over TypoScript. If *sort by* is empty, the order
+from TypoScript applies (``plugin.tx_t3events.settings.order`` or
+``plugin.tx_t3events.settings.<controller>.list.order``, see
 :ref:`plugin-settings-merge`).
 
 For other orders, leave *sort by* empty in the plugin and set ``sortBy`` and

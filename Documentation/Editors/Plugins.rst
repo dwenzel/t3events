@@ -107,7 +107,8 @@ Template
     Alternative layout of the list, if the integrator provides one.
 
 *Hide plugin content if empty result*
-    Suppresses the message "no events found" of the event list.
+    If nothing is found, the plugin renders nothing (no message, no empty
+    list). Event and performance lists.
 
 Pages
 -----
