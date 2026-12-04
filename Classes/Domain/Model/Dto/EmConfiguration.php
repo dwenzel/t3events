@@ -29,6 +29,8 @@ class EmConfiguration
 {
     protected bool $respectPerformanceStoragePage = false;
 
+    protected bool $allowRecordsOnStandardPages = false;
+
     /**
      * Constructor
      *
@@ -51,5 +53,10 @@ class EmConfiguration
     public function setRespectPerformanceStoragePage(bool $respectPerformanceStoragePage): void
     {
         $this->respectPerformanceStoragePage = $respectPerformanceStoragePage;
+    }
+
+    public function isAllowRecordsOnStandardPages(): bool
+    {
+        return $this->allowRecordsOnStandardPages;
     }
 }

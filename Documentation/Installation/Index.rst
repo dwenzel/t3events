@@ -61,7 +61,8 @@ First setup
     :ref:`plugin-caching`).
 
 #.  **Create a storage folder** for the records, e.g. "Events". Since 4.0 the
-    records can only be stored in folders, not on standard pages.
+    records can only be stored in folders by default; the extension setting
+    ``allowRecordsOnStandardPages`` also allows standard pages.
 
 #.  **Set the storage folder** for the plugins in the TypoScript constants:
 
@@ -103,6 +104,14 @@ Admin Tools > Settings > Extension Configuration > t3events:
         -   If off, performance lists and the *Schedules* module show
             performances from **all** pages of the installation. Turn it on
             to restrict them to the storage folder like event lists.
+    *   -   ``allowRecordsOnStandardPages``
+        -   off
+        -   If on, the records of t3events (events, performances, locations,
+            statuses, organizers, genres, event types, audiences, companies,
+            venues, ticket classes, notifications, tasks) can also be stored on
+            standard pages, as in 3.x. Sets the TCA option
+            ``ctrl.security.ignorePageTypeRestriction`` of these tables. Flush
+            the caches after changing it.
     *   -   ``showEventModule``
         -   on
         -   Has no effect in 4.0; the modules are always registered.
