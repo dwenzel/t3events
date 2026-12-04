@@ -66,8 +66,8 @@ abstract class AbstractShowcaseFrontendTestCase extends FunctionalTestCase
     }
 
     /**
-     * Changes options of a showcase plugin. Values that are NEW ids of the
-     * fixtures are replaced by their uids.
+     * Changes options of a showcase plugin. Values (or items of comma
+     * separated values) that are NEW ids of the fixtures are replaced by their uids.
      *
      * @param array<string, array<string, string>> $settingsBySheet sheet => [field => value]
      */
@@ -81,13 +81,15 @@ abstract class AbstractShowcaseFrontendTestCase extends FunctionalTestCase
         $flexForm = is_array($flexForm) ? $flexForm : ['data' => []];
         foreach ($settingsBySheet as $sheet => $fields) {
             foreach ($fields as $field => $value) {
-                foreach ($this->uids as $uidsOfTable) {
-                    if (isset($uidsOfTable[$value])) {
-                        $value = (string)$uidsOfTable[$value];
-                        break;
+                $values = array_map(function (string $item): string {
+                    foreach ($this->uids as $uidsOfTable) {
+                        if (isset($uidsOfTable[$item])) {
+                            return (string)$uidsOfTable[$item];
+                        }
                     }
-                }
-                $flexForm['data'][$sheet]['lDEF'][$field]['vDEF'] = $value;
+                    return $item;
+                }, explode(',', $value));
+                $flexForm['data'][$sheet]['lDEF'][$field]['vDEF'] = implode(',', $values);
             }
         }
         $connection->update(

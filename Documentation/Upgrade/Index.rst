@@ -44,6 +44,30 @@ offered; this is fixed in 4.0.0 and 3.0.0.
 Then update the database schema; 4.0 adds the column
 ``tx_t3events_domain_model_event.slug``.
 
+Changes in 4.0 bugfix releases
+==============================
+
+These fixes after 4.0.3 change what the plugins show:
+
+*   **Conjunction of the event list.** *Or* applies within each field
+    (genres, venues, event types, categories); the fields are combined with
+    AND, as in the performance list. Before, an event list with *Or* listed
+    every event that matched any selected value of any field. Check event
+    lists with *Or* and values in more than one of these fields: they now
+    show fewer events.
+*   **Missing records in detail views** show the 404 page of the site
+    (``pageNotFoundHandler``) instead of a 301 redirect to the list page.
+*   **Default limit** without *Items count (max)*: 1000 instead of 100.
+    Paginated lists are not limited.
+*   **Period *specific*** by days, months or years: the range starts at
+    *Start* and lasts *Duration*; the end is not included (7 days are 7 days).
+*   **Hide plugin content if empty result** renders nothing for an empty
+    event or performance list.
+*   **Empty plugin options** no longer replace TypoScript settings of the
+    same name.
+*   **Readable URLs**: further pages of a performance list use
+    ``/performance-page-2``.
+
 Changes in 4.0
 ==============
 

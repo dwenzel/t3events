@@ -23,8 +23,13 @@ Known problems of 4.0 and their issues on GitHub:
     *   -   Backend modules: filter fields never shown, schedule limit
             constant missing.
         -   `#154 <https://github.com/dwenzel/t3events/issues/154>`__
-    *   -   Conjunction differs between the plugins.
-        -   `#155 <https://github.com/dwenzel/t3events/issues/155>`__
+    *   -   Plugin settings without or with unexpected effect: sorting by
+            title and statuses in event lists, conjunction, period
+            *specific*, empty plugin options, default limit, pagination of
+            performance lists, labels, page TSconfig, plugin icons, field
+            *Record storage page*.
+        -   Fixed in the next 4.0.x release, see
+            `#155 <https://github.com/dwenzel/t3events/issues/155>`__
     *   -   Combined plugin *Events* without settings; order of the upgrade
             wizards not enforced.
         -   `#156 <https://github.com/dwenzel/t3events/issues/156>`__

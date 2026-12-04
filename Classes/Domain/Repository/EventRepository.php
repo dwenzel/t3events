@@ -42,46 +42,59 @@ class EventRepository extends AbstractDemandedRepository implements
         AudienceConstraintRepositoryTrait, StatusConstraintRepositoryTrait;
 
     /**
-     * Create category constraints from demand
+     * All constraints of the classification in one list.
      *
+     * @deprecated since 4.0.x, will be removed in 5.0. The conjunction applies
+     *             per group, use createClassificationConstraints().
      * @param QueryInterface<DomainObjectInterface> $query
      * @return array<ConstraintInterface>
      * @throws InvalidQueryException
      */
     public function createCategoryConstraints(QueryInterface $query, EventDemand $demand): array
     {
-        // gather OR constraints (categories)
-        $categoryConstraints = [];
+        $constraints = [];
+        foreach ($this->createClassificationConstraints($query, $demand) as $group) {
+            array_push($constraints, ...$group);
+        }
 
-        // genre
+        return $constraints;
+    }
+
+    /**
+     * Constraints of the classification (genres, venues, event types,
+     * categories) as one group per field. The conjunction of the demand
+     * applies within each group; the groups are combined with AND (like
+     * PerformanceRepository).
+     *
+     * @param QueryInterface<DomainObjectInterface> $query
+     * @return array<string, array<ConstraintInterface>> field => constraints
+     * @throws InvalidQueryException
+     */
+    public function createClassificationConstraints(QueryInterface $query, EventDemand $demand): array
+    {
+        $groups = [];
         if ($demand->getGenre()) {
-            $genres = GeneralUtility::intExplode(',', $demand->getGenre());
-            foreach ($genres as $genre) {
-                $categoryConstraints[] = $query->contains(SI::LEGACY_KEY_GENRE, $genre);
+            foreach (GeneralUtility::intExplode(',', $demand->getGenre(), true) as $genre) {
+                $groups[SI::LEGACY_KEY_GENRE][] = $query->contains(SI::LEGACY_KEY_GENRE, $genre);
             }
         }
-        // venue
         if ($demand->getVenue()) {
-            $venues = GeneralUtility::intExplode(',', $demand->getVenue());
-            foreach ($venues as $venue) {
-                $categoryConstraints[] = $query->contains('venue', $venue);
+            foreach (GeneralUtility::intExplode(',', $demand->getVenue(), true) as $venue) {
+                $groups['venue'][] = $query->contains('venue', $venue);
             }
         }
-        // event type
         if ($demand->getEventType()) {
-            $eventTypes = GeneralUtility::intExplode(',', $demand->getEventType());
-            foreach ($eventTypes as $eventType) {
-                $categoryConstraints[] = $query->equals('eventType.uid', $eventType);
+            foreach (GeneralUtility::intExplode(',', $demand->getEventType(), true) as $eventType) {
+                $groups['eventType'][] = $query->equals('eventType.uid', $eventType);
+            }
+        }
+        if ($demand->getCategories()) {
+            foreach (GeneralUtility::intExplode(',', $demand->getCategories(), true) as $category) {
+                $groups['categories'][] = $query->contains('categories', $category);
             }
         }
 
-        if ($demand->getCategories()) {
-            $categories = GeneralUtility::intExplode(',', $demand->getCategories());
-            foreach ($categories as $category) {
-                $categoryConstraints[] = $query->contains('categories', $category);
-            }
-        }
-        return $categoryConstraints;
+        return $groups;
     }
 
     /**
@@ -97,8 +110,8 @@ class EventRepository extends AbstractDemandedRepository implements
         if ((bool) $periodConstraints = $this->createPeriodConstraints($query, $demand)) {
             $this->combineConstraints($query, $constraints, $periodConstraints, 'AND');
         }
-        if ((bool) $categoryConstraints = $this->createCategoryConstraints($query, $demand)) {
-            $this->combineConstraints($query, $constraints, $categoryConstraints, $demand->getCategoryConjunction());
+        foreach ($this->createClassificationConstraints($query, $demand) as $classificationConstraints) {
+            $this->combineConstraints($query, $constraints, $classificationConstraints, $demand->getCategoryConjunction());
         }
         if ((bool) $searchConstraints = $this->createSearchConstraints($query, $demand)) {
             $this->combineConstraints($query, $constraints, $searchConstraints, 'OR');
