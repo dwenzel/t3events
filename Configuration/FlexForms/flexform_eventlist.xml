@@ -359,20 +359,6 @@
                             </wizards>
                         </config>
                     </settings.detailPid>
-                    <settings.backPid>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.backPage</label>
-                        <config>
-                            <type>group</type>
-                            <allowed>pages</allowed>
-                            <minitems>0</minitems>
-                            <maxitems>1</maxitems>
-                            <wizards>
-                                <suggest>
-                                    <type>suggest</type>
-                                </suggest>
-                            </wizards>
-                        </config>
-                    </settings.backPid>
                 </el>
             </ROOT>
         </pages>

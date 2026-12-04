@@ -32,7 +32,8 @@ Sheet Settings
     *   -   Items count (max)
         -   ``maxItems``
         -   both
-        -   Maximum number of records. Empty: 100.
+        -   Maximum number of records. Empty: 1000. Not applied to paginated
+            lists.
     *   -   Plugin Namespace
         -   ``view.pluginNamespace``
         -   both
@@ -170,7 +171,3 @@ Sheet Pages
         -   ``detailPid``
         -   both
         -   Page with an *Event list* plugin for the detail view of events.
-    *   -   Back Page
-        -   ``backPid``
-        -   –
-        -   Not used in 4.0.

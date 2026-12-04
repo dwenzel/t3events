@@ -15,10 +15,6 @@
 				<source><![CDATA[ascending]]></source>
 				<target><![CDATA[aufsteigend]]></target>
 			</trans-unit>
-			<trans-unit id="flexforms_general.backPage" approved="yes">
-				<source><![CDATA[Back Page]]></source>
-				<target><![CDATA[Zurück-Seite]]></target>
-			</trans-unit>
 			<trans-unit id="flexforms_general.cache.makeNonCacheable" approved="yes">
 				<source><![CDATA[Don't cache plugin contents]]></source>
 				<target><![CDATA[Inhalte des Plugins nicht zwischenspeichern]]></target>

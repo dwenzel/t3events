@@ -7,7 +7,6 @@
             <body>
 		      <trans-unit id="flexforms_general.ajaxEnabled"><source>use Ajax</source></trans-unit>
               <trans-unit id="flexforms_general.ascending"><source>ascending</source></trans-unit>
-              <trans-unit id="flexforms_general.backPage"><source>Back Page</source></trans-unit>
               <trans-unit id="flexforms_general.cache.makeNonCacheable"><source>Don't cache plugin contents</source></trans-unit>
               <trans-unit id="flexforms_general.conjunction"><source>Conjunction</source></trans-unit>
               <trans-unit id="flexforms_general.categories"><source>Categories</source></trans-unit>
