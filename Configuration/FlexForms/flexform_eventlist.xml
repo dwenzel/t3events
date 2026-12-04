@@ -347,6 +347,7 @@
                     </settings.listPid>
                     <settings.detailPid>
                         <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.detailPage</label>
+                        <description>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.detailPage.description</description>
                         <config>
                             <type>group</type>
                             <allowed>pages</allowed>

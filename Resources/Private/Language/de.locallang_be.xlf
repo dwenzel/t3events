@@ -43,6 +43,10 @@
 				<source><![CDATA[descending]]></source>
 				<target><![CDATA[absteigend]]></target>
 			</trans-unit>
+			<trans-unit id="flexforms_general.detailPage.description" approved="yes">
+				<source><![CDATA[Page with an "Event list" plugin. Event and performance lists both link to the detail view of the event.]]></source>
+				<target><![CDATA[Seite mit einem Plugin "Veranstaltungsliste". Veranstaltungs- und Terminlisten verlinken beide auf die Detailansicht der Veranstaltung.]]></target>
+			</trans-unit>
 			<trans-unit id="flexforms_general.detailPage" approved="yes">
 				<source><![CDATA[Detail Page]]></source>
 				<target><![CDATA[Detailseite]]></target>
