@@ -344,12 +344,14 @@ link to the detail view of the **event**; the detail page must contain an
 *Event list* plugin. Its own settings are irrelevant for the detail view.
 
 The event is resolved by its uid or, with readable URLs, by its URL segment.
-If it does not exist, is hidden or outside its start/stop time, the plugin
-redirects with HTTP status 301 to the *List Page* of the detail plugin or,
-if empty, to the current page (see :ref:`known-problems`).
+If it does not exist, is hidden or outside its start/stop time, the error
+handling applies, by default a 404 page (see :ref:`typoscript-error-handling`).
+A detail link without an event redirects with HTTP status 301 to the *List
+Page* of the detail plugin or, if empty, to the current page.
 
 The detail view of a performance (action ``show`` of the performance list)
-exists, but the default templates do not link to it.
+exists, but the default templates do not link to it. A missing performance is
+handled the same way as a missing event.
 
 ..  _plugin-caching:
 

@@ -28,6 +28,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
+use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Core\View\ViewInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
@@ -102,6 +103,23 @@ class EventControllerTest extends UnitTestCase
             ->getMockForAbstractClass();
         $this->subject->injectConfigurationManager($mockConfigurationManager);
         $this->subject->_set(SI::SETTINGS, $this->settings);
+    }
+
+    /**
+     * The argument is optional: Extbase passes null for a missing or hidden event.
+     * @test
+     */
+    public function showActionThrowsTargetNotFoundExceptionIfEventArgumentHasNoRecord()
+    {
+        $mockRequest = $this->getMockBuilder(Request::class)->disableOriginalConstructor()->getMock();
+        $mockRequest->method('hasArgument')->with('event')->willReturn(true);
+        $mockRequest->method('getArgument')->with('event')->willReturn('999');
+        $this->subject->_set('request', $mockRequest);
+
+        $this->expectException(TargetNotFoundException::class);
+        $this->expectExceptionCode(1796371201);
+
+        $this->subject->showAction(null);
     }
 
     /**

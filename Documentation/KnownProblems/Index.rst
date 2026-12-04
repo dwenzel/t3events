@@ -37,7 +37,8 @@ Known problems of 4.0 and their issues on GitHub:
     *   -   Detail views: missing records give a 301 redirect (events) or an
             exception (performances); ``pageNotFoundHandler`` not
             implemented.
-        -   `#157 <https://github.com/dwenzel/t3events/issues/157>`__
+        -   Fixed in the next 4.0.x release, see
+            `#157 <https://github.com/dwenzel/t3events/issues/157>`__
     *   -   Filter form: radius search and category filter do not work; the
             visitor selection applies to all lists of the site and can end
             up in the page cache.

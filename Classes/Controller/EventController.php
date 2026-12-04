@@ -33,6 +33,7 @@ use DWenzel\T3events\Utility\SettingsInterface as SI;
 use DWenzel\T3events\Utility\SettingsUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
+use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 
 /**
  * Class EventController
@@ -134,6 +135,11 @@ class EventController extends ActionController
      */
     public function showAction(?Event $event = null): ResponseInterface
     {
+        if ($event === null && $this->request->hasArgument('event') && $this->request->getArgument('event') !== '') {
+            // The argument is optional, so Extbase passes null for a missing
+            // or hidden event. Handled by EntityNotFoundHandlerTrait.
+            throw new TargetNotFoundException('The requested event could not be found', 1796371201);
+        }
         if ($event === null) {
             $listPid = (int)($this->settings['listPid'] ?? 0);
             $routing = $this->request->getAttribute('routing');
