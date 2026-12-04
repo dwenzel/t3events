@@ -8,9 +8,8 @@ Upgrade wizards
 ===============
 
 Run the wizards in Admin Tools > Upgrade > Upgrade Wizard or with
-``vendor/bin/typo3 upgrade:run <identifier>``. **The order matters**: run the
-first wizard before the second, otherwise content elements with the old
-combined plugin are not migrated (see :ref:`known-problems`).
+``vendor/bin/typo3 upgrade:run <identifier>``. The order of the first two does
+not matter.
 
 ..  list-table::
     :header-rows: 1
@@ -18,12 +17,19 @@ combined plugin are not migrated (see :ref:`known-problems`).
 
     *   -   Wizard (identifier)
         -   Effect and when it is needed
-    *   -   Migrate switchableControllerActions to dedicated plugins
-            (``t3eventsSwitchableControllerActionsPluginUpdater``)
-        -   Converts content elements of the combined plugin *Events* by their
-            action setting: event list actions to *Event list*, performance
-            actions to *Performance list*. Elements configured as quick menu
-            are skipped. Needed when updating from 2.x.
+    *   -   Migrate the plugins to the current content element types
+            (``t3eventsPluginMigration``)
+        -   Converts the combined plugin *Events* by its former mode: list
+            and detail to *Event list* or *Performance list*, quick menu to
+            *Event list with filter* or *Performance list with filter*, no
+            mode to *Event list*. Converts *Event list* and *Performance list*
+            with the option *Don't cache plugin contents* to the lists with
+            filter. Backend user groups that may use a list plugin may also
+            use its variant with filter. Finds the elements as plugins
+            (``list_type``) and as content elements (``CType``). Elements
+            with an unknown mode are not changed. Needed when updating from
+            2.x, 3.x and earlier 4.0 versions. Replaces the wizard
+            ``t3eventsSwitchableControllerActionsPluginUpdater``.
     *   -   Migrate "DWenzel T3events" plugins to content elements
             (``dwenzelT3eventsCTypeMigration``)
         -   Converts the plugins (``list_type``) to content element types
@@ -67,6 +73,11 @@ These fixes after 4.0.3 change what the plugins show:
     same name.
 *   **Readable URLs**: further pages of a performance list use
     ``/performance-page-2``.
+*   **Plugins**: new plugins *Event list with filter* and *Performance list
+    with filter* (not cached) replace the quick menu and the option *Don't
+    cache plugin contents*. Run the wizard ``t3eventsPluginMigration``. A
+    former quick menu now shows the list itself; check whether its separate
+    list page is still needed.
 
 Changes in 4.0
 ==============
