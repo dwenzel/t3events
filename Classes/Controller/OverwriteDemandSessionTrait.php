@@ -13,7 +13,8 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  * Keeps the filter and sort selection of a visitor (overwriteDemand) in the
  * frontend session.
  *
- * - Only plugins with the option "Don't cache plugin contents"
+ * - Only the lists with filter (action filterList) and plugins with the
+ *   option "Don't cache plugin contents"
  *   (settings.cache.notCacheable, rendered as COA_INT) use the session. A cached
  *   plugin would put the selection of one visitor into the page cache for
  *   everybody; it only applies the overwriteDemand argument of the request.
@@ -89,7 +90,8 @@ trait OverwriteDemandSessionTrait
      */
     protected function isUncachedPlugin(): bool
     {
-        return (bool)($this->settings['cache']['notCacheable'] ?? false);
+        return $this->request->getControllerActionName() === 'filterList'
+            || (bool)($this->settings['cache']['notCacheable'] ?? false);
     }
 
     /**

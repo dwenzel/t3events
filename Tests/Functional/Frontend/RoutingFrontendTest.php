@@ -172,18 +172,6 @@ class RoutingFrontendTest extends AbstractShowcaseFrontendTestCase
         );
     }
 
-    /**
-     * Adds TypoScript setup to the extension template of the showcase root page,
-     * after the static TypoScript of t3events.
-     */
-    protected function addShowcaseTypoScript(string $typoScript): void
-    {
-        $connection = $this->get(ConnectionPool::class)->getConnectionForTable('sys_template');
-        $pid = $this->uids['pages']['NEWshowcaseRoot'];
-        $config = (string)$connection->select(['config'], 'sys_template', ['pid' => $pid])->fetchOne();
-        $connection->update('sys_template', ['config' => $config . LF . $typoScript], ['pid' => $pid]);
-    }
-
     protected function slugOf(string $event): string
     {
         return (string)$this->get(ConnectionPool::class)

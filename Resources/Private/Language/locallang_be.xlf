@@ -81,6 +81,10 @@
               <trans-unit id="plugin.combined.title"><source>Events</source></trans-unit>
               <trans-unit id="plugin.eventlist.title"><source>Event list</source></trans-unit>
               <trans-unit id="plugin.performancelist.title"><source>Performance list</source></trans-unit>
+              <trans-unit id="plugin.eventfilterlist.title"><source>Event list with filter</source></trans-unit>
+              <trans-unit id="plugin.eventfilterlist.description"><source>Event list with a filter and sort form for visitors. Not cached; for lists without visitor input use "Event list".</source></trans-unit>
+              <trans-unit id="plugin.performancefilterlist.title"><source>Performance list with filter</source></trans-unit>
+              <trans-unit id="plugin.performancefilterlist.description"><source>Performance list with a filter and sort form for visitors. Not cached; for lists without visitor input use "Performance list".</source></trans-unit>
               <trans-unit id="plugin.combined.description"><source>Former combined plugin without settings; use "Event list" or "Performance list".</source></trans-unit>
               <trans-unit id="plugin.eventlist.description"><source>List of events with their dates, and the detail view of an event.</source></trans-unit>
               <trans-unit id="plugin.performancelist.description"><source>List of single dates (performances), one entry per date.</source></trans-unit>

@@ -414,6 +414,16 @@ nothing.
 Use uncached plugins only where visitors change the list (sort form, filter
 form). On a cached plugin the visitor's selection is not applied.
 
+The plugins *Event list with filter* and *Performance list with filter* are
+always uncached (``USER_INT``); the page around them stays cached. Their
+arguments (``tx_t3events_eventfilterlist[…]``,
+``tx_t3events_performancefilterlist[…]``) are excluded from the cHash
+(``$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters']``,
+set by t3events), so the filter form can use GET and filter URLs work without
+cHash, also with ``enforceValidation``. A page with an uncached plugin cannot
+send client cache headers (``config.sendCacheHeaders``); pages with only
+*Event list* and *Performance list* plugins can.
+
 ..  _plugin-visitor:
 
 Sorting and filtering by visitors
@@ -432,7 +442,8 @@ selection is applied on top of the plugin settings:
     *   -   ``overwriteDemand[sortBy]``, ``[sortDirection]``
         -   Order by the property (e.g. ``performances.date`` or
             ``headline``) in the direction ``asc`` or ``desc``.
-    *   -   ``overwriteDemand[genre]``, ``[venue]``, ``[eventType]``
+    *   -   ``overwriteDemand[genre]``, ``[venue]``, ``[eventType]``,
+            ``[categories]``
         -   Restrict to the given uids (comma separated).
     *   -   ``overwriteDemand[period]``, ``[periodType]``, ``[startDate]``,
             ``[endDate]``
@@ -462,9 +473,24 @@ A cached plugin never reads or stores the session, so the selection of one
 visitor cannot end up in the page cache. It only applies a selection that is
 part of the request (URL with a valid cHash).
 
-..  note::
+Lists with filter
+-----------------
 
-    The filter form of earlier versions (quick menu) cannot be selected in
-    the plugin form in 4.0. A custom template can render the partial
-    ``Common/Filter`` with the same arguments. See :ref:`known-problems`
-    for the limitations of the form.
+*Event list with filter* and *Performance list with filter* (action
+``filterList``) replace the quick menu of earlier versions. They render the
+form (partial ``Common/FilterForm``) and the list in one content element:
+
+*   The form is sent with GET to the current page. Fields: search term,
+    genre, venue, event type, category, order and direction.
+*   The genres, venues and event types offered are the ones selected in the
+    plugin or, if none are selected, all of the storage folder. Categories
+    are only offered if selected in the plugin.
+*   The selection is also kept in the session for this content element; the
+    link *Reset* removes it.
+*   The list is paginated (``settings.<controller>.list.itemsPerPage``,
+    default 5 for events and 10 for performances); the page links keep the
+    filter.
+*   The plugins use the settings of the lists
+    (``settings.<controller>.list.*``) and the same plugin options.
+*   List items link to the detail view of the *Event list* plugin on the
+    *Detail Page*.

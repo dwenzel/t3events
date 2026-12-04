@@ -48,6 +48,25 @@ ExtensionManagementUtility::addPiFlexFormValue(
     't3events_performancelist'
 );
 
+// Lists with filter (not cached), see ext_localconf.php
+foreach (['EventFilterList' => 'ext-t3events-event', 'PerformanceFilterList' => 'ext-t3events-performance'] as $pluginName => $icon) {
+    $key = strtolower($pluginName);
+    ExtensionUtility::registerPlugin(
+        't3events',
+        $pluginName,
+        'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.' . $key . '.title',
+        $icon,
+        'plugins',
+        'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:plugin.' . $key . '.description',
+    );
+    ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,pages,recursive,', 't3events_' . $key, 'after:subheader');
+    ExtensionManagementUtility::addPiFlexFormValue(
+        '*',
+        'FILE:EXT:t3events/Configuration/FlexForms/flexform_eventlist.xml',
+        't3events_' . $key
+    );
+}
+
 $temporaryColumns = [
     'tx_t3events_event' => [
         'config' => [

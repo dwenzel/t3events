@@ -548,6 +548,27 @@
 		<trans-unit id="tx_t3events_domain_model_performance.relatedSchedules" xml:space="preserve">
 			<source>Further dates</source>
 		</trans-unit>
+		<trans-unit id="tx_t3events.filter.legend" xml:space="preserve">
+			<source>Filter</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.filter.genre" xml:space="preserve">
+			<source>Genre</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.filter.venue" xml:space="preserve">
+			<source>Venue</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.filter.eventType" xml:space="preserve">
+			<source>Event type</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.filter.category" xml:space="preserve">
+			<source>Category</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.filter.sortBy" xml:space="preserve">
+			<source>Sort by</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.filter.submit" xml:space="preserve">
+			<source>Apply</source>
+		</trans-unit>
 	</body>
 	</file>
 </xliff>

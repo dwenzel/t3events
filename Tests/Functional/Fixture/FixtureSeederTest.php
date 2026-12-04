@@ -40,7 +40,7 @@ class FixtureSeederTest extends FunctionalTestCase
     public static function seededTableDataProvider(): array
     {
         return [
-            'pages (root page and showcase tree)' => ['pages', 1 + 7],
+            'pages (root page and showcase tree)' => ['pages', 1 + 9],
             'template' => ['sys_template', 1],
             'event types' => ['tx_t3events_domain_model_eventtype', 3],
             'genres' => ['tx_t3events_domain_model_genre', 3],
@@ -51,7 +51,7 @@ class FixtureSeederTest extends FunctionalTestCase
             'locations' => ['tx_t3events_domain_model_eventlocation', 1],
             'events' => ['tx_t3events_domain_model_event', 7],
             'performances' => ['tx_t3events_domain_model_performance', 9],
-            'content elements' => ['tt_content', 5],
+            'content elements' => ['tt_content', 7],
             'event genre relations' => ['tx_t3events_event_genre_mm', 6],
             'event venue relations' => ['tx_t3events_event_venue_mm', 7],
             'event audience relations' => ['tx_t3events_event_audience_mm', 7],
@@ -76,7 +76,7 @@ class FixtureSeederTest extends FunctionalTestCase
         $report = $this->subject->seed(self::PARENT_PAGE, new \DateTimeImmutable('today'));
 
         self::assertSame($expectedCount, $this->countRows($table));
-        self::assertSame(7, $report['purged']['pages']);
+        self::assertSame(9, $report['purged']['pages']);
     }
 
     #[Test]

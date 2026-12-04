@@ -26,6 +26,13 @@ t3events provides its plugins as content elements. In the page module, click
     *   -   Performance list
         -   One entry per performance (date). Links to the detail view of the
             event, so its detail page needs an *Event list* plugin.
+    *   -   Event list with filter
+        -   Event list with a form for visitors: search term, genre, venue,
+            event type, category and order. Use it only where visitors filter
+            the list; it is not cached. Links to the detail page of an
+            *Event list* plugin.
+    *   -   Performance list with filter
+        -   Performance list with the same form for visitors, not cached.
     *   -   Events
         -   Combined plugin of earlier versions. In 4.0 it has no settings and
             always shows an event list; do not use it for new content (see
