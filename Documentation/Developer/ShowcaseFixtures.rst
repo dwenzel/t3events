@@ -136,9 +136,7 @@ settings in the plugin form:
 - sheet "Pages": detail page, list page
 
 The command stores the storage folder in the field *Record storage page* of
-each content element. The plugin form does not show this field in 4.0; on
-your own site set the storage folder in TypoScript (see
-:ref:`plugin-storage`).
+each content element (tab *Configuration*, see :ref:`plugin-storage`).
 
 Points worth noting:
 

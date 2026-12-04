@@ -129,7 +129,8 @@ Pages
 Which records are shown
 =======================
 
-The plugin shows records from the storage folder configured by the
-integrator in TypoScript; the form has no field to choose a folder (see
-:ref:`plugin-storage`). Hidden records and records outside their start and
+The plugin shows records from the folder selected in *Record storage page*
+(tab *Configuration*, with *Recursive* also from its subfolders) or, if the
+field is empty, from the storage folder configured by the integrator in
+TypoScript (see :ref:`plugin-storage`). Hidden records and records outside their start and
 stop time are never shown.
