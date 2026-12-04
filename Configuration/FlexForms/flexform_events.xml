@@ -389,7 +389,7 @@
                     </settings.genres>
                     <!-- Event types -->
                     <settings.eventTypes>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.quick_menu.type.eventtypes</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.quick_menu.type.eventTypes</label>
                         <config>
                             <type>group</type>
                             <allowed>tx_t3events_domain_model_eventtype</allowed>

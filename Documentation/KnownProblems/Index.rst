@@ -26,8 +26,7 @@ Known problems of 4.0 and their issues on GitHub:
     *   -   Conjunction differs between the plugins; range of
             the period *specific* counted from today; empty plugin options
             override TypoScript; default limit 100; no pagination for
-            performance lists; missing labels and plugin icons; page TSconfig
-            not found on case-sensitive file systems; no field *Record
+            performance lists; missing plugin icons; no field *Record
             storage page*.
         -   `#155 <https://github.com/dwenzel/t3events/issues/155>`__
     *   -   Combined plugin *Events* without settings; order of the upgrade
@@ -44,8 +43,8 @@ Known problems of 4.0 and their issues on GitHub:
             in the page cache; sorting replaces the stored filter.
         -   Fixed in the next 4.0.x release, see
             `#158 <https://github.com/dwenzel/t3events/issues/158>`__
-    *   -   Frontend findings of the showcase (status filter, time offset,
-            labels); time fields shown as dates in the performance form.
+    *   -   Frontend findings of the showcase (time offset); time fields shown
+            as dates in the performance form.
         -   `#138 <https://github.com/dwenzel/t3events/issues/138>`__
     *   -   Unused code, iCalendar page types not working.
         -   `#159 <https://github.com/dwenzel/t3events/issues/159>`__

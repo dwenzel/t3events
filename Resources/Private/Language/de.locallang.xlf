@@ -598,6 +598,38 @@
                 <source>Content Elements</source>
                 <target>Inhaltselemente</target>
             </trans-unit>
+            <trans-unit id="tx_t3events.proximity-search" approved="yes" xml:space="preserve">
+                <source>Proximity search</source>
+                <target>Umkreissuche</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.extendedSearchForm.searchTerm" approved="yes" xml:space="preserve">
+                <source>Search term</source>
+                <target>Suchbegriff</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.extendedSearchForm.placeholder.searchTerm" approved="yes" xml:space="preserve">
+                <source>Search term</source>
+                <target>Suchbegriff</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events.sorting" approved="yes" xml:space="preserve">
+                <source>Sorting</source>
+                <target>Sortierung</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_performance.audience" approved="yes" xml:space="preserve">
+                <source>Audience</source>
+                <target>Zielgruppe</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_performance.image" approved="yes" xml:space="preserve">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_performance.relatedSchedules" approved="yes" xml:space="preserve">
+                <source>Further dates</source>
+                <target>Weitere Termine</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.headline" approved="yes" xml:space="preserve">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

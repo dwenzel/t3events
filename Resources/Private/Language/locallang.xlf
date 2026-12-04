@@ -269,7 +269,7 @@
 			<source>genre</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.headline" xml:space="preserve">
-			<source>Titel</source>
+			<source>Title</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.keywords" xml:space="preserve">
 			<source>keywords</source>
@@ -521,6 +521,33 @@
 		<trans-unit id="tx_t3events_domain_model_event.content_elements">
 			<source>Content Elements</source>
 		</trans-unit>
-		</body>
+		<trans-unit id="button.show" xml:space="preserve">
+			<source>Details</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.hint.advanceBookingFee" xml:space="preserve">
+			<source>*Prices include the advance booking fee.</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.proximity-search" xml:space="preserve">
+			<source>Proximity search</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.extendedSearchForm.searchTerm" xml:space="preserve">
+			<source>Search term</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.extendedSearchForm.placeholder.searchTerm" xml:space="preserve">
+			<source>Search term</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.sorting" xml:space="preserve">
+			<source>Sorting</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_performance.audience" xml:space="preserve">
+			<source>Audience</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_performance.image" xml:space="preserve">
+			<source>Image</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_performance.relatedSchedules" xml:space="preserve">
+			<source>Further dates</source>
+		</trans-unit>
+	</body>
 	</file>
 </xliff>

@@ -45,6 +45,7 @@
               <trans-unit id="flexforms_general.mode.quick_menu"><source>Quick Menu</source></trans-unit>
               <trans-unit id="flexforms_general.pages"><source>Pages</source></trans-unit>
               <trans-unit id="flexforms_general.period"><source>Period</source></trans-unit>
+              <trans-unit id="flexforms_general.legendPeriodConstraints"><source>Legend: period</source></trans-unit>
               <trans-unit id="flexforms_general.period.all"><source>all</source></trans-unit>
               <trans-unit id="flexforms_general.period.futureOnly"><source>future only</source></trans-unit>
               <trans-unit id="flexforms_general.period.pastOnly"><source>past only</source></trans-unit>

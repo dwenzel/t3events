@@ -182,8 +182,9 @@ as a list of ``[label, value]`` pairs. The selected key is available as
 ``{settings.templateLayout}`` in the templates.
 
 t3events adds the layout ``2`` (short performance list) with its page
-TSconfig. On case-sensitive file systems this file is not found in 4.0 (see
-:ref:`known-problems`); add the definition above to your page TSconfig.
+TSconfig (``Configuration/page.tsconfig``). Earlier 4.0 versions did not
+find this file on case-sensitive file systems; there, add the definition
+above to your page TSconfig.
 
 ..  _typoscript-modules:
 
