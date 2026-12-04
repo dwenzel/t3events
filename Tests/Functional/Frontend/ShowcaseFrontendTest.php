@@ -7,6 +7,8 @@ namespace DWenzel\T3events\Tests\Functional\Frontend;
 use DWenzel\T3events\Fixture\ShowcaseFixtures;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\CMS\Core\Information\Typo3Version;
 
 /**
@@ -116,6 +118,46 @@ class ShowcaseFrontendTest extends AbstractShowcaseFrontendTestCase
             $this->uidsOf(self::EVENT_TABLE, $expectedEvents),
             $this->attributeValues($response, 'data-t3events-event')
         );
+    }
+
+    /**
+     * The uncached list keeps the sort selection in the frontend session of the visitor.
+     */
+    #[Test]
+    public function sortSelectionOfUncachedListIsKeptInTheSession(): void
+    {
+        $sorted = $this->postForm(
+            self::SHOWCASE_URL . 'upcoming-events',
+            ['tx_t3events_eventlist' => ['overwriteDemand' => ['sortBy' => 'headline', 'sortDirection' => 'asc']]]
+        );
+        $cookie = $this->sessionCookie($sorted);
+        self::assertNotSame([], $cookie, 'The frontend session is started');
+
+        $expected = $this->uidsOf(
+            self::EVENT_TABLE,
+            ['NEWeventTheatre', 'NEWeventJazz', 'NEWeventCancelled', 'NEWeventWorkshop', 'NEWeventFestival']
+        );
+        $again = $this->executeFrontendSubRequest(
+            (new InternalRequest(self::SHOWCASE_URL . 'upcoming-events'))->withCookieParams($cookie)
+        );
+        self::assertSame($expected, $this->attributeValues($again, 'data-t3events-event'));
+
+        $otherVisitor = $this->request(self::SHOWCASE_URL . 'upcoming-events');
+        self::assertNotSame($expected, $this->attributeValues($otherVisitor, 'data-t3events-event'));
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function sessionCookie(ResponseInterface $response): array
+    {
+        foreach ($response->getHeader('Set-Cookie') as $header) {
+            if (preg_match('/^([^=;]+)=([^;]*)/', $header, $matches) === 1) {
+                return [$matches[1] => urldecode($matches[2])];
+            }
+        }
+
+        return [];
     }
 
     #[Test]

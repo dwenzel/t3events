@@ -78,6 +78,10 @@ class Typo3Session implements SessionInterface
      */
     public function setNamespace(string $namespace): void
     {
+        if ($namespace !== $this->namespace) {
+            // the cached data belongs to the previous namespace
+            $this->data = [];
+        }
         $this->namespace = $namespace;
     }
 }

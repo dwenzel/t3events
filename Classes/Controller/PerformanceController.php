@@ -45,7 +45,7 @@ class PerformanceController
 {
     use
         DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait,
-        SearchTrait, SessionTrait,
+        OverwriteDemandSessionTrait, SearchTrait, SessionTrait,
         SettingsUtilityTrait, TranslateTrait;
 
     const PERFORMANCE_LIST_ACTION = 'listAction';
@@ -77,16 +77,7 @@ class PerformanceController
         $this->settings = $this->mergeSettings();
         $contentObject = $this->request->getAttribute('currentContentObject');
         $this->contentObject = $contentObject instanceof ContentObjectRenderer ? $contentObject : null;
-        if ($this->request->hasArgument(SI::OVERWRITE_DEMAND)) {
-            $this->session->set(
-                'tx_t3events_overwriteDemand',
-                serialize($this->request->getArgument(SI::OVERWRITE_DEMAND))
-            );
-        }
-
-        if ($this->request->hasArgument(SI::RESET_DEMAND)) {
-            $this->session->clean();
-        }
+        $this->initializeOverwriteDemandSession();
     }
 
     /**
@@ -96,14 +87,7 @@ class PerformanceController
      */
     public function listAction(?array $overwriteDemand = null): ResponseInterface
     {
-        if ($overwriteDemand === null){
-            $overwriteDemand = [];
-            $sessionData = $this->session->get('tx_t3events_overwriteDemand');
-            if (is_string($sessionData)) {
-                $unserialized = unserialize($sessionData, ['allowed_classes' => false]);
-                $overwriteDemand = is_array($unserialized) ? $unserialized : [];
-            }
-        }
+        $overwriteDemand = $this->resolveOverwriteDemand($overwriteDemand);
 
         $demand = $this->performanceDemandFactory->createFromSettings($this->settings);
         $this->overwriteDemandObject($demand, $overwriteDemand);
@@ -158,8 +142,7 @@ class PerformanceController
      */
     public function quickMenuAction(): ResponseInterface
     {
-        $sessionValue = $this->session->get('tx_t3events_overwriteDemand');
-        $overwriteDemand = is_string($sessionValue) ? unserialize($sessionValue, ['allowed_classes' => false]) : [];
+        $overwriteDemand = $this->getStoredOverwriteDemand();
 
         // get filter options from plugin
         $filterConfiguration = [

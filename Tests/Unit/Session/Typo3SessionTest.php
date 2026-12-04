@@ -45,8 +45,7 @@ class Typo3SessionTest extends UnitTestCase
     {
         parent::setUp();
         $this->subject = $this->getAccessibleMock(
-            Typo3Session::class, [], [], '', false);
-        $this->subject->setNamespace(self::SESSION_NAMESPACE);
+            Typo3Session::class, [], [self::SESSION_NAMESPACE]);
 
         $this->feUser = $this->getAccessibleMock(
             FrontendUserAuthentication::class, ['setKey', 'getKey', 'storeSessionData'], [], '', false
@@ -133,6 +132,23 @@ class Typo3SessionTest extends UnitTestCase
             $value,
             $this->subject->get($identifier)
         );
+    }
+
+    /**
+     * @test
+     */
+    public function getReadsDataOfNewNamespaceAfterNamespaceChange()
+    {
+        $this->feUser->expects($this->exactly(2))
+            ->method('getKey')
+            ->willReturnCallback(fn(string $type, string $namespace) => match ($namespace) {
+                self::SESSION_NAMESPACE => ['bar' => 'first'],
+                'other' => ['bar' => 'second'],
+            });
+
+        $this->assertSame('first', $this->subject->get('bar'));
+        $this->subject->setNamespace('other');
+        $this->assertSame('second', $this->subject->get('bar'));
     }
 
     /**

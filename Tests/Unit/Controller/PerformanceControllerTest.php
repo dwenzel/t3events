@@ -175,23 +175,19 @@ class PerformanceControllerTest extends UnitTestCase
     /**
      * @test
      */
-    public function initializeActionSetsOverwriteDemandInSession()
+    public function initializeActionInitializesOverwriteDemandSession()
     {
+        $this->subject = $this->getAccessibleMock(
+            PerformanceController::class,
+            ['initializeOverwriteDemandSession'],
+            [], '', false
+        );
         $this->subject->_set(SI::SETTINGS, []);
+        $this->subject->_set('request', $this->getMockBuilder(Request::class)->disableOriginalConstructor()->getMock());
         $this->mockSettingsUtility();
-        $overwriteDemand = ['foo'];
-        $mockSession = $this->subject->_get('session');
-        $mockRequest = $this->subject->_get('request');
-        $mockRequest->expects(self::exactly(2))
-            ->method('hasArgument')
-            ->willReturnCallback(fn(string $name) => $name === SI::OVERWRITE_DEMAND);
-        $mockRequest->expects(self::once())
-            ->method('getArgument')
-            ->will(self::returnValue($overwriteDemand));
 
-        $mockSession->expects(self::once())
-            ->method('set')
-            ->with('tx_t3events_overwriteDemand', serialize($overwriteDemand));
+        $this->subject->expects(self::once())
+            ->method('initializeOverwriteDemandSession');
 
         $this->subject->initializeAction();
     }
@@ -446,7 +442,7 @@ class PerformanceControllerTest extends UnitTestCase
     {
         $this->subject = $this->getAccessibleMock(
             PerformanceController::class,
-            ['overwriteDemandObject', 'createDemandFromSettings', 'emitSignal', 'addPageCacheTags', 'htmlResponse'],
+            ['overwriteDemandObject', 'createDemandFromSettings', 'emitSignal', 'addPageCacheTags', 'htmlResponse', 'resolveOverwriteDemand'],
             [], '', false
         );
         /** @var PerformanceRepository|\PHPUnit_Framework_MockObject_MockObject $repository */
@@ -486,9 +482,10 @@ class PerformanceControllerTest extends UnitTestCase
     {
         $this->subject = $this->getAccessibleMock(
             \DWenzel\T3events\Controller\PerformanceController::class,
-            ['overwriteDemandObject', 'emitSignal', 'addPageCacheTags', 'htmlResponse'],
+            ['overwriteDemandObject', 'emitSignal', 'addPageCacheTags', 'htmlResponse', 'resolveOverwriteDemand'],
             [], '', false
         );
+        $this->subject->method('resolveOverwriteDemand')->willReturn([]);
         /** @var PerformanceRepository|\PHPUnit_Framework_MockObject_MockObject $repository */
         $repository = $this->getMockBuilder(PerformanceRepository::class)
             ->disableOriginalConstructor()
@@ -563,13 +560,17 @@ class PerformanceControllerTest extends UnitTestCase
      */
     public function quickMenuActionGetsOverwriteDemandFromSession()
     {
+        $this->subject = $this->getAccessibleMock(
+            PerformanceController::class,
+            ['emitSignal', 'htmlResponse', 'getStoredOverwriteDemand'],
+            [], '', false
+        );
+        $this->subject->_set('view', $this->view);
+        $this->subject->_set(SI::SETTINGS, []);
         $this->injectMockRepositories(['findMultipleByUid', 'findAll']);
-        $mockSession = $this->getMockBuilder(SessionInterface::class)
-            ->onlyMethods(['get', 'set', 'has', 'clean', 'setNamespace'])
-            ->getMock();
-        $mockSession->expects(self::once())
-            ->method('get');
-        $this->subject->_set('session', $mockSession);
+        $this->subject->expects(self::once())
+            ->method('getStoredOverwriteDemand')
+            ->willReturn([]);
         $this->subject->expects(self::once())
             ->method('emitSignal')
             ->will(self::returnValue([]));

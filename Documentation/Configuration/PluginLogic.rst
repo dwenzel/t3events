@@ -29,12 +29,14 @@ Overview
 #.  **Merging the settings.** TypoScript settings, the plugin options of the
     content element and controller specific TypoScript are merged into one
     settings array (see :ref:`plugin-settings-merge`).
-#.  **Visitor input.** If the request contains a sort or filter selection
-    (``overwriteDemand``), it is stored in the visitor's session. If it
-    contains ``resetDemand``, the stored selection is removed.
+#.  **Visitor input.** If the plugin is not cached and the request contains
+    a sort or filter selection (``overwriteDemand``), it is merged into the
+    selection stored in the visitor's session for this content element. If
+    the request contains ``resetDemand``, the stored selection is removed.
 #.  **Building the demand.** A demand object is created from the settings
-    (see :ref:`plugin-demand`). The visitor's selection from the request or,
-    if the request has none, from the session is applied on top.
+    (see :ref:`plugin-demand`). The visitor's selection is applied on top:
+    for a plugin that is not cached the stored selection together with the
+    request, for a cached plugin only the selection in the request.
 #.  **Querying.** The repository converts the demand into constraints (see
     :ref:`plugin-filtering`), orderings (see :ref:`plugin-sorting`) and a
     limit, restricted to the storage folder (see :ref:`plugin-storage`).
@@ -425,11 +427,15 @@ The sort form is part of the event list template. It is shown if
 It offers *Date* and *Title* in both directions and preselects the order of
 the plugin.
 
-The selection is stored in the visitor's session and applied to the next
-requests **of all event lists (or all performance lists) of the site** until
-it is reset or the session ends. Submitting the sort form replaces the stored
-selection. If a site has several lists of the same type, give visitors a
-reset link or avoid uncached lists with forms on more than one page.
+If the plugin is not cached (*Don't cache plugin contents*), the selection
+is stored in the visitor's session **for this content element** and applied
+to its next requests until it is reset or the session ends. Other lists are
+not affected. A new selection is merged into the stored one, so sorting keeps
+a filter and vice versa.
+
+A cached plugin never reads or stores the session, so the selection of one
+visitor cannot end up in the page cache. It only applies a selection that is
+part of the request (URL with a valid cHash).
 
 ..  note::
 
