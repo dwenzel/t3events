@@ -52,7 +52,9 @@ Changes in 4.0
     ``list`` (see the wizard above).
 *   The combined plugin *Events* has no settings any more; use *Event list*
     and *Performance list*.
-*   Records can only be stored in folders, no longer on standard pages.
+*   Records can only be stored in folders by default. To keep records on
+    standard pages, turn on the extension setting
+    ``allowRecordsOnStandardPages`` (see :ref:`installation`).
 *   The plugin form has no field *Record storage page*; set the storage
     folder in TypoScript (see :ref:`plugin-storage`). Values stored in
     existing content elements are still used.

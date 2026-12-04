@@ -83,4 +83,22 @@ class EmConfigurationTest extends UnitTestCase
             $this->subject->isRespectPerformanceStoragePage()
         );
     }
+
+    /**
+     * @test
+     */
+    public function isAllowRecordsOnStandardPagesInitiallyReturnsFalse()
+    {
+        $this->assertFalse((new EmConfiguration([]))->isAllowRecordsOnStandardPages());
+    }
+
+    /**
+     * Values of the extension configuration are strings.
+     * @test
+     */
+    public function constructorSetsAllowRecordsOnStandardPagesFromString()
+    {
+        $this->assertTrue((new EmConfiguration(['allowRecordsOnStandardPages' => '1']))->isAllowRecordsOnStandardPages());
+        $this->assertFalse((new EmConfiguration(['allowRecordsOnStandardPages' => '0']))->isAllowRecordsOnStandardPages());
+    }
 }
