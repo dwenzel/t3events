@@ -1,3 +1,4 @@
+{namespace ts=DWenzel\T3events\ViewHelpers}
 <table class="tx-t3events">
 	<tr>
 		<td>
@@ -12,7 +13,7 @@
 			<f:translate key="tx_t3events_domain_model_performance.admission" />
 		</td>
 		<td>
-			{performance.admission}
+			<ts:format.time value="{performance.admission}" />
 		</td>
 	</tr>
 	<tr>
@@ -20,7 +21,7 @@
 			<f:translate key="tx_t3events_domain_model_performance.begin" />
 		</td>
 		<td>
-			{performance.begin}
+			<ts:format.time value="{performance.begin}" />
 		</td>
 	</tr>
 	<tr>
@@ -28,7 +29,7 @@
 			<f:translate key="tx_t3events_domain_model_performance.end" />
 		</td>
 		<td>
-			{performance.end}
+			<ts:format.time value="{performance.end}" />
 		</td>
 	</tr>
 	<tr>

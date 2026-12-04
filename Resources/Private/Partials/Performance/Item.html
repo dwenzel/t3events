@@ -1,3 +1,4 @@
+{namespace ts=DWenzel\T3events\ViewHelpers}
 <div class="performanceItem {f:if(condition:'{iteration.total}==1', then: 'open')}">
 	<div class="performance short">
 		<div class="performanceHeader clearfix">
@@ -10,10 +11,8 @@
 			<div class="infos date">
 				<div class="inside">
 					<strong><f:translate key="tx_t3events.date" />, <f:translate key="tx_t3events.time" />:</strong>
-					<f:cObject typoscriptObjectPath="lib.dateMe">
-						<f:format.date format="U">{performance.date}</f:format.date>
-					</f:cObject>
-					<f:format.date format="H:i">@{performance.begin}</f:format.date>
+					<f:format.date date="{performance.date}" pattern="EEE, dd.MM.yy" />
+					<ts:format.time value="{performance.begin}" />
 				</div>
 			</div>
 			<f:if condition="{performance.status}">
