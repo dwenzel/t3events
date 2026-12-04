@@ -290,4 +290,47 @@ class ShowcaseFrontendTest extends AbstractShowcaseFrontendTestCase
         self::assertSame(404, $response->getStatusCode());
         self::assertSame([], $this->attributeValues($response, 'data-t3events-performance-detail'));
     }
+
+    /**
+     * @return array<string, array{array<string, array<string, string>>, list<string>}>
+     */
+    public static function eventListPluginOptionsDataProvider(): array
+    {
+        return [
+            'statuses excluded: events with only cancelled performances are absent' => [
+                ['constraints' => ['settings.statuses' => 'NEWstatusCancelled', 'settings.excludeSelectedStatuses' => '1']],
+                ['NEWeventTheatre', 'NEWeventJazz'],
+            ],
+            'statuses selected: only events with a cancelled performance' => [
+                ['constraints' => ['settings.statuses' => 'NEWstatusCancelled', 'settings.excludeSelectedStatuses' => '0']],
+                ['NEWeventCancelled'],
+            ],
+            'sort option "Title" of the plugin form' => [
+                ['sDEF' => ['settings.order' => 'event.headline|asc']],
+                ['NEWeventTheatre', 'NEWeventJazz', 'NEWeventCancelled'],
+            ],
+        ];
+    }
+
+    /**
+     * Options of the plugin form on the list "Concerts only" (future concerts,
+     * by date: Cancelled, Theatre, Jazz).
+     *
+     * @param array<string, array<string, string>> $settingsBySheet
+     * @param list<string> $expectedEvents
+     */
+    #[Test]
+    #[DataProvider('eventListPluginOptionsDataProvider')]
+    public function eventListAppliesPluginOptions(array $settingsBySheet, array $expectedEvents): void
+    {
+        $this->configurePlugin('NEWcontentConcerts', $settingsBySheet);
+
+        $response = $this->request(self::SHOWCASE_URL . 'concerts');
+
+        self::assertSame(
+            $this->uidsOf(self::EVENT_TABLE, $expectedEvents),
+            $this->attributeValues($response, 'data-t3events-event')
+        );
+    }
 }
+

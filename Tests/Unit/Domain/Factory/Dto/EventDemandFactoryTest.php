@@ -82,7 +82,12 @@ class EventDemandFactoryTest extends UnitTestCase
             ['storagePages', '7,8,9', '7,8,9'],
             ['order', 'foo|bar,baz|asc', 'foo|bar,baz|asc'],
             // FlexForm option "manual sorting"
-            ['order', 'sorting|asc', 'sorting|asc']
+            ['order', 'sorting|asc', 'sorting|asc'],
+            // FlexForm option "Title" (shared with the performance list)
+            ['order', 'event.headline|asc', 'headline|asc'],
+            ['order', 'performances.date|asc, event.headline|desc', 'performances.date|asc,headline|desc'],
+            ['statuses', '1,2', '1,2'],
+            ['excludeSelectedStatuses', true, true],
         ];
     }
 

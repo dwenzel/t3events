@@ -7,6 +7,7 @@ namespace DWenzel\T3events\Tests\Functional\Frontend;
 use DWenzel\T3events\Fixture\FixtureSeeder;
 use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\Yaml\Yaml;
+use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
@@ -62,6 +63,38 @@ abstract class AbstractShowcaseFrontendTestCase extends FunctionalTestCase
         $seeder = $this->get(FixtureSeeder::class);
         $seeder->seed(1, new \DateTimeImmutable('today'));
         $this->uids = $seeder->getRecordUids();
+    }
+
+    /**
+     * Changes options of a showcase plugin. Values that are NEW ids of the
+     * fixtures are replaced by their uids.
+     *
+     * @param array<string, array<string, string>> $settingsBySheet sheet => [field => value]
+     */
+    protected function configurePlugin(string $contentNewId, array $settingsBySheet): void
+    {
+        $connection = $this->getConnectionPool()->getConnectionForTable('tt_content');
+        $uid = $this->uids['tt_content'][$contentNewId];
+        $flexForm = GeneralUtility::xml2array(
+            (string)$connection->select(['pi_flexform'], 'tt_content', ['uid' => $uid])->fetchOne()
+        );
+        $flexForm = is_array($flexForm) ? $flexForm : ['data' => []];
+        foreach ($settingsBySheet as $sheet => $fields) {
+            foreach ($fields as $field => $value) {
+                foreach ($this->uids as $uidsOfTable) {
+                    if (isset($uidsOfTable[$value])) {
+                        $value = (string)$uidsOfTable[$value];
+                        break;
+                    }
+                }
+                $flexForm['data'][$sheet]['lDEF'][$field]['vDEF'] = $value;
+            }
+        }
+        $connection->update(
+            'tt_content',
+            ['pi_flexform' => $this->get(FlexFormTools::class)->flexArray2Xml($flexForm)],
+            ['uid' => $uid]
+        );
     }
 
     protected function request(string $url): ResponseInterface
