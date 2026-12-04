@@ -23,8 +23,7 @@ Known problems of 4.0 and their issues on GitHub:
     *   -   Backend modules: filter fields never shown, schedule limit
             constant missing.
         -   `#154 <https://github.com/dwenzel/t3events/issues/154>`__
-    *   -   Conjunction differs between the plugins; range of
-            the period *specific* counted from today; empty plugin options
+    *   -   Conjunction differs between the plugins; empty plugin options
             override TypoScript; default limit 100; no pagination for
             performance lists; missing labels and plugin icons; page TSconfig
             not found on case-sensitive file systems; no field *Record

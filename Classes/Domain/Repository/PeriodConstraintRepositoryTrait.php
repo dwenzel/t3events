@@ -134,7 +134,12 @@ trait PeriodConstraintRepositoryTrait
             if ($periodType !== 'byDate') {
                 $startDate->setTime(0, 0, 0);
                 $startDate->modify($deltaStart);
+                // The range lasts the duration from the shifted start. Dates
+                // are stored as midnight of the day, so the first day after
+                // the range must not be included.
+                $endDate = clone $startDate;
                 $endDate->modify($deltaEnd);
+                $endDate->modify('-1 second');
             }
         }
     }
