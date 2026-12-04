@@ -18,6 +18,7 @@
               <trans-unit id="flexforms_general.dateDesc"><source>Date descending</source></trans-unit>
               <trans-unit id="flexforms_general.descending"><source>descending</source></trans-unit>
               <trans-unit id="flexforms_general.detailPage"><source>Detail Page</source></trans-unit>
+              <trans-unit id="flexforms_general.detailPage.description"><source>Page with an "Event list" plugin. Event and performance lists both link to the detail view of the event.</source></trans-unit>
               <trans-unit id="flexforms_general.displayPeriod"><source>Display Period</source></trans-unit>
               <trans-unit id="flexforms_general.displayPeriodDay"><source>Day</source></trans-unit>
               <trans-unit id="flexforms_general.displayPeriodMonth"><source>Month</source></trans-unit>
