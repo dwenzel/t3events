@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DWenzel\T3events\Tests\Functional\Frontend;
 
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Cache\Backend\TransientMemoryBackend;
 
 /**
  * Plugins "Event list with filter" and "Performance list with filter": a GET
@@ -19,6 +20,17 @@ class FilterPluginTest extends AbstractShowcaseFrontendTestCase
 {
     protected array $configurationToUseInTestInstance = [
         'FE' => ['cacheHash' => ['enforceValidation' => true]],
+        // Class schemas are not kept between the tests of this class. On
+        // TYPO3 13 / PHP 8.3 the class schema cache written by one test could
+        // not be read by a later one (unserialize() warning in
+        // AuthenticatedMessageDeserializer); the cache of a site is not affected.
+        'SYS' => [
+            'caching' => [
+                'cacheConfigurations' => [
+                    'extbase' => ['backend' => TransientMemoryBackend::class],
+                ],
+            ],
+        ],
     ];
 
     private const string EVENT_FILTER_URL = self::SHOWCASE_URL . 'events-with-filter';
