@@ -91,7 +91,9 @@ Constraints
 
 *Conjunction*
     Whether a record must match one (*Or*) or all (*And*) of the selected
-    venues, genres, event types and categories.
+    values of each field (venues, genres, event types, categories). If values
+    are selected in several fields, the record must match each of these
+    fields.
 
 *Venues*, *Genres*, *Event types*, *Categories*
     Restrict the list to records with these values. Empty means no

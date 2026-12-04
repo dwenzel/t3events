@@ -374,5 +374,70 @@ class ShowcaseFrontendTest extends AbstractShowcaseFrontendTestCase
             $this->attributeValues($response, 'data-t3events-event')
         );
     }
-}
 
+    /**
+     * Upcoming events by date: Festival (Jazz, Classical; Main hall), Cancelled
+     * (Classical; Main hall), Workshop (Studio), Theatre (Theatre; Studio),
+     * Jazz (Jazz; Main hall).
+     *
+     * @return array<string, array{array<string, string>, list<string>}>
+     */
+    public static function conjunctionDataProvider(): array
+    {
+        return [
+            'OR within genres, AND with venues' => [
+                [
+                    'settings.categoryConjunction' => 'OR',
+                    'settings.genres' => 'NEWgenreJazz,NEWgenreTheatre',
+                    'settings.venues' => 'NEWvenueStudio',
+                ],
+                ['NEWeventTheatre'],
+            ],
+            'OR within genres only' => [
+                ['settings.categoryConjunction' => 'OR', 'settings.genres' => 'NEWgenreJazz,NEWgenreTheatre'],
+                ['NEWeventFestival', 'NEWeventTheatre', 'NEWeventJazz'],
+            ],
+            'OR within venues, AND with event types' => [
+                [
+                    'settings.categoryConjunction' => 'OR',
+                    'settings.venues' => 'NEWvenueHall,NEWvenueStudio',
+                    'settings.eventTypes' => 'NEWtypeWorkshop,NEWtypeFestival',
+                ],
+                ['NEWeventFestival', 'NEWeventWorkshop'],
+            ],
+            'AND: all selected genres' => [
+                ['settings.categoryConjunction' => 'AND', 'settings.genres' => 'NEWgenreJazz,NEWgenreClassical'],
+                ['NEWeventFestival'],
+            ],
+            'AND across groups' => [
+                [
+                    'settings.categoryConjunction' => 'AND',
+                    'settings.genres' => 'NEWgenreClassical',
+                    'settings.venues' => 'NEWvenueHall',
+                ],
+                ['NEWeventFestival', 'NEWeventCancelled'],
+            ],
+        ];
+    }
+
+    /**
+     * The conjunction applies within each group (genres, venues, event types,
+     * categories); the groups are combined with AND, as in performance lists.
+     *
+     * @param array<string, string> $constraints
+     * @param list<string> $expectedEvents
+     */
+    #[Test]
+    #[DataProvider('conjunctionDataProvider')]
+    public function eventListAppliesConjunctionWithinEachGroup(array $constraints, array $expectedEvents): void
+    {
+        $this->configurePlugin('NEWcontentUpcoming', ['constraints' => $constraints]);
+
+        $response = $this->request(self::SHOWCASE_URL . 'upcoming-events');
+
+        self::assertSame(
+            $this->uidsOf(self::EVENT_TABLE, $expectedEvents),
+            $this->attributeValues($response, 'data-t3events-event')
+        );
+    }
+}

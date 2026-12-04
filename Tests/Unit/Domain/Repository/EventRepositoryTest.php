@@ -92,16 +92,17 @@ class EventRepositoryTest extends UnitTestCase
      * @test
      * @covers ::createConstraintsFromDemand
      */
-    public function createConstraintsFromDemandCallsCreateCategoryConstraints()
+    public function createConstraintsFromDemandCallsCreateClassificationConstraints()
     {
         $this->fixture = $this->getAccessibleMock(EventRepository::class,
-            ['createCategoryConstraints'], [], '', false);
+            ['createClassificationConstraints'], [], '', false);
         $demand = $this->getMockEventDemand();
         $query = $this->getMockQuery();
 
         $this->fixture->expects($this->once())
-            ->method('createCategoryConstraints')
-            ->with($query, $demand);
+            ->method('createClassificationConstraints')
+            ->with($query, $demand)
+            ->willReturn([]);
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
@@ -238,25 +239,31 @@ class EventRepositoryTest extends UnitTestCase
      * @test
      * @covers ::createConstraintsFromDemand
      */
-    public function createConstraintsFromDemandCombinesCategoryConstraints()
+    public function createConstraintsFromDemandCombinesEachClassificationGroup()
     {
         $this->fixture = $this->getAccessibleMock(
             EventRepository::class,
-            ['createCategoryConstraints', 'combineConstraints'], [], '', false);
-        $demand = $this->getMockEventDemand();
-        $constraints = [];
+            ['createClassificationConstraints', 'combineConstraints'], [], '', false);
+        $demand = $this->getMockEventDemand(['getCategoryConjunction']);
+        $demand->method('getCategoryConjunction')->willReturn('OR');
         $query = $this->getMockQuery();
-        $mockCategoryConstraints = ['foo'];
+        $genreConstraints = ['genre1', 'genre2'];
+        $venueConstraints = ['venue1'];
 
         $this->fixture->expects($this->once())
-            ->method('createCategoryConstraints')
+            ->method('createClassificationConstraints')
             ->with($query, $demand)
-            ->willReturn($mockCategoryConstraints);
-        $this->fixture->expects($this->once())
+            ->willReturn(['genre' => $genreConstraints, 'venue' => $venueConstraints]);
+        $calls = [];
+        $this->fixture->expects($this->exactly(2))
             ->method('combineConstraints')
-            ->with($query, $constraints, $mockCategoryConstraints, null);
+            ->willReturnCallback(function ($query, $constraints, $additionalConstraints, $conjunction) use (&$calls): void {
+                $calls[] = [$additionalConstraints, $conjunction];
+            });
 
         $this->fixture->createConstraintsFromDemand($query, $demand);
+
+        $this->assertSame([[$genreConstraints, 'OR'], [$venueConstraints, 'OR']], $calls);
     }
 
     /**

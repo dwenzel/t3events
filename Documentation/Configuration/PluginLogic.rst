@@ -245,19 +245,15 @@ records with the selected values. Empty fields do not restrict.
 
 ..  list-table::
     :header-rows: 1
-    :widths: 20 40 40
+    :widths: 20 80
 
     *   -   Conjunction
-        -   Event list
-        -   Performance list
+        -   Effect (event and performance list)
     *   -   Or (default)
-        -   The event matches **any** selected venue, genre, event type or
-            category.
         -   Within each field, any selected value matches; the fields are
-            combined with AND (e.g. one of the genres and one of the
-            categories).
+            combined with AND. Example: genres *Jazz*, *Theatre* and venue
+            *Studio* select jazz or theatre events in the studio.
     *   -   And
-        -   The event matches **all** selected values of all fields.
         -   Within each field, all selected values must match; the fields are
             combined with AND.
 
