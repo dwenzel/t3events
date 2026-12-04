@@ -21,6 +21,10 @@ services:
   DWenzel\T3events\Resource\CoreResourceFactoryInterface: '@DWenzel\T3events\Resource\CoreResourceFactoryAdapter'
   DWenzel\T3events\Session\SessionInterface: '@DWenzel\T3events\Session\Typo3Session'
 
+  # One instance per controller: the namespace is set per plugin
+  DWenzel\T3events\Session\Typo3Session:
+    shared: false
+
   DWenzel\T3events\Command\SeedFixturesCommand:
     tags:
       - name: console.command

@@ -152,23 +152,18 @@ class EventControllerTest extends UnitTestCase
     /**
      * @test
      */
-    public function initializeActionSetsOverwriteDemandInSession()
+    public function initializeActionInitializesOverwriteDemandSession()
     {
+        $this->subject = $this->getAccessibleMock(
+            EventController::class,
+            ['initializeOverwriteDemandSession'],
+            [], '', false
+        );
         $this->subject->_set(SI::SETTINGS, []);
         $this->mockSettingsUtility();
-        $overwriteDemand = ['foo'];
-        $mockSession = $this->subject->_get('session');
-        $mockRequest = $this->subject->_get('request');
-        $mockRequest->expects($this->exactly(2))
-            ->method('hasArgument')
-            ->willReturnCallback(fn(string $name) => $name === SI::OVERWRITE_DEMAND);
-        $mockRequest->expects($this->once())
-            ->method('getArgument')
-            ->willReturn($overwriteDemand);
 
-        $mockSession->expects($this->once())
-            ->method('set')
-            ->with('tx_t3events_overwriteDemand', serialize($overwriteDemand));
+        $this->subject->expects($this->once())
+            ->method('initializeOverwriteDemandSession');
 
         $this->subject->initializeAction();
     }

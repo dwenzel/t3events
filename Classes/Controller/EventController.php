@@ -43,7 +43,7 @@ use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 class EventController extends ActionController
 {
     use DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait,
-        SettingsUtilityTrait, SearchTrait, TranslateTrait;
+        OverwriteDemandSessionTrait, SettingsUtilityTrait, SearchTrait, TranslateTrait;
 
     const EVENT_QUICK_MENU_ACTION = 'quickMenuAction';
     const EVENT_LIST_ACTION = 'listAction';
@@ -63,16 +63,7 @@ class EventController extends ActionController
     public function initializeAction(): void
     {
         $this->settings = $this->mergeSettings();
-        if ($this->request->hasArgument(SI::OVERWRITE_DEMAND)) {
-            $this->session->set(
-                'tx_t3events_overwriteDemand',
-                serialize($this->request->getArgument(SI::OVERWRITE_DEMAND))
-            );
-        }
-
-        if ($this->request->hasArgument(SI::RESET_DEMAND)) {
-            $this->session->clean();
-        }
+        $this->initializeOverwriteDemandSession();
     }
 
     /**
@@ -82,13 +73,7 @@ class EventController extends ActionController
      */
     public function listAction(?array $overwriteDemand = null, int $currentPage = 1): ResponseInterface
     {
-        if ($overwriteDemand === null) {
-            $sessionValue = $this->session->get('tx_t3events_overwriteDemand');
-            $overwriteDemand = is_string($sessionValue) ? unserialize($sessionValue, ['allowed_classes' => false]) : [];
-            if (!is_array($overwriteDemand)) {
-                $overwriteDemand = [];
-            }
-        }
+        $overwriteDemand = $this->resolveOverwriteDemand($overwriteDemand);
 
         $demand = $this->eventDemandFactory->createFromSettings($this->settings);
         $this->overwriteDemandObject($demand, $overwriteDemand);
@@ -183,9 +168,7 @@ class EventController extends ActionController
      */
     public function quickMenuAction(): ResponseInterface
     {
-        // get session data
-        $sessionValue = $this->session->get('tx_t3events_overwriteDemand');
-        $overwriteDemand = is_string($sessionValue) ? unserialize($sessionValue, ['allowed_classes' => false]) : null;
+        $overwriteDemand = $this->getStoredOverwriteDemand();
 
         // get filter options from plugin
         $genres = $this->genreRepository->findMultipleByUid($this->settings[SI::GENRES], 'title');
