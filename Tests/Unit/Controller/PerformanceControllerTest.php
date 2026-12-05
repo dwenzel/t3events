@@ -26,11 +26,7 @@ use DWenzel\T3events\Domain\Factory\Dto\PerformanceDemandFactory;
 use DWenzel\T3events\Domain\Model\Dto\PerformanceDemand;
 use DWenzel\T3events\Domain\Model\Dto\Search;
 use DWenzel\T3events\Domain\Model\Performance;
-use DWenzel\T3events\Domain\Repository\CategoryRepository;
-use DWenzel\T3events\Domain\Repository\EventTypeRepository;
-use DWenzel\T3events\Domain\Repository\GenreRepository;
 use DWenzel\T3events\Domain\Repository\PerformanceRepository;
-use DWenzel\T3events\Domain\Repository\VenueRepository;
 use DWenzel\T3events\Session\SessionInterface;
 use DWenzel\T3events\Tests\Unit\Object\MockObjectManagerTrait;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
@@ -556,106 +552,6 @@ class PerformanceControllerTest extends UnitTestCase
     }
 
     /**
-     * @test
-     */
-    public function quickMenuActionGetsOverwriteDemandFromSession()
-    {
-        $this->subject = $this->getAccessibleMock(
-            PerformanceController::class,
-            ['emitSignal', 'htmlResponse', 'getStoredOverwriteDemand'],
-            [], '', false
-        );
-        $this->subject->_set('view', $this->view);
-        $this->subject->_set(SI::SETTINGS, []);
-        $this->injectMockRepositories(['findMultipleByUid', 'findAll']);
-        $this->subject->expects(self::once())
-            ->method('getStoredOverwriteDemand')
-            ->willReturn([]);
-        $this->subject->expects(self::once())
-            ->method('emitSignal')
-            ->will(self::returnValue([]));
-
-        $this->subject->quickMenuAction();
-    }
-
-    /**
-     * @param array $methodsToStub
-     */
-    protected function injectMockRepositories(array $methodsToStub)
-    {
-        $repositoryClasses = [
-            'genreRepository' => GenreRepository::class,
-            'venueRepository' => VenueRepository::class,
-            'eventTypeRepository' => EventTypeRepository::class,
-            'categoryRepository' => CategoryRepository::class,
-        ];
-        foreach ($repositoryClasses as $propertyName => $className) {
-            $mock = $this->getAccessibleMock($className, $methodsToStub, [], '', false, true, false);
-            $this->inject($this->subject, $propertyName, $mock);
-        }
-    }
-
-    /**
-     * @test
-     */
-    public function quickMenuActionGetsGenresFromSettings()
-    {
-        $settings = [SI::GENRES => '1,2,3'];
-        $this->subject->_set(SI::SETTINGS, $settings);
-
-        $this->injectMockRepositories(['findMultipleByUid', 'findAll']);
-        $mockGenreRepository = $this->subject->_get('genreRepository');
-        $mockGenreRepository->expects(self::once())
-            ->method('findMultipleByUid')
-            ->with('1,2,3', 'title');
-        $this->subject->expects(self::once())
-            ->method('emitSignal')
-            ->will(self::returnValue([]));
-
-        $this->subject->quickMenuAction();
-    }
-
-    /**
-     * @test
-     */
-    public function quickMenuActionGetsVenuesFromSettings()
-    {
-        $settings = [SI::VENUES => '1,2,3'];
-        $this->subject->_set(SI::SETTINGS, $settings);
-
-        $this->injectMockRepositories(['findMultipleByUid', 'findAll']);
-        $mockVenueRepository = $this->subject->_get('venueRepository');
-        $mockVenueRepository->expects(self::once())
-            ->method('findMultipleByUid')
-            ->with('1,2,3', 'title');
-        $this->subject->expects(self::once())
-            ->method('emitSignal')
-            ->will(self::returnValue([]));
-
-        $this->subject->quickMenuAction();
-    }
-
-    /**
-     * @test
-     */
-    public function quickMenuActionGetsEventTypesFromSettings()
-    {
-        $settings = [SI::EVENT_TYPES => '1,2,3'];
-        $this->subject->_set(SI::SETTINGS, $settings);
-
-        $this->injectMockRepositories(['findMultipleByUid', 'findAll']);
-        $mockEventTypeRepository = $this->subject->_get('eventTypeRepository');
-        $mockEventTypeRepository->expects(self::once())
-            ->method('findMultipleByUid')
-            ->with('1,2,3', 'title');
-        $this->subject->expects(self::once())
-            ->method('emitSignal')
-            ->will(self::returnValue([]));
-
-        $this->subject->quickMenuAction();
-    }
-
-    /**
      * mocks getting an PerformanceDemandObject from ObjectManager
      * @return \PHPUnit_Framework_MockObject_MockObject|PerformanceDemand
      */
@@ -673,5 +569,4 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->_set("performanceDemandFactory", $this->performanceDemandFactory);
         return $mockPerformanceDemand;
     }
-
 }

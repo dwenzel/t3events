@@ -9,7 +9,6 @@ use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\Yaml\Yaml;
 use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3\CMS\Core\Core\Environment;
-use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\HttpUtility;
@@ -114,24 +113,6 @@ abstract class AbstractShowcaseFrontendTestCase extends FunctionalTestCase
     protected function request(string $url): ResponseInterface
     {
         return $this->executeFrontendSubRequest(new InternalRequest($url));
-    }
-
-    /**
-     * Sends form data as URL encoded body: the testing framework cannot build nested parsed bodies.
-     *
-     * @param array<string, mixed> $data
-     */
-    protected function postForm(string $url, array $data): ResponseInterface
-    {
-        $body = new Stream('php://temp', 'rw');
-        $body->write(http_build_query($data));
-
-        return $this->executeFrontendSubRequest(
-            (new InternalRequest($url))
-                ->withMethod('POST')
-                ->withHeader('Content-Type', 'application/x-www-form-urlencoded')
-                ->withBody($body)
-        );
     }
 
     /**

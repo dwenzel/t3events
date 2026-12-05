@@ -3,9 +3,6 @@ declare(strict_types=1);
 
 use DWenzel\T3events\Controller\EventController;
 use DWenzel\T3events\Controller\PerformanceController;
-use DWenzel\T3events\DataProvider\Form\EventPluginFormDataProvider;
-use TYPO3\CMS\Backend\Form\FormDataProvider\TcaFlexPrepare;
-use TYPO3\CMS\Backend\Form\FormDataProvider\TcaFlexProcess;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 use DWenzel\T3events\Configuration\PeriodConstraintLegendFormElement;
@@ -18,18 +15,16 @@ ExtensionManagementUtility::addTypoScriptSetup(
     "@import 'EXT:t3events/Configuration/TypoScript/Module/setup.typoscript'"
 );
 
-// Register combined plugin (replaces ExtensionConfiguration::configurePlugins() from t3extension-tools v3)
+// Combined plugin of earlier versions: deprecated, removed in 5.0. Shows an
+// event list; the upgrade wizard t3eventsPluginMigration replaces it.
 ExtensionUtility::configurePlugin(
     't3events',
     'Events',
     [
-        EventController::class => 'list, show, quickMenu',
-        PerformanceController::class => 'list, show, quickMenu',
+        EventController::class => 'list, show',
+        PerformanceController::class => 'list, show',
     ],
-    [
-        EventController::class => 'quickMenu',
-        PerformanceController::class => 'quickMenu',
-    ],
+    [],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
 
@@ -66,18 +61,6 @@ ExtensionUtility::configurePlugin(
 // The filter form uses GET: its arguments do not identify the cached page
 $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = '^tx_t3events_eventfilterlist[';
 $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = '^tx_t3events_performancefilterlist[';
-// Modify flexform fields via formEngine: Inject a data provider
-// between TcaFlexPrepare and TcaFlexProcess
-$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord']
-[EventPluginFormDataProvider::class] = [
-    'depends' => [
-        TcaFlexPrepare::class,
-    ],
-    'before' => [
-        TcaFlexProcess::class,
-    ],
-];
-
 // Upgrade wizards are registered with the attribute #[UpgradeWizard] on their classes
 
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry']['t3eventsLegendPeriodConstraints'] = [

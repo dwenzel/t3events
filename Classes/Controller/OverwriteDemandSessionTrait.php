@@ -13,11 +13,10 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  * Keeps the filter and sort selection of a visitor (overwriteDemand) in the
  * frontend session.
  *
- * - Only the lists with filter (action filterList) and plugins with the
- *   option "Don't cache plugin contents"
- *   (settings.cache.notCacheable, rendered as COA_INT) use the session. A cached
- *   plugin would put the selection of one visitor into the page cache for
- *   everybody; it only applies the overwriteDemand argument of the request.
+ * - Only the lists with filter (action filterList, not cached) use the
+ *   session. A cached plugin would put the selection of one visitor into the
+ *   page cache for everybody; it only applies the overwriteDemand argument of
+ *   the request.
  * - The selection is stored per content element, so other lists of the same
  *   type are not affected.
  * - A new selection is merged into the stored one: submitting the sort form
@@ -84,14 +83,11 @@ trait OverwriteDemandSessionTrait
     }
 
     /**
-     * The plugin option switches the plugin to COA_INT (see setup.typoscript).
-     * The plugin itself then runs as USER inside the uncached COA_INT, so
-     * ContentObjectRenderer::getUserObjectType() can not tell.
+     * The action filterList is registered as not cacheable (ext_localconf.php).
      */
     protected function isUncachedPlugin(): bool
     {
-        return $this->request->getControllerActionName() === 'filterList'
-            || (bool)($this->settings['cache']['notCacheable'] ?? false);
+        return $this->request->getControllerActionName() === 'filterList';
     }
 
     /**

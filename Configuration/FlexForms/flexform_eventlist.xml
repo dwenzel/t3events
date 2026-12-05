@@ -49,12 +49,6 @@
                             <eval>trim,nospace</eval>
                         </config>
                     </view.pluginNamespace>
-                    <settings.cache.notCacheable>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.cache.makeNonCacheable</label>
-                        <config>
-                            <type>check</type>
-                        </config>
-                    </settings.cache.notCacheable>
                 </el>
             </ROOT>
         </sDEF>

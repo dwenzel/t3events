@@ -122,6 +122,7 @@ interface SettingsInterface
     public const VENUES = 'venues';
     public const FILTER_OPTIONS = 'filterOptions';
     public const EVENT_FORMATS = 'eventFormats';
+    /** @deprecated since 4.0, the quick menu was removed; will be removed in 5.0 */
     public const QUICK_MENU = 'quickMenu';
     public const PERFORMANCE = 'performance';
     public const SECTORS = 'sectors';

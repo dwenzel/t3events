@@ -78,6 +78,20 @@ These fixes after 4.0.3 change what the plugins show:
     cache plugin contents*. Run the wizard ``t3eventsPluginMigration``. A
     former quick menu now shows the list itself; check whether its separate
     list page is still needed.
+*   **Removed** with the option *Don't cache plugin contents*: the sort form
+    of the event list template (``data-t3events-sort-form``), the TypoScript
+    objects ``lib.tx_t3events.plugin.eventlist`` and
+    ``lib.tx_t3events.plugin.performancelist`` with the ``CASE`` objects that
+    replaced ``tt_content.t3events_eventlist.20`` and
+    ``tt_content.t3events_performancelist.20``, the actions ``quickMenu`` and
+    their templates (``Event/QuickMenu.html``, ``Performance/QuickMenu.html``,
+    ``Common/Filter.html``), and the settings ``event.list.showSortBy`` and
+    ``performance.quickMenu.showSearchField``. Adapt custom templates and
+    TypoScript that use them; the form of the lists with filter is the
+    partial ``Common/FilterForm.html``.
+*   **Combined plugin *Events*** is deprecated and no longer offered for new
+    content elements. Existing elements still show an event list until the
+    wizard migrates them; it will be removed in 5.0.
 
 Changes in 4.0
 ==============
@@ -97,7 +111,8 @@ Changes in 4.0
 *   Signals and slots were replaced by PSR-14 events (see
     :ref:`developer-events`).
 *   New: manual sorting, readable URLs, the option to render list plugins
-    uncached, the console command ``t3events:seed-fixtures``.
+    uncached (replaced by the lists with filter in a bugfix release), the
+    console command ``t3events:seed-fixtures``.
 
 Changes in 3.0
 ==============

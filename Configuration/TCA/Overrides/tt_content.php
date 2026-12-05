@@ -5,7 +5,9 @@ declare(strict_types=1);
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
-// Register combined plugin in tt_content (replaces ExtensionConfiguration::registerPlugins() from t3extension-tools v3)
+// Combined plugin of earlier versions: deprecated, removed in 5.0. Kept so that
+// existing content elements still render; not offered in the new content element
+// wizard (Configuration/TSConfig/PageTSConfig.tsconfig).
 ExtensionUtility::registerPlugin(
     't3events',
     'Events',

@@ -34,9 +34,10 @@ t3events provides its plugins as content elements. In the page module, click
     *   -   Performance list with filter
         -   Performance list with the same form for visitors, not cached.
     *   -   Events
-        -   Combined plugin of earlier versions. In 4.0 it has no settings and
-            always shows an event list; do not use it for new content (see
-            :ref:`known-problems`).
+        -   Combined plugin of earlier versions, deprecated and removed in
+            5.0. It has no settings, always shows an event list and is no
+            longer offered for new content. The upgrade wizard migrates it
+            (see :ref:`upgrade`).
 
 ..  figure:: /Images/Backend/page-module.png
     :alt: Page module with an event list plugin
@@ -70,10 +71,6 @@ Settings
 
 *Plugin Namespace*
     Leave empty. Changing it breaks the links and the readable URLs.
-
-*Don't cache plugin contents*
-    Renders the plugin on every request. Required for the sort form of the
-    event list, otherwise not recommended.
 
 Constraints
 -----------

@@ -55,10 +55,7 @@ First setup
 #.  **Include the TypoScript.** Add the static template *Events (t3events)*
     to the TypoScript record of your site (field *Include TypoScript sets*),
     after the content rendering
-    (*Fluid Content Elements* or the site set of fluid_styled_content). The
-    order matters: t3events wraps the plugin rendering defined by the content
-    rendering to make plugins uncached on request (see
-    :ref:`plugin-caching`).
+    (*Fluid Content Elements* or the site set of fluid_styled_content).
 
 #.  **Create a storage folder** for the records, e.g. "Events". Since 4.0 the
     records can only be stored in folders by default; the extension setting

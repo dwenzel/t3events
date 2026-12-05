@@ -59,9 +59,6 @@ options.
     *   -   ``event.list.itemsPerPage``
         -   (``5``)
         -   Items per page. Not set in the default TypoScript.
-    *   -   ``event.list.showSortBy``
-        -   ``1``
-        -   Show the sort form on uncached event lists.
     *   -   ``event.list.dummyImage``
         -   ``EXT:t3events/Resources/Public/Images/dummy-image.png``
         -   Image for events without image in lists.
@@ -99,9 +96,6 @@ options.
     *   -   ``performance.detail.media.image.maxWidth``, ``.maxHeight``
         -   ``500``, ``300``
         -   Images of the performance detail view.
-    *   -   ``performance.quickMenu.showSearchField``
-        -   ``1``
-        -   Search field in the filter form.
     *   -   ``debug.settings``, ``debug.list.events``, ``debug.list.demand``
         -   ``0``
         -   Output the settings, the events or the demand with
@@ -143,12 +137,6 @@ caught.
 
 Other objects
 =============
-
-``tt_content.t3events_eventlist.20``, ``tt_content.t3events_performancelist.20``
-    ``CASE`` objects for the option *Don't cache plugin contents* (see
-    :ref:`plugin-caching`). The original plugin definitions are available as
-    ``lib.tx_t3events.plugin.eventlist`` and
-    ``lib.tx_t3events.plugin.performancelist``.
 
 ``page.includeCSS.t3eventsBasic``
     Basic CSS ``EXT:t3events/Resources/Public/Css/t3eventsBasic.css``.

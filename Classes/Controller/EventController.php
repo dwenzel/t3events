@@ -46,6 +46,7 @@ class EventController extends ActionController
     use DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait, FilterListTrait,
         OverwriteDemandSessionTrait, SettingsUtilityTrait, SearchTrait, TranslateTrait;
 
+    /** @deprecated since 4.0, the quick menu was removed; will be removed in 5.0 */
     const EVENT_QUICK_MENU_ACTION = 'quickMenuAction';
     const EVENT_LIST_ACTION = 'listAction';
     const EVENT_SHOW_ACTION = 'showAction';
@@ -212,33 +213,4 @@ class EventController extends ActionController
                 ...array_map(static fn(string $tag): CacheTag => new CacheTag($tag), $tags)
             );
         }
-    }
-
-    /**
-     * action quickMenu
-     *
-     */
-    public function quickMenuAction(): ResponseInterface
-    {
-        $overwriteDemand = $this->getStoredOverwriteDemand();
-
-        // get filter options from plugin
-        $genres = $this->genreRepository->findMultipleByUid($this->settings[SI::GENRES], 'title');
-        $venues = $this->venueRepository->findMultipleByUid($this->settings[SI::VENUES], 'title');
-        $eventTypes = $this->eventTypeRepository->findMultipleByUid($this->settings[SI::EVENT_TYPES], 'title');
-
-        $templateVariables = [
-            SI::GENRES => $genres,
-            SI::VENUES => $venues,
-            SI::EVENT_TYPES => $eventTypes,
-            SI::SETTINGS => $this->settings,
-            SI::OVERWRITE_DEMAND => $overwriteDemand
-        ];
-
-        $this->emitSignal(self::class, self::EVENT_QUICK_MENU_ACTION, $templateVariables);
-        $this->view->assignMultiple(
-            $templateVariables
-        );
-        return $this->htmlResponse();
-    }
-}
+    }}

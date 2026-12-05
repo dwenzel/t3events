@@ -1,3 +1,7 @@
 tx_t3events.templateLayouts {
     2 = Short List (Schedule)
 }
+
+# Combined plugin "Events" of earlier versions: deprecated, removed in 5.0.
+# Existing content elements keep working; it is not offered for new ones.
+mod.wizards.newContentElement.wizardItems.plugins.removeItems := addToList(t3events_events)

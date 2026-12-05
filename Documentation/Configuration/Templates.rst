@@ -63,9 +63,9 @@ Main partials:
 ``Performance/Properties.html``
     The fields of a performance in its detail view.
 
-``Common/Filter.html``
-    Filter form (search term, genre, venue, event type), see
-    :ref:`plugin-visitor`.
+``Common/FilterForm.html``
+    Form of the lists with filter (search term, genre, venue, event type,
+    category, order), see :ref:`plugin-visitor`.
 
 Data attributes
 ===============
@@ -88,8 +88,8 @@ and JavaScript can rely on them instead of the markup:
         -   a performance in the performance list and its event
     *   -   ``data-t3events-performance-detail="<uid>"``
         -   the performance detail view
-    *   -   ``data-t3events-sort-form``
-        -   the sort form of the event list
+    *   -   ``data-t3events-filter-form``
+        -   the form of the lists with filter
 
 ViewHelpers
 ===========

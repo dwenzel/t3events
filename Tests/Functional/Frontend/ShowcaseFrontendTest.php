@@ -7,8 +7,6 @@ namespace DWenzel\T3events\Tests\Functional\Frontend;
 use DWenzel\T3events\Fixture\ShowcaseFixtures;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use Psr\Http\Message\ResponseInterface;
-use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\CMS\Core\Information\Typo3Version;
 
 /**
@@ -78,98 +76,13 @@ class ShowcaseFrontendTest extends AbstractShowcaseFrontendTestCase
     }
 
     /**
-     * @return array<string, array{array<string, string>, list<string>}>
-     */
-    public static function sortFormDataProvider(): array
-    {
-        return [
-            'title descending' => [
-                ['sortBy' => 'headline', 'sortDirection' => 'desc'],
-                ['NEWeventFestival', 'NEWeventWorkshop', 'NEWeventCancelled', 'NEWeventJazz', 'NEWeventTheatre'],
-            ],
-            'title ascending' => [
-                ['sortBy' => 'headline', 'sortDirection' => 'asc'],
-                ['NEWeventTheatre', 'NEWeventJazz', 'NEWeventCancelled', 'NEWeventWorkshop', 'NEWeventFestival'],
-            ],
-            'date descending' => [
-                ['sortBy' => 'performances.date', 'sortDirection' => 'desc'],
-                ['NEWeventJazz', 'NEWeventTheatre', 'NEWeventWorkshop', 'NEWeventCancelled', 'NEWeventFestival'],
-            ],
-        ];
-    }
-
-    /**
-     * The "Upcoming events" plugin is not cached, so the values of the sort form are applied.
-     *
-     * @param array<string, string> $overwriteDemand
-     * @param list<string> $expectedEvents
+     * The event list is cached; sorting and filtering by visitors is done by
+     * the plugin "Event list with filter".
      */
     #[Test]
-    #[DataProvider('sortFormDataProvider')]
-    public function sortFormChangesOrderOfUncachedList(array $overwriteDemand, array $expectedEvents): void
+    public function eventListShowsNoForm(): void
     {
-        $response = $this->postForm(
-            self::SHOWCASE_URL . 'upcoming-events',
-            ['tx_t3events_eventlist' => ['overwriteDemand' => $overwriteDemand]]
-        );
-
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame(
-            $this->uidsOf(self::EVENT_TABLE, $expectedEvents),
-            $this->attributeValues($response, 'data-t3events-event')
-        );
-    }
-
-    /**
-     * The uncached list keeps the sort selection in the frontend session of the visitor.
-     */
-    #[Test]
-    public function sortSelectionOfUncachedListIsKeptInTheSession(): void
-    {
-        $sorted = $this->postForm(
-            self::SHOWCASE_URL . 'upcoming-events',
-            ['tx_t3events_eventlist' => ['overwriteDemand' => ['sortBy' => 'headline', 'sortDirection' => 'asc']]]
-        );
-        $cookie = $this->sessionCookie($sorted);
-        self::assertNotSame([], $cookie, 'The frontend session is started');
-
-        $expected = $this->uidsOf(
-            self::EVENT_TABLE,
-            ['NEWeventTheatre', 'NEWeventJazz', 'NEWeventCancelled', 'NEWeventWorkshop', 'NEWeventFestival']
-        );
-        $again = $this->executeFrontendSubRequest(
-            (new InternalRequest(self::SHOWCASE_URL . 'upcoming-events'))->withCookieParams($cookie)
-        );
-        self::assertSame($expected, $this->attributeValues($again, 'data-t3events-event'));
-
-        $otherVisitor = $this->request(self::SHOWCASE_URL . 'upcoming-events');
-        self::assertNotSame($expected, $this->attributeValues($otherVisitor, 'data-t3events-event'));
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function sessionCookie(ResponseInterface $response): array
-    {
-        foreach ($response->getHeader('Set-Cookie') as $header) {
-            if (preg_match('/^([^=;]+)=([^;]*)/', $header, $matches) === 1) {
-                return [$matches[1] => urldecode($matches[2])];
-            }
-        }
-
-        return [];
-    }
-
-    #[Test]
-    public function sortFormIsShownWithConfiguredOrderOnlyForUncachedList(): void
-    {
-        $uncached = $this->xpath($this->request(self::SHOWCASE_URL . 'upcoming-events'));
-        $cached = $this->xpath($this->request(self::SHOWCASE_URL . 'past-events'));
-
-        self::assertSame(1, $uncached->query('//form[@data-t3events-sort-form]')->length);
-        self::assertSame(1, $uncached->query('//form[@data-t3events-sort-form]//input[@value="performances.date"][@checked]')->length);
-        self::assertSame(1, $uncached->query('//form[@data-t3events-sort-form]//input[@value="asc"][@checked]')->length);
-        self::assertSame(0, $cached->query('//form[@data-t3events-sort-form]')->length);
+        self::assertSame(0, $this->xpath($this->request(self::SHOWCASE_URL . 'upcoming-events'))->query('//form')->length);
     }
 
     /**
