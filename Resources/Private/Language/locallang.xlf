@@ -181,6 +181,12 @@
 		<trans-unit id="tx_t3events.count" xml:space="preserve">
 			<source>Count</source>
 		</trans-unit>
+		<trans-unit id="tx_t3events.iCalendar.event" xml:space="preserve">
+			<source>Add all dates to your calendar</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events.iCalendar.performance" xml:space="preserve">
+			<source>Add to your calendar</source>
+		</trans-unit>
 		<trans-unit id="tx_t3events.date" xml:space="preserve">
 			<source>Date</source>
 		</trans-unit>

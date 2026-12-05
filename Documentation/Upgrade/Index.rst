@@ -110,6 +110,15 @@ These fixes after 4.0.3 change what the plugins show:
     ``TaskRepositoryTrait``, ``Configuration\ExtensionConfiguration`` and
     ``Configuration\Module\*``. With the last two, 5.0 drops the dependency
     on ``dwenzel/t3extension-tools``.
+*   **iCalendar downloads** of the detail views work again: the page types
+    1481289580 (event) and 1481289579 (performance) render the plugins *Event
+    list* and *Performance list* with the format ``ical``. Links need
+    ``pluginName``, ``format="ical"`` and ``pageType`` (see
+    :ref:`icalendar`). The templates ``List.ical``, the partial
+    ``Performance/ICalendarItem.html`` and the unused classes
+    ``View\IcalTrait``, ``View\Event\*Ical``, ``View\Performance\*Ical``
+    and ``PatternReplacingTrait`` are removed; ``Event/ICalendarItem.html`` is now
+    ``Event/ICalendarItem.ical``.
 
 Changes in 4.0
 ==============

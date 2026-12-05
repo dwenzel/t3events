@@ -4,5 +4,10 @@ This Template is responsible for displaying a single performance
 <f:section name="main">
 	<div data-t3events-performance-detail="{performance.uid}">
 		<f:render partial="Performance/Properties" arguments="{performance: performance}" />
+		<f:if condition="{settings.iCalendar.showLinks}">
+			<p class="iCalendar">
+				<f:link.action action="show" arguments="{performance: performance}" format="ical" pageType="1481289579" data="{'t3events-icalendar': 'performance'}"><f:translate key="tx_t3events.iCalendar.performance" /></f:link.action>
+			</p>
+		</f:if>
 	</div>
 </f:section>

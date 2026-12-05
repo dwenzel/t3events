@@ -525,7 +525,7 @@ class PerformanceControllerTest extends UnitTestCase
         //$this->markTestSkipped('wrong arguments in assignMultiple');
         $fixture = $this->getAccessibleMock(
             PerformanceController::class,
-            ['emitSignal', 'addPageCacheTags', 'htmlResponse'], [], '', false
+            ['emitSignal', 'addPageCacheTags', 'htmlResponse', 'isICalendarRequest'], [], '', false
         );
         $settings = ['foo'];
         $performance = new Performance();

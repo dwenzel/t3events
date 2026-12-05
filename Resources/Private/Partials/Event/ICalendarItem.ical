@@ -1,0 +1,34 @@
+{namespace ts=DWenzel\T3events\ViewHelpers}
+<f:comment>
+    One performance as iCalendar entry (VEVENT). Arguments: performance, event,
+    settings, iCalendarDomain. Lines are trimmed, folded and end with CRLF
+    afterwards (ICalendarFormatter); empty lines are removed.
+</f:comment>
+BEGIN:VEVENT
+UID:t3events-performance-{performance.uid}@{iCalendarDomain}
+DTSTAMP:<ts:format.iCalendarDateTime date="now" />
+<f:if condition="{performance.begin}">
+    <f:then>
+        DTSTART:<ts:format.iCalendarDateTime date="{performance.date}" time="{performance.begin}" />
+        <f:if condition="{performance.end}">
+            DTEND:<ts:format.iCalendarDateTime date="{f:if(condition: performance.endDate, then: performance.endDate, else: performance.date)}" time="{performance.end}" />
+        </f:if>
+    </f:then>
+    <f:else>
+        DTSTART;VALUE=DATE:<ts:format.iCalendarDateTime date="{performance.date}" dateOnly="1" />
+    </f:else>
+</f:if>
+SUMMARY:<ts:format.iCalendarText value="{event.headline}" />
+<f:if condition="{event.teaser}">
+    DESCRIPTION:<ts:format.iCalendarText value="{event.teaser}" />
+</f:if>
+<f:if condition="{performance.eventLocation}">
+    <f:if condition="{performance.eventLocation.place}">
+        <f:then>LOCATION:<ts:format.iCalendarText>{performance.eventLocation.name}, {performance.eventLocation.place}</ts:format.iCalendarText></f:then>
+        <f:else>LOCATION:<ts:format.iCalendarText value="{performance.eventLocation.name}" /></f:else>
+    </f:if>
+</f:if>
+<f:if condition="{settings.detailPid}">
+    URL:<f:uri.action absolute="true" action="show" controller="Event" pluginName="EventList" extensionName="T3events" arguments="{event: event}" pageUid="{settings.detailPid}" />
+</f:if>
+END:VEVENT

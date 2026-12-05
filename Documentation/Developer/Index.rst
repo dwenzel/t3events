@@ -87,6 +87,10 @@ templates.
     *   -   ``ts:format.date``
         -   Formats a date (DateTime, string or timestamp); formats with
             ``%`` use the strftime notation.
+    *   -   ``ts:format.iCalendarText``, ``ts:format.iCalendarDateTime``
+        -   Text and date values of iCalendar properties: text without HTML,
+            with escaped special characters; a day and a time of day as UTC
+            (``date``, ``time``, ``dateOnly``). See :ref:`icalendar`.
     *   -   ``ts:format.time``
         -   A time of day stored as seconds since midnight (admission,
             begin and end of a performance), e.g. ``36000`` as ``10:00``

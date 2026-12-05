@@ -44,7 +44,7 @@ use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 class EventController extends ActionController
 {
     use DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait, FilterListTrait,
-        OverwriteDemandSessionTrait, SettingsUtilityTrait, SearchTrait, TranslateTrait;
+        ICalendarResponseTrait, OverwriteDemandSessionTrait, SettingsUtilityTrait, SearchTrait, TranslateTrait;
 
     /** @deprecated since 4.0, the quick menu was removed; will be removed in 5.0 */
     const EVENT_QUICK_MENU_ACTION = 'quickMenuAction';
@@ -198,6 +198,9 @@ class EventController extends ActionController
             'tx_t3events_domain_model_event',
             'tx_t3events_domain_model_event_' . $event->getUid(),
         ]);
+        if ($this->isICalendarRequest()) {
+            return $this->iCalendarResponse();
+        }
         return $this->htmlResponse();
     }
 

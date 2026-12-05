@@ -33,6 +33,12 @@
 			</div>
 		</f:if>
 
+		<f:if condition="{settings.iCalendar.showLinks}">
+			<p class="iCalendar">
+				<f:link.action action="show" controller="Performance" pluginName="PerformanceList" extensionName="T3events" arguments="{performance: performance}" format="ical" pageType="1481289579" data="{'t3events-icalendar': 'performance'}"><f:translate key="tx_t3events.iCalendar.performance" extensionName="T3events" /></f:link.action>
+			</p>
+		</f:if>
+
 		<f:comment>Ticket Classes</f:comment>
 		<f:if condition="{performance.ticketClass}">
 			<f:render partial="TicketClass/List" arguments="{event: event, performance: performance}" />

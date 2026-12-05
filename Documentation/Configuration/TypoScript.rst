@@ -96,6 +96,10 @@ options.
     *   -   ``performance.detail.media.image.maxWidth``, ``.maxHeight``
         -   ``500``, ``300``
         -   Images of the performance detail view.
+    *   -   ``iCalendar.showLinks``
+        -   constant, ``0``
+        -   Links to the iCalendar downloads in the detail views (see
+            :ref:`icalendar`).
     *   -   ``debug.settings``, ``debug.list.events``, ``debug.list.demand``
         -   ``0``
         -   Output the settings, the events or the demand with
@@ -147,8 +151,10 @@ Other objects
     Some default styles for tables and forms.
 
 ``pagePerformanceICS``, ``pageEventICS``
-    Page types 1481289579 and 1481289580 for iCalendar downloads. They rely
-    on configuration that Extbase no longer evaluates and do not work in 4.0.
+    Page types 1481289579 (performance) and 1481289580 (event) for
+    iCalendar downloads of a detail view (see :ref:`icalendar`). They render
+    the plugins *Performance list* and *Event list* with the format
+    ``ical`` and send the file as ``performance.ics`` / ``event.ics``.
 
 ..  _template-layouts:
 

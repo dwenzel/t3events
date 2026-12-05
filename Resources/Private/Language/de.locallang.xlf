@@ -241,6 +241,14 @@
             <source>Count</source>
             <target>Anzahl</target>
         </trans-unit>
+        <trans-unit id="tx_t3events.iCalendar.event" approved="yes" xml:space="preserve">
+            <source>Add all dates to your calendar</source>
+            <target>Alle Termine in den Kalender übernehmen</target>
+        </trans-unit>
+        <trans-unit id="tx_t3events.iCalendar.performance" approved="yes" xml:space="preserve">
+            <source>Add to your calendar</source>
+            <target>In den Kalender übernehmen</target>
+        </trans-unit>
         <trans-unit id="tx_t3events.date" approved="yes" xml:space="preserve">
             <source>Date</source>
             <target>Datum</target>
