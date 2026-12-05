@@ -17,7 +17,6 @@ return [
         'label' => 'headline',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'dividers2tabs' => true,
         'sortby' => 'sorting',
         'versioningWS' => true,
         'origUid' => 't3_origuid',
@@ -100,7 +99,6 @@ return [
             'config' => [
                 'type' => 'datetime',
                 'size' => 10,
-                'checkbox' => 0,
                 'default' => 0,
                 'behaviour' => [
                     'allowLanguageSynchronization' => true
@@ -113,7 +111,6 @@ return [
             'config' => [
                 'type' => 'datetime',
                 'size' => 10,
-                'checkbox' => 0,
                 'default' => 0,
                 'behaviour' => [
                     'allowLanguageSynchronization' => true
@@ -272,9 +269,9 @@ return [
             'config' => [
                 ### !!! Watch out for fieldName different from columnName
                 'type' => 'file',
-                'allowed' => $GLOBALS['TYPO3_CONF_VARS']['GFX']['imagefile_ext'],
+                // any file type: the files are offered as downloads
                 'appearance' => [
-                    'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:images.addFileReference'
+                    'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:media.addFileReference'
                 ],
                 // custom configuration for displaying fields in the overlay/reference table
                 // to use the imageoverlayPalette instead of the basicoverlayPalette
@@ -428,7 +425,6 @@ return [
                 'type' => 'group',
                 'allowed' => 'tx_t3events_domain_model_organizer',
                 'foreign_table' => 'tx_t3events_domain_model_organizer',
-                'l10nmode' => 'mergeIfNotBlank',
                 'size' => 1,
                 'default' => 0,
                 'minitems' => 0,

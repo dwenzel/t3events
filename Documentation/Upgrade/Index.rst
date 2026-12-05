@@ -97,6 +97,8 @@ These fixes after 4.0.3 change what the plugins show:
     ``settings.debug.highlights`` and
     ``settings.event.list.search.radius`` /
     ``settings.performance.list.search.radius`` (there is no radius search).
+*   **Files of an event** accept any file type, not only images; the
+    templates offer them as downloads.
 
 Changes in 4.0
 ==============
