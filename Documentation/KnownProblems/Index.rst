@@ -32,7 +32,9 @@ Known problems of 4.0 and their issues on GitHub:
             `#155 <https://github.com/dwenzel/t3events/issues/155>`__
     *   -   Combined plugin *Events* without settings; order of the upgrade
             wizards not enforced.
-        -   `#156 <https://github.com/dwenzel/t3events/issues/156>`__
+        -   Fixed in the next 4.0.x release (wizard
+            ``t3eventsPluginMigration``), see
+            `#156 <https://github.com/dwenzel/t3events/issues/156>`__
     *   -   Detail views: missing records give a 301 redirect (events) or an
             exception (performances); ``pageNotFoundHandler`` not
             implemented.

@@ -6,7 +6,7 @@ namespace DWenzel\T3events\Tests\Functional\Updates;
 
 use DWenzel\T3events\Update\LegacyFileFieldsUpdateWizard;
 use DWenzel\T3events\Updates\DWenzelT3eventsCTypeMigration;
-use DWenzel\T3events\Updates\SwitchableControllerActionsPluginUpdater;
+use DWenzel\T3events\Updates\PluginMigrationUpdater;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -28,9 +28,9 @@ class UpgradeWizardRegistrationTest extends FunctionalTestCase
     {
         return [
             'CType migration' => ['dwenzelT3eventsCTypeMigration', DWenzelT3eventsCTypeMigration::class],
-            'switchableControllerActions migration' => [
-                SwitchableControllerActionsPluginUpdater::IDENTIFIER,
-                SwitchableControllerActionsPluginUpdater::class,
+            'plugin migration' => [
+                PluginMigrationUpdater::IDENTIFIER,
+                PluginMigrationUpdater::class,
             ],
             'legacy file fields migration' => [
                 LegacyFileFieldsUpdateWizard::IDENTIFIER,
