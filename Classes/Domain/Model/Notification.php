@@ -56,6 +56,10 @@ class Notification extends AbstractEntity
     protected ?\DateTime $sentAt = null;
 
     /**
+     * Files to attach when the notification is sent. Not persisted (no
+     * database column): existing file references of other records can be
+     * passed without changing their relation.
+     *
      * @var ObjectStorage<FileReference>
      */
     #[Lazy]

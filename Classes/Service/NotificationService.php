@@ -95,15 +95,16 @@ class NotificationService
             $message->html($notification->getBodytext());
         }
 
-        $files = $notification->getAttachments();
-        if ($files->count() > 0) {
-            /** @var FileReference $file */
-            foreach ($files as $file) {
-                $publicUrl = $file->getOriginalResource()->getPublicUrl();
-                if ($publicUrl !== null) {
-                    $message->attachFromPath($publicUrl);
-                }
-            }
+        /** @var FileReference $file */
+        foreach ($notification->getAttachments() as $file) {
+            // attach the local file: a public URL is not a path and does not
+            // exist for files of non-public storages
+            $resource = $file->getOriginalResource();
+            $message->attachFromPath(
+                $resource->getForLocalProcessing(false),
+                $resource->getName(),
+                $resource->getMimeType()
+            );
         }
         $isSent = $this->sendMessage($message);
         if ($isSent) {
@@ -165,7 +166,9 @@ class NotificationService
     }
 
     /**
-     * Get template path and file name
+     * Get template path and file name: the template in the template root
+     * paths (view.templateRootPaths, highest key first) or, for earlier
+     * configurations, in view.templateRootPath.
      *
      * @param string $templateName File name (without extension)
      * @param string|null $folderName Optional folder name, default 'Email'
@@ -173,10 +176,19 @@ class NotificationService
     protected function getTemplatePathAndFileName(string $templateName, ?string $folderName = null): string
     {
         $folderName ??= 'Email';
+        $fileName = $folderName . '/' . $templateName . '.html';
+        $templateRootPaths = $this->getTemplateRootPaths();
+        krsort($templateRootPaths);
+        foreach ($templateRootPaths as $templateRootPath) {
+            $path = GeneralUtility::getFileAbsFileName(rtrim((string)$templateRootPath, '/') . '/' . $fileName);
+            if ($path !== '' && is_file($path)) {
+                return $path;
+            }
+        }
         $extbaseFrameworkConfiguration = $this->configurationManager->getConfiguration(ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK);
         $templateRootPath = GeneralUtility::getFileAbsFileName((string)($extbaseFrameworkConfiguration['view']['templateRootPath'] ?? ''));
 
-        return $templateRootPath . $folderName . '/' . $templateName . '.html';
+        return $templateRootPath . $fileName;
     }
 
     /**

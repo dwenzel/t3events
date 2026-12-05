@@ -99,6 +99,9 @@ These fixes after 4.0.3 change what the plugins show:
     ``settings.performance.list.search.radius`` (there is no radius search).
 *   **Files of an event** accept any file type, not only images; the
     templates offer them as downloads.
+*   **Notifications**: templates are looked up in ``view.templateRootPaths``
+    (``view.templateRootPath`` was used before, and is still the fallback);
+    attachments are attached as files instead of by public URL.
 
 Changes in 4.0
 ==============

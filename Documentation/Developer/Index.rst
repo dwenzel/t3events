@@ -122,6 +122,17 @@ sends them as e-mail (``notify()``, ``render()``, ``send()`` for stored
 ``Notification`` records). t3events itself does not send notifications; the
 service is used by extensions based on t3events.
 
+*   Templates are ``<folder>/<name>.html`` (folder ``Email`` by default) in
+    the template root paths of the Extbase configuration
+    (``view.templateRootPaths``, the highest key first); the single
+    ``view.templateRootPath`` of earlier configurations is still read as
+    fallback.
+*   Attachments of a ``Notification`` (file references set with
+    ``setAttachments()`` or ``addAttachment()`` before ``send()``) are
+    attached as files with their name and MIME type. They are not stored:
+    the property has no database column, so existing file references can be
+    passed without changing their relation.
+
 Development environment
 =======================
 
