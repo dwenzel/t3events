@@ -76,8 +76,13 @@
 	</div>
 	<div class="eventPerformances">
 		<f:for each="{event.performances}" as="performance" iteration="iteration">
-			<f:render partial="Performance/Item" arguments="{performance: performance, event: event, iteration: iteration}" />
+			<f:render partial="Performance/Item" arguments="{performance: performance, event: event, iteration: iteration, settings: settings}" />
 		</f:for>
+		<f:if condition="{settings.iCalendar.showLinks} && {event.performances}">
+			<p class="iCalendar">
+				<f:link.action action="show" controller="Event" pluginName="EventList" extensionName="T3events" arguments="{event: event}" format="ical" pageType="1481289580" data="{'t3events-icalendar': 'event'}"><f:translate key="tx_t3events.iCalendar.event" extensionName="T3events" /></f:link.action>
+			</p>
+		</f:if>
 	</div>
     <div class="eventRelations">
         <f:if condition="{event.files -> f:count()} > 0">

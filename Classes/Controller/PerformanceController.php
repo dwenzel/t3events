@@ -47,7 +47,7 @@ class PerformanceController
 {
     use
         DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait, FilterListTrait,
-        OverwriteDemandSessionTrait, SearchTrait, SessionTrait,
+        ICalendarResponseTrait, OverwriteDemandSessionTrait, SearchTrait, SessionTrait,
         SettingsUtilityTrait, TranslateTrait;
 
     const PERFORMANCE_LIST_ACTION = 'listAction';
@@ -178,6 +178,9 @@ class PerformanceController
             'tx_t3events_domain_model_performance',
             'tx_t3events_domain_model_performance_' . $performance->getUid(),
         ]);
+        if ($this->isICalendarRequest()) {
+            return $this->iCalendarResponse();
+        }
         return $this->htmlResponse();
     }
 

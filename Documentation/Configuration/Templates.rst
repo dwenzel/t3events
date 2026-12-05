@@ -46,6 +46,10 @@ Templates and variables
     *   -   ``Performance/Show.html``
         -   performance detail
         -   ``performance``, ``settings``
+    *   -   ``Event/Show.ical``, ``Performance/Show.ical``
+        -   iCalendar download of a detail view
+        -   as the detail view, and ``iCalendarDomain`` (host name for the
+            UID of the entries)
 
 Main partials:
 
@@ -90,6 +94,31 @@ and JavaScript can rely on them instead of the markup:
         -   the performance detail view
     *   -   ``data-t3events-filter-form``
         -   the form of the lists with filter
+
+..  _icalendar:
+
+iCalendar downloads
+===================
+
+The detail views are also available as iCalendar file: the page types
+1481289580 (event, one entry per performance) and 1481289579 (performance)
+render the templates ``Show.ical`` with the partial
+``Event/ICalendarItem.ical``. Times are given in UTC, texts are escaped with
+``ts:format.iCalendarText``, and the output is turned into a valid file
+afterwards (line endings, folding of long lines). The UID of an entry is
+``t3events-performance-<uid>@<host>``, so a calendar updates an entry that was
+downloaded before.
+
+With ``plugin.tx_t3events.settings.iCalendar.showLinks = 1`` the detail
+views link to the downloads (``data-t3events-icalendar``). A link in a custom
+template:
+
+..  code-block:: html
+
+    <f:link.action action="show" controller="Event" pluginName="EventList"
+        arguments="{event: event}" format="ical" pageType="1481289580">
+        Add to calendar
+    </f:link.action>
 
 ViewHelpers
 ===========

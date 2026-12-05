@@ -16,6 +16,8 @@ plugin.tx_t3events {
 	settings {
 		# set default error handling for detail view
 		detail.errorHandling = pageNotFoundHandler
+		# cat=plugin.tx_t3events//; type=boolean; label=Links to iCalendar downloads in the detail views
+		iCalendar.showLinks = 0
 		event {
 			search {
 				fields = headline,subtitle,teaser,description,keywords

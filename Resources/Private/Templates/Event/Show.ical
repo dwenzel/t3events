@@ -1,16 +1,14 @@
 {namespace ts=DWenzel\T3events\ViewHelpers}
+<f:comment>
+    Detail view as iCalendar file (page types in setup.typoscript). One entry
+    per performance; see partial Event/ICalendarItem.
+</f:comment>
 BEGIN:VCALENDAR
-PRODID:-//EXAMPLE PROVIDER//iCal 2.0//EN
 VERSION:2.0
+PRODID:-//t3events//iCalendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-BEGIN:VTIMEZONE
-TZID:Europe/Berlin
-BEGIN:STANDARD
-DTSTART:20051030T010000
-TZOFFSETTO:+0100
-TZOFFSETFROM:+0000
-TZNAME:CET
-END:STANDARD
-END:VTIMEZONE
-<f:for each="{event.performances}" as="performance"><f:render partial="Event/ICalendarItem" arguments="{performance: performance, event: event, iteration: iteration, settings: settings}" /></f:for>END:VCALENDAR
+<f:for each="{event.performances}" as="performance">
+    <f:render partial="Event/ICalendarItem" arguments="{performance: performance, event: event, settings: settings, iCalendarDomain: iCalendarDomain}" />
+</f:for>
+END:VCALENDAR
