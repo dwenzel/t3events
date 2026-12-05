@@ -18,9 +18,8 @@ Overview
 
 #.  **Rendering the content element.** The content element (``CType``
     ``t3events_eventlist`` or ``t3events_performancelist``) is rendered by
-    Extbase. If the option *Don't cache plugin contents* is set, the plugin is
-    rendered on every request, otherwise its output is part of the cached page
-    (see :ref:`plugin-caching`).
+    Extbase. Its output is part of the cached page; the lists with filter are
+    rendered on every request (see :ref:`plugin-caching`).
 #.  **Choosing the action.** Without plugin arguments in the URL the plugin
     runs its list action. A link from a list carries the action ``show`` and
     the record (``tx_t3events_eventlist[event]=12`` or, with readable URLs,
@@ -29,14 +28,14 @@ Overview
 #.  **Merging the settings.** TypoScript settings, the plugin options of the
     content element and controller specific TypoScript are merged into one
     settings array (see :ref:`plugin-settings-merge`).
-#.  **Visitor input.** If the plugin is not cached and the request contains
+#.  **Visitor input.** In a list with filter, if the request contains
     a sort or filter selection (``overwriteDemand``), it is merged into the
     selection stored in the visitor's session for this content element. If
     the request contains ``resetDemand``, the stored selection is removed.
 #.  **Building the demand.** A demand object is created from the settings
     (see :ref:`plugin-demand`). The visitor's selection is applied on top:
-    for a plugin that is not cached the stored selection together with the
-    request, for a cached plugin only the selection in the request.
+    for a list with filter the stored selection together with the request,
+    for the other plugins only the selection in the request.
 #.  **Querying.** The repository converts the demand into constraints (see
     :ref:`plugin-filtering`), orderings (see :ref:`plugin-sorting`) and a
     limit, restricted to the storage folder (see :ref:`plugin-storage`).
@@ -391,31 +390,9 @@ the page cache is correct. Saving a record clears the pages that show it
 (cache tags ``tx_t3events_domain_model_event`` and
 ``tx_t3events_domain_model_event_<uid>``, the same for performances).
 
-*Don't cache plugin contents* renders the plugin on every request. t3events
-achieves this per content element with a ``CASE`` object in its static
-template, which replaces ``tt_content.t3events_eventlist.20`` and
-``tt_content.t3events_performancelist.20``:
-
-..  code-block:: typoscript
-
-    tt_content.t3events_eventlist.20 = CASE
-    tt_content.t3events_eventlist.20 {
-        key.data = flexform : pi_flexform:settings.cache.notCacheable
-        default < lib.tx_t3events.plugin.eventlist
-        1 = COA_INT
-        1.10 < lib.tx_t3events.plugin.eventlist
-    }
-
-The static template copies the plugin definition of the content rendering,
-so it must be included **after** fluid_styled_content (or the site set that
-defines the content elements). If it is included before, the plugins render
-nothing.
-
-Use uncached plugins only where visitors change the list (sort form, filter
-form). On a cached plugin the visitor's selection is not applied.
-
-The plugins *Event list with filter* and *Performance list with filter* are
-always uncached (``USER_INT``); the page around them stays cached. Their
+Where visitors sort or filter a list, use the plugins *Event list with
+filter* and *Performance list with filter*. They are always uncached
+(``USER_INT``); the page around them stays cached. Their
 arguments (``tx_t3events_eventfilterlist[…]``,
 ``tx_t3events_performancefilterlist[…]``) are excluded from the cHash
 (``$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters']``,
@@ -429,9 +406,9 @@ send client cache headers (``config.sendCacheHeaders``); pages with only
 Sorting and filtering by visitors
 =================================
 
-Visitors change the list by sending ``overwriteDemand`` arguments, with the
-sort form of the event list or a filter form in a custom template. The
-selection is applied on top of the plugin settings:
+Visitors change the list by sending ``overwriteDemand`` arguments, usually
+with the form of a list with filter. The selection is applied on top of the
+plugin settings:
 
 ..  list-table::
     :header-rows: 1
@@ -454,24 +431,15 @@ selection is applied on top of the plugin settings:
     *   -   ``resetDemand=1``
         -   Remove the stored selection.
 
-The sort form is part of the event list template. It is shown if
-
-*   ``settings.event.list.showSortBy`` is set (default ``1``),
-*   the plugin is not cached (*Don't cache plugin contents*), and
-*   the list is not empty.
-
-It offers *Date* and *Title* in both directions and preselects the order of
-the plugin.
-
-If the plugin is not cached (*Don't cache plugin contents*), the selection
-is stored in the visitor's session **for this content element** and applied
+In a list with filter the selection is stored in the visitor's session **for this content element** and applied
 to its next requests until it is reset or the session ends. Other lists are
 not affected. A new selection is merged into the stored one, so sorting keeps
 a filter and vice versa.
 
-A cached plugin never reads or stores the session, so the selection of one
-visitor cannot end up in the page cache. It only applies a selection that is
-part of the request (URL with a valid cHash).
+The cached plugins *Event list* and *Performance list* never read or store
+the session, so the selection of one visitor cannot end up in the page cache.
+They only apply a selection that is part of the request (URL with a valid
+cHash).
 
 Lists with filter
 -----------------

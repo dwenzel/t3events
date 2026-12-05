@@ -41,11 +41,6 @@ Sheet Settings
             ``tx_t3events_eventlist`` / ``tx_t3events_performancelist``.
             Changing it breaks links between plugins and the route
             configuration.
-    *   -   Don't cache plugin contents
-        -   ``cache.notCacheable``
-        -   both
-        -   Render the plugin uncached. Required for the sort form. See
-            :ref:`plugin-caching`.
 
 Sheet Constraints
 =================

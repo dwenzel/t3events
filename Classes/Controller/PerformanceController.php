@@ -51,6 +51,7 @@ class PerformanceController
         SettingsUtilityTrait, TranslateTrait;
 
     const PERFORMANCE_LIST_ACTION = 'listAction';
+    /** @deprecated since 4.0, the quick menu was removed; will be removed in 5.0 */
     const PERFORMANCE_QUICK_MENU_ACTION = 'quickMenuAction';
     const PERFORMANCE_SHOW_ACTION = 'showAction';
     const SESSION_NAME_SPACE = 'performanceController';
@@ -192,38 +193,6 @@ class PerformanceController
                 ...array_map(static fn(string $tag): CacheTag => new CacheTag($tag), $tags)
             );
         }
-    }
-
-    /**
-     * action quickMenu
-     *
-     */
-    public function quickMenuAction(): ResponseInterface
-    {
-        $overwriteDemand = $this->getStoredOverwriteDemand();
-
-        // get filter options from plugin
-        $filterConfiguration = [
-            SI::LEGACY_KEY_GENRE => $this->settings[SI::GENRES] ?? null,
-            'venue' => $this->settings[SI::VENUES] ?? null,
-            'eventType' => $this->settings[SI::EVENT_TYPES] ?? null,
-            'category' => $this->settings['categories'] ?? null,
-        ];
-        $filterOptions = $this->getFilterOptions($filterConfiguration);
-
-        $templateVariables = [
-            'filterOptions' => $filterOptions,
-            SI::GENRES => $filterOptions[SI::GENRES],
-            SI::VENUES => $filterOptions[SI::VENUES],
-            SI::EVENT_TYPES => $filterOptions[SI::EVENT_TYPES],
-            SI::SETTINGS => $this->settings,
-            SI::OVERWRITE_DEMAND => $overwriteDemand
-        ];
-        $this->emitSignal(self::class, self::PERFORMANCE_QUICK_MENU_ACTION, $templateVariables);
-        $this->view->assignMultiple(
-            $templateVariables
-        );
-        return $this->htmlResponse();
     }
 
     /**

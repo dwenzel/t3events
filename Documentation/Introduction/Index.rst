@@ -10,11 +10,10 @@ are separate records, the *performances*: an event has one or more
 performances, each with a date, times, a location and a status.
 
 ..  figure:: /Images/Frontend/event-list.png
-    :alt: Event list with sort form in the frontend
+    :alt: Event list in the frontend
     :class: with-shadow
 
-    Event list of the showcase with the sort form for visitors (default
-    templates without styling)
+    Event list of the showcase (default templates without styling)
 
 Features
 ========
@@ -24,12 +23,13 @@ Features
 *   Classification by event type, genres, venues, audiences and system
     categories.
 *   Two list plugins: *Event list* (one entry per event) and *Performance
-    list* (one entry per date). Both render the detail view, too.
+    list* (one entry per date). Both render the detail view, too. Both are
+    also available *with filter*: a form for visitors, not cached.
 *   Filters set in the plugin: period (upcoming, past, a date range or a
     range relative to today), event types, genres, venues, categories and,
     for performances, statuses.
-*   Sorting by date, title or the manual order of the records; visitors can
-    change the order of an event list with a sort form.
+*   Sorting by date, title or the manual order of the records; in the lists
+    with filter visitors can change the order.
 *   Optional readable URLs (``/events/jazz-evening``) through a route
     configuration for the site.
 *   Backend modules to list events and performances (see
@@ -83,7 +83,7 @@ of the configured storage folder that match its settings:
     folders are excluded.
 #.  The template renders the result. Each item links to the detail view on
     the configured detail page.
-#.  If the plugin is not cached, visitors can change the sort order (and,
-    with a filter form, the filters). Their choice is stored in the session.
+#.  In the lists with filter, visitors can change the filters and the sort
+    order. Their choice is stored in the session.
 
 :ref:`plugin-logic` describes each step in detail.

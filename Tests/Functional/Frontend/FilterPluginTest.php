@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace DWenzel\T3events\Tests\Functional\Frontend;
 
 use PHPUnit\Framework\Attributes\Test;
+use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\Backend\TransientMemoryBackend;
+use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 
 /**
  * Plugins "Event list with filter" and "Performance list with filter": a GET
@@ -119,6 +121,47 @@ class FilterPluginTest extends AbstractShowcaseFrontendTestCase
             $this->uidsOf(self::EVENT_TABLE, ['NEWeventTheatre', 'NEWeventJazz', 'NEWeventCancelled', 'NEWeventWorkshop', 'NEWeventFestival']),
             $this->attributeValues($response, 'data-t3events-event')
         );
+    }
+
+    /**
+     * The selection is kept in the frontend session of the visitor.
+     */
+    #[Test]
+    public function eventFilterListKeepsTheSelectionInTheSession(): void
+    {
+        $sorted = $this->request($this->filterUrl(
+            self::EVENT_FILTER_URL,
+            'tx_t3events_eventfilterlist',
+            ['sortBy' => 'headline', 'sortDirection' => 'asc']
+        ));
+        $cookie = $this->sessionCookie($sorted);
+        self::assertNotSame([], $cookie, 'The frontend session is started');
+
+        $expected = $this->uidsOf(
+            self::EVENT_TABLE,
+            ['NEWeventTheatre', 'NEWeventJazz', 'NEWeventCancelled', 'NEWeventWorkshop', 'NEWeventFestival']
+        );
+        $again = $this->executeFrontendSubRequest(
+            (new InternalRequest(self::EVENT_FILTER_URL))->withCookieParams($cookie)
+        );
+        self::assertSame($expected, $this->attributeValues($again, 'data-t3events-event'));
+
+        $otherVisitor = $this->request(self::EVENT_FILTER_URL);
+        self::assertNotSame($expected, $this->attributeValues($otherVisitor, 'data-t3events-event'));
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function sessionCookie(ResponseInterface $response): array
+    {
+        foreach ($response->getHeader('Set-Cookie') as $header) {
+            if (preg_match('/^([^=;]+)=([^;]*)/', $header, $matches) === 1) {
+                return [$matches[1] => urldecode($matches[2])];
+            }
+        }
+
+        return [];
     }
 
     #[Test]

@@ -91,20 +91,6 @@ class RoutingFrontendTest extends AbstractShowcaseFrontendTestCase
     }
 
     #[Test]
-    public function sortFormWorksWithRoutes(): void
-    {
-        $response = $this->postForm(
-            self::SHOWCASE_URL . 'upcoming-events',
-            ['tx_t3events_eventlist' => ['overwriteDemand' => ['sortBy' => 'headline', 'sortDirection' => 'asc']]]
-        );
-
-        self::assertSame(
-            $this->uidsOf(self::EVENT_TABLE, ['NEWeventTheatre', 'NEWeventJazz', 'NEWeventCancelled', 'NEWeventWorkshop', 'NEWeventFestival']),
-            $this->attributeValues($response, 'data-t3events-event')
-        );
-    }
-
-    #[Test]
     public function urlWithQueryParametersStillWorks(): void
     {
         $response = $this->request($this->pluginUrl(

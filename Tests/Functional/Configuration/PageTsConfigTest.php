@@ -29,4 +29,20 @@ class PageTsConfigTest extends FunctionalTestCase
             $pageTsConfig['tx_t3events.']['templateLayouts.']['2'] ?? null
         );
     }
+
+    /**
+     * The deprecated combined plugin is not offered in the new content element wizard.
+     */
+    #[Test]
+    public function combinedPluginIsRemovedFromTheNewContentElementWizard(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixture/Fixtures/SiteRootAndAdmin.csv');
+
+        $pageTsConfig = BackendUtility::getPagesTSconfig(1);
+
+        self::assertContains(
+            't3events_events',
+            explode(',', (string)($pageTsConfig['mod.']['wizards.']['newContentElement.']['wizardItems.']['plugins.']['removeItems'] ?? ''))
+        );
+    }
 }

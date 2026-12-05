@@ -80,7 +80,7 @@ Page tree "t3events showcase" (below the parent page):
      - Extension template (see below), menu of the showcase pages
    * - Upcoming events
      - Event list: future events only, end dates respected, ordered by date
-       ascending, sort form for visitors (plugin not cached)
+       ascending
    * - Past events
      - Event list: past events only, ordered by date descending
    * - Concerts only
@@ -136,8 +136,7 @@ Every plugin on the showcase pages lists its settings in the subheader of the
 content element. Open the content element in the backend to see the same
 settings in the plugin form:
 
-- tab *Configuration*, sheet "Settings": order, maximum number of items,
-  option "Don't cache plugin contents"
+- tab *Configuration*, sheet "Settings": order, maximum number of items
 - sheet "Constraints": period, end date handling, event types, statuses
 - sheet "Pages": detail page, list page
 
@@ -150,9 +149,8 @@ Points worth noting:
   lists link to it through the setting *Detail page*. The performance list
   also links to the detail view of the event, so its detail page must contain
   an event list plugin, too.
-- The sort form of the event list needs the option "Don't cache plugin
-  contents". On a cached plugin the submitted values would be ignored, so the
-  form is not shown there.
+- Sorting and filtering by visitors needs a list with filter. The lists
+  without filter are cached; submitted values would be ignored there.
 - Excluding performances by status works in the performance list.
 
 The showcase root page contains an extension template that includes the

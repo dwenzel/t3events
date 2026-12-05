@@ -58,17 +58,10 @@ class OverwriteDemandSessionController
         resolveOverwriteDemand as public;
     }
 
-    /** @var array<string, mixed> */
-    protected array $settings = [];
-
-    /**
-     * @param array<string, mixed> $settings
-     */
-    public function __construct(SessionInterface $session, Request $request, array $settings)
+    public function __construct(SessionInterface $session, Request $request)
     {
         $this->session = $session;
         $this->request = $request;
-        $this->settings = $settings;
     }
 }
 
@@ -96,6 +89,7 @@ class OverwriteDemandSessionTraitTest extends TestCase
 
         $parameters = (new ExtbaseRequestParameters())
             ->setControllerName('Event')
+            ->setControllerActionName($uncached ? 'filterList' : 'list')
             ->setArguments($arguments);
         $request = new Request(
             (new ServerRequest('https://example.com/'))
@@ -105,8 +99,7 @@ class OverwriteDemandSessionTraitTest extends TestCase
 
         return new OverwriteDemandSessionController(
             $this->session,
-            $request,
-            ['cache' => ['notCacheable' => $uncached ? '1' : '0']]
+            $request
         );
     }
 

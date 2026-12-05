@@ -34,8 +34,8 @@ PSR-14 events
             ``setOverwriteData()``.
     *   -   ``DWenzel\T3events\Events\GenericSignalEvent``
         -   Replacement of the former signals. Names: ``listAction``,
-            ``showAction``, ``quickMenuAction`` of the event and performance
-            controllers and of the backend modules,
+            ``showAction`` of the event and performance controllers and of
+            the backend modules,
             ``handleEntityNotFoundError``.
         -   Check ``getClass()`` and ``getName()``; change the template
             variables with ``setArguments()``. For

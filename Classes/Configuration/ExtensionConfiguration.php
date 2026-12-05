@@ -24,7 +24,6 @@ namespace DWenzel\T3events\Configuration;
 use DWenzel\T3events\Configuration\Module\Event;
 use DWenzel\T3events\Configuration\Module\Main;
 use DWenzel\T3events\Configuration\Module\Schedule;
-use DWenzel\T3events\Configuration\Plugin\Combined;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 
 /**
@@ -41,10 +40,6 @@ class ExtensionConfiguration extends \DWenzel\T3extensionTools\Configuration\Ext
         Main::class,
         Event::class,
         Schedule::class
-    ];
-
-    protected const PLUGINS_TO_REGISTER = [
-        Combined::class
     ];
 
     public const TABLES_ALLOWED_ON_STANDARD_PAGES = [
