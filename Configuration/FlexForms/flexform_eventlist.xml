@@ -7,7 +7,6 @@
         <sDEF>
             <ROOT>
                 <sheetTitle>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_tab.settings</sheetTitle>
-                <cshFile>LLL:EXT:t3events/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
                 <type>array</type>
                 <el>
                     <settings.order>
