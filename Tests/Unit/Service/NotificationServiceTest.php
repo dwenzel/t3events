@@ -13,6 +13,8 @@ use TYPO3\CMS\Core\View\ViewInterface;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use DWenzel\T3events\Domain\Model\Notification;
 use DWenzel\T3events\Service\NotificationService;
+use TYPO3\CMS\Core\Resource\FileReference as CoreFileReference;
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 
 /***************************************************************
  *  Copyright notice
@@ -199,6 +201,38 @@ class NotificationServiceTest extends UnitTestCase
 
         self::assertFalse($this->subject->send($notification));
         self::assertNull($notification->getSentAt());
+    }
+
+    /**
+     * @test
+     */
+    public function sendAttachesTheLocalFilesOfTheAttachments(): void
+    {
+        $resource = $this->createMock(CoreFileReference::class);
+        $resource->method('getForLocalProcessing')->with(false)->willReturn('/var/storage/program.pdf');
+        $resource->method('getName')->willReturn('program.pdf');
+        $resource->method('getMimeType')->willReturn('application/pdf');
+        $attachment = $this->createMock(FileReference::class);
+        $attachment->method('getOriginalResource')->willReturn($resource);
+
+        $notification = new Notification();
+        $notification->initializeObject();
+        $notification->setRecipient('foo@bar.baz');
+        $notification->addAttachment($attachment);
+
+        $message = $this->getMockBuilder(MailMessage::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['setTo', 'setFrom', 'setSubject', 'html', 'text', 'attachFromPath'])
+            ->getMock();
+        $message->method('setTo')->willReturnSelf();
+        $message->method('setFrom')->willReturnSelf();
+        $message->method('setSubject')->willReturnSelf();
+        $message->expects(self::once())
+            ->method('attachFromPath')
+            ->with('/var/storage/program.pdf', 'program.pdf', 'application/pdf');
+        GeneralUtility::addInstance(MailMessage::class, $message);
+
+        $this->subject->send($notification);
     }
 
     /**
