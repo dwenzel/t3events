@@ -31,3 +31,7 @@ services:
         command: 't3events:seed-fixtures'
         description: 'Seeds (or, with --purge, removes) the t3events showcase fixtures'
         schedulable: false
+
+  # Read by the PageTitleProviderManager from the container; one instance per request
+  DWenzel\T3events\PageTitle\EventPageTitleProvider:
+    public: true
