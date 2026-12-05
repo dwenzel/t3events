@@ -483,6 +483,7 @@ CREATE TABLE tx_t3events_domain_model_ticketclass (
 #
 # Table structure for table 'tx_t3events_domain_model_task'
 #
+# Deprecated: task records are processed by no code; removed in 5.0
 CREATE TABLE tx_t3events_domain_model_task (
 
   uid int(11) NOT NULL auto_increment,
@@ -611,6 +612,7 @@ CREATE TABLE tx_t3events_domain_model_person (
 #
 # Table structure for table 'tx_t3events_event_person_mm'
 #
+# Deprecated: no TCA column uses this relation; removed in 5.0
 CREATE TABLE tx_t3events_event_person_mm (
   uid_local int(11) unsigned DEFAULT '0' NOT NULL,
   uid_foreign int(11) unsigned DEFAULT '0' NOT NULL,

@@ -102,6 +102,14 @@ These fixes after 4.0.3 change what the plugins show:
 *   **Notifications**: templates are looked up in ``view.templateRootPaths``
     (``view.templateRootPath`` was used before, and is still the fallback);
     attachments are attached as files instead of by public URL.
+*   **Deprecated, removed in 5.0**: task records
+    (``tx_t3events_domain_model_task``, processed by no code; the table is
+    hidden in the backend, existing records are kept), the relation table
+    ``tx_t3events_event_person_mm`` (no field uses it), the classes
+    ``Task``, ``TaskRepository``, ``TaskRepositoryInterface``,
+    ``TaskRepositoryTrait``, ``Configuration\ExtensionConfiguration`` and
+    ``Configuration\Module\*``. With the last two, 5.0 drops the dependency
+    on ``dwenzel/t3extension-tools``.
 
 Changes in 4.0
 ==============

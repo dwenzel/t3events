@@ -25,6 +25,9 @@ namespace DWenzel\T3events\Configuration\Module;
 use DWenzel\T3events\Configuration\ExtensionConfiguration as EC;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 
+/**
+ * @deprecated not used since 4.0 (backend modules: Configuration/Backend/Modules.php); will be removed in 5.0
+ */
 abstract class DefaultRegistration implements SI
 {
     protected static string $extensionName = EC::EXTENSION_KEY;
