@@ -38,7 +38,7 @@ use DWenzel\T3events\Resource\VectorImage;
  */
 class PeriodConstraintLegend extends VectorImage
 {
-    const LANGUAGE_FILE = 'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:';
+    const LANGUAGE_FILE = 'LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:';
     const START_POINT_KEY = 'label.start';
     const END_POINT_KEY = 'label.end';
     const START_TEXT_LAYER_ID = 'text-start-text';

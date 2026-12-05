@@ -44,6 +44,14 @@ class FlexFormLabelsTest extends TestCase
     }
 
     #[Test]
+    public function listPluginFormUsesOnlyXliffFiles(): void
+    {
+        $flexForm = (string)file_get_contents(self::PATH . 'Configuration/FlexForms/flexform_eventlist.xml');
+
+        self::assertDoesNotMatchRegularExpression('#LLL:EXT:[^<]+\.xml:#', $flexForm);
+    }
+
+    #[Test]
     public function detailPageExplainsThatItNeedsAnEventListPlugin(): void
     {
         $flexForm = (string)file_get_contents(self::PATH . 'Configuration/FlexForms/flexform_eventlist.xml');

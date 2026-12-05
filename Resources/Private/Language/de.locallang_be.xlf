@@ -211,6 +211,18 @@
 				<source><![CDATA[random]]></source>
 				<target><![CDATA[zufällig]]></target>
 			</trans-unit>
+			<trans-unit id="flexforms_general.conjunction" approved="yes">
+				<source><![CDATA[Conjunction]]></source>
+				<target><![CDATA[Verknüpfung]]></target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.conjunction.and" approved="yes">
+				<source><![CDATA[And]]></source>
+				<target><![CDATA[Und]]></target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.conjunction.or" approved="yes">
+				<source><![CDATA[Or]]></source>
+				<target><![CDATA[Oder]]></target>
+			</trans-unit>
 			<trans-unit id="flexforms_general.respectEndDate" approved="yes">
 				<source><![CDATA[respect end date]]></source>
 				<target><![CDATA[berücksichtige Enddatum]]></target>
