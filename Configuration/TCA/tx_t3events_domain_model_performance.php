@@ -22,7 +22,6 @@ return [
         'label_userFunc' => ScheduleConfigurationService::class . '->getLabel',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'dividers2tabs' => true,
         'sortby' => 'sorting',
         'versioningWS' => true,
         'origUid' => 't3_origuid',
@@ -107,7 +106,6 @@ return [
             'config' => [
                 'type' => 'datetime',
                 'size' => 13,
-                'checkbox' => 0,
                 'default' => 0,
                 'behaviour' => [
                     'allowLanguageSynchronization' => true
@@ -120,7 +118,6 @@ return [
             'config' => [
                 'type' => 'datetime',
                 'size' => 13,
-                'checkbox' => 0,
                 'default' => 0,
                 'behaviour' => [
                     'allowLanguageSynchronization' => true
@@ -400,7 +397,6 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
-                'l10nmode' => 'mergeIfNotBlank',
                 'items' => [
                     ['label' => '', 'value' => 0],
                 ],

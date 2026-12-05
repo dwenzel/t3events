@@ -15,7 +15,6 @@ return [
         'label' => 'name',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'dividers2tabs' => true,
 
         'versioningWS' => true,
 
@@ -82,7 +81,6 @@ return [
             'config' => [
                 'type' => 'datetime',
                 'size' => 13,
-                'checkbox' => 0,
                 'default' => 0,
                 'range' => [
                     'lower' => mktime(0, 0, 0, (int)date('m'), (int)date('d'), (int)date('Y'))
@@ -90,7 +88,6 @@ return [
                 'behaviour' => [
                     'allowLanguageSynchronization' => true
                 ],
-                'renderType' => 'inputDateTime'
             ],
         ],
         'endtime' => [
@@ -99,7 +96,6 @@ return [
             'config' => [
                 'type' => 'datetime',
                 'size' => 13,
-                'checkbox' => 0,
                 'default' => 0,
                 'range' => [
                     'lower' => mktime(0, 0, 0, (int)date('m'), (int)date('d'), (int)date('Y'))

@@ -17,7 +17,6 @@ return [
         'label_alt_force' => '1',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'dividers2tabs' => true,
         'sortby' => 'sent_at',
         'versioningWS' => true,
         'delete' => 'deleted',
