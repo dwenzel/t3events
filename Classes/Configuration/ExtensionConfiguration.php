@@ -29,6 +29,7 @@ use DWenzel\T3events\Utility\SettingsInterface as SI;
 /**
  * Class ExtensionConfiguration
  * Configuration for extension t3events_course
+ * @deprecated not used since 4.0 (plugins and backend modules are registered by the TYPO3 API); will be removed in 5.0 together with the dependency on dwenzel/t3extension-tools
  */
 class ExtensionConfiguration extends \DWenzel\T3extensionTools\Configuration\ExtensionConfiguration
 {

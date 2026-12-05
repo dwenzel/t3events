@@ -21,6 +21,7 @@ use TYPO3\CMS\Extbase\Persistence\Generic\LazyLoadingProxy;
  * Class Task
  *
  * @package DWenzel\T3events\Domain\Model
+ * @deprecated task records are processed by no code; will be removed in 5.0
  */
 class Task extends AbstractEntity
 {

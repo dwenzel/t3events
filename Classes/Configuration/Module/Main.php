@@ -20,6 +20,9 @@ namespace DWenzel\T3events\Configuration\Module;
  * GNU General Public License for more details.
  * This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
+/**
+ * @deprecated not used since 4.0 (backend modules: Configuration/Backend/Modules.php); will be removed in 5.0
+ */
 class Main extends DefaultRegistration
 {
     static protected string $subModuleName = '';

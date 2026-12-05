@@ -12,6 +12,7 @@ namespace DWenzel\T3events\Domain\Repository;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  * The TYPO3 project - inspiring people to share!
+ * @deprecated task records are processed by no code; will be removed in 5.0
  */
 interface TaskRepositoryInterface
 {

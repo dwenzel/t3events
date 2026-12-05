@@ -12,6 +12,9 @@ $cll = TableConfiguration::getLanguageFilePath() . 'locallang_general.xlf:';
 return [
     'ctrl' => [
         'title' => $ll . ':tx_t3events_domain_model_task',
+        // deprecated: task records are processed by no code; the table is
+        // removed in 5.0. Hidden in the backend, existing records are kept.
+        'hideTable' => true,
         'label' => 'name',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',

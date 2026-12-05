@@ -15,6 +15,7 @@ use DWenzel\T3events\Domain\Repository\TaskRepositoryInterface;
 /**
  * Class TaskRepositoryTrait
  * Provides a TaskRepository
+ * @deprecated task records are processed by no code; will be removed in 5.0
  */
 // @phpstan-ignore-next-line trait.unused (trait consumed in Tests/Unit/ — outside PHPStan scan scope)
 trait TaskRepositoryTrait

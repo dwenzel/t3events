@@ -20,6 +20,7 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
  *
  * @package DWenzel\T3events\Domain\Repository
  * @extends Repository<DomainObjectInterface>
+ * @deprecated task records are processed by no code; will be removed in 5.0
  */
 class TaskRepository extends Repository implements TaskRepositoryInterface
 {

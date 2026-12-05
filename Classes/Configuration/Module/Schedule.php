@@ -25,6 +25,7 @@ use DWenzel\T3events\Controller\Backend\ScheduleController;
 
 /**
  * Class Schedule
+ * @deprecated not used since 4.0 (backend modules: Configuration/Backend/Modules.php); will be removed in 5.0
  */
 abstract class Schedule extends DefaultRegistration
 {
