@@ -92,6 +92,11 @@ These fixes after 4.0.3 change what the plugins show:
 *   **Combined plugin *Events*** is deprecated and no longer offered for new
     content elements. Existing elements still show an event list until the
     wizard migrates them; it will be removed in 5.0.
+*   **Unused TypoScript removed**: ``lib.dateMe`` (date format helper not
+    used by the templates; use ``f:format.date`` with a pattern instead),
+    ``settings.debug.highlights`` and
+    ``settings.event.list.search.radius`` /
+    ``settings.performance.list.search.radius`` (there is no radius search).
 
 Changes in 4.0
 ==============

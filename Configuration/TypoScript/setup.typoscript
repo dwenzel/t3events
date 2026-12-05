@@ -25,18 +25,12 @@ plugin.tx_t3events {
     persistence {
         storagePid = {$plugin.tx_t3events.persistence.storagePid}
     }
-
-    features {
-        # uncomment the following line to enable the new Property Mapper.
-        # rewrittenPropertyMapper = 1
-    }
 }
 
 plugin.tx_t3events {
     settings {
         debug {
             settings = 0
-            highlights = 0
             list {
                 events = 0
                 demand = 0
@@ -53,16 +47,6 @@ plugin.tx_t3events {
 
                 search {
                     fields = {$plugin.tx_t3events.settings.event.search.fields}
-                    radius {
-                        unit = km
-                        options {
-                            50000 = 50 km
-                            100000 = 100 km
-                            250000 = 250 km
-                            500000 = 500 km
-                            1000000 = 1000 km
-                        }
-                    }
                 }
 
                 paginate = 1
@@ -112,21 +96,8 @@ plugin.tx_t3events {
             list {
                 search {
                     fields = {$plugin.tx_t3events.settings.performance.search.fields}
-                    radius {
-                        unit = km
-                        options {
-                            50000 = 50 km
-                            100000 = 100 km
-                            250000 = 250 km
-                            500000 = 500 km
-                            1000000 = 1000 km
-                        }
-                    }
                 }
 
-                # legacy sorting
-                #sortBy = date
-                #sortDirection = asc
                 order = date|asc,begin|asc
 
                 # page browser, off by default (performance lists showed all entries before)
@@ -159,23 +130,9 @@ plugin.tx_t3events {
 }
 
 ####################
-# config extbase to use a different template root path for paginate widget
-# this setting is part of a workaround for the limits of <f:widget.paginate /> view helper - specially the missing option to localize its output
-#config.tx_extbase.view.widget.Tx_Fluid_ViewHelpers_Widget_PaginateViewHelper.templateRootPath = {$plugin.tx_t3events.view.templateRootPath}
-
-####################
 # include default CSS
 
 page.includeCSS.t3eventsBasic = EXT:t3events/Resources/Public/Css/t3eventsBasic.css
-
-####################
-# date format helper
-# provides a workaround for missing localization of <f:format.date /> view helper
-lib.dateMe = TEXT
-lib.dateMe {
-    current = 1
-    strftime = %a, %d.%m.%y
-}
 
 # Rendering of content elements in detail view
 lib.tx_t3events.contentElementRendering = RECORDS
