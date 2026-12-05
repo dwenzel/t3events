@@ -105,8 +105,14 @@ templates.
     *   -   ``ts:be.editUri``
         -   URL of the backend form of a record.
     *   -   ``ts:headerData``, ``ts:metaTag``, ``ts:titleTag``
-        -   Head data, meta tag and page title. ``metaTag`` options and
-            ``titleTag`` on TYPO3 14 do not work in 4.0.
+        -   Head data, meta tag and page title. ``metaTag`` takes the
+            attributes of the tag (``name``, ``property``, ``content``) and
+            the options ``useCurrentDomain`` (URL of the request as content)
+            and ``forceAbsoluteUrl`` (prepend the site URL). ``titleTag`` sets
+            the page title through the page title provider
+            ``config.pageTitleProviders.t3events``, which comes before the
+            providers of the core and EXT:seo. Like all page title providers
+            it has no effect in uncached plugins.
 
 Notification service
 ====================

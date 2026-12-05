@@ -190,3 +190,9 @@ pageEventICS {
         }
     }
 }
+
+# Page title set by templates with the ViewHelper ts:titleTag
+config.pageTitleProviders.t3events {
+    provider = DWenzel\T3events\PageTitle\EventPageTitleProvider
+    before = record,recordTitle,seo
+}

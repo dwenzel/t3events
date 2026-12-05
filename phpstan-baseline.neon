@@ -95,9 +95,3 @@ parameters:
 			identifier: method.nonObject
 			count: 1
 			path: Classes/ViewHelpers/FindEventsViewHelper.php
-
-		-
-			message: '#^Cannot call method getAttribute\(\) on TYPO3Fluid\\Fluid\\Core\\Rendering\\RenderingContextInterface\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: Classes/ViewHelpers/MetaTagViewHelper.php

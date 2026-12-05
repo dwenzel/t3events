@@ -1,6 +1,7 @@
 <?php
 namespace DWenzel\T3events\ViewHelpers;
 
+use DWenzel\T3events\PageTitle\EventPageTitleProvider;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /***************************************************************
@@ -33,19 +34,20 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  */
 class TitleTagViewHelper extends AbstractViewHelper
 {
+    public function __construct(private readonly EventPageTitleProvider $titleProvider)
+    {
+    }
 
     /**
-     * Override the title tag
+     * Sets the page title to the content of the tag (see EventPageTitleProvider).
      */
-    public function render(): void
+    public function render(): string
     {
-        $content = $this->renderChildren();
-        if (!empty($content)) {
-            // @phpstan-ignore-next-line method.notFound (getRequest() added to RenderingContextInterface in Fluid v4; missing from PHPStan stubs)
-            $frontendController = $this->renderingContext->getRequest()->getAttribute('frontend.controller');
-            if ($frontendController !== null) {
-                $frontendController->pageTitle = $content;
-            }
+        $content = trim((string)$this->renderChildren());
+        if ($content !== '') {
+            $this->titleProvider->setTitle($content);
         }
+
+        return '';
     }
 }

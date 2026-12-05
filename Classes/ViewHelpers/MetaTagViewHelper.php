@@ -48,36 +48,37 @@ class MetaTagViewHelper extends AbstractTagBasedViewHelper
     public function initializeArguments(): void
     {
         parent::initializeArguments();
+        $this->registerArgument('useCurrentDomain', 'bool', 'Use the URL of the current request as content', false, false);
+        $this->registerArgument('forceAbsoluteUrl', 'bool', 'Prepend the site URL to the content', false, false);
     }
 
-
     /**
-     * Renders a meta tag
-     *
-     * @param boolean $useCurrentDomain If set, current domain is used
-     * @param boolean $forceAbsoluteUrl If set, absolute url is forced
+     * Adds the meta tag to the page header. Further attributes (name,
+     * property, content) are taken as given.
      */
-    public function render(bool $useCurrentDomain = false, bool $forceAbsoluteUrl = false): string
+    public function render(): string
     {
-        $normalizedParams = $this->renderingContext->getAttribute(ServerRequestInterface::class)->getAttribute('normalizedParams');
+        $context = $this->renderingContext;
+        $request = $context?->hasAttribute(ServerRequestInterface::class) === true
+            ? $context->getAttribute(ServerRequestInterface::class)
+            : null;
+        $normalizedParams = $request?->getAttribute('normalizedParams');
+        $content = (string)($this->additionalArguments['content'] ?? '');
 
-        // set current domain
-        if ($useCurrentDomain) {
-            $this->tag->addAttribute('content', $normalizedParams?->getRequestUrl() ?? '');
-        }
-
-        // prepend current domain
-        if ($forceAbsoluteUrl) {
+        if ($this->arguments['useCurrentDomain']) {
+            $content = $normalizedParams?->getRequestUrl() ?? '';
+        } elseif ($this->arguments['forceAbsoluteUrl'] && $content !== '') {
             $siteUrl = $normalizedParams?->getSiteUrl() ?? '';
-            $path = $this->additionalArguments['content'] ?? '';
-            if (!\str_starts_with((string) $path, $siteUrl)) {
-                $this->tag->addAttribute('content', $siteUrl . ($this->additionalArguments['content'] ?? ''));
+            if (!str_starts_with($content, $siteUrl)) {
+                $content = $siteUrl . ltrim($content, '/');
             }
         }
 
-        if ($useCurrentDomain || (!empty($this->additionalArguments['content']))) {
+        if ($content !== '') {
+            $this->tag->addAttribute('content', $content);
             $this->pageRenderer->addHeaderData($this->tag->render());
         }
+
         return '';
     }
 }
