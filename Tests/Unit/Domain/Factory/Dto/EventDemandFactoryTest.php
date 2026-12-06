@@ -80,7 +80,12 @@ class EventDemandFactoryTest extends UnitTestCase
             ['offset', '10', 10],
             ['uidList', '7,8,9', '7,8,9'],
             ['storagePages', '7,8,9', '7,8,9'],
-            ['order', 'foo|bar,baz|asc', 'foo|bar,baz|asc']
+            ['order', 'foo|bar,baz|asc', 'foo|bar,baz|asc'],
+            // FlexForm option "Title" (shared with the performance list)
+            ['order', 'event.headline|asc', 'headline|asc'],
+            ['order', 'performances.date|asc, event.headline|desc', 'performances.date|asc,headline|desc'],
+            ['statuses', '1,2', '1,2'],
+            ['excludeSelectedStatuses', true, true],
         ];
     }
 

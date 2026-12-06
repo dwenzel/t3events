@@ -14,6 +14,7 @@ namespace DWenzel\T3events\Controller;
  *
  * The TYPO3 project - inspiring people to share!
  */
+use TYPO3\CMS\Core\Pagination\ArrayPaginator;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use Psr\Http\Message\ResponseInterface;
@@ -30,6 +31,7 @@ use DWenzel\T3events\Session\SessionInterface;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use DWenzel\T3events\Utility\SettingsUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use TYPO3\CMS\Extbase\Persistence\Generic\Query;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
@@ -91,6 +93,12 @@ class EventController extends ActionController
         $demand = $this->eventDemandFactory->createFromSettings($this->settings);
         $this->overwriteDemandObject($demand, $overwriteDemand);
         $events = $this->eventRepository->findDemanded($demand);
+        $paginate = !empty($this->settings['event']['list']['paginate']);
+        if ($paginate && empty($this->settings['maxItems'])) {
+            // Paginated lists are only limited by "Items count (max)",
+            // not by the default limit of the demand.
+            $events = $this->removeLimit($events);
+        }
 
         /** @var QueryResultInterface<Event> $events */
         if (
@@ -113,9 +121,13 @@ class EventController extends ActionController
             'data' => $contentObject instanceof ContentObjectRenderer ? $contentObject->data : []
         ];
 
-        if (!empty($this->settings['event']['list']['paginate'])) {
+        if ($paginate) {
             $itemsPerPage = (int)($this->settings['event']['list']['itemsPerPage'] ?? 5);
-            $paginator = new QueryResultPaginator($events, $currentPage, $itemsPerPage);
+            // With "Items count (max)" the result is already limited; the query
+            // paginator would replace that limit by the items per page.
+            $paginator = empty($this->settings['maxItems'])
+                ? new QueryResultPaginator($events, $currentPage, $itemsPerPage)
+                : new ArrayPaginator($events->toArray(), $currentPage, $itemsPerPage);
             $templateVariables['paginator'] = $paginator;
             $templateVariables['pagination'] = new SimplePagination($paginator);
         }
@@ -124,6 +136,21 @@ class EventController extends ActionController
         $this->view->assignMultiple($templateVariables);
         $this->addPageCacheTags(['tx_t3events_domain_model_event']);
         return $this->htmlResponse();
+    }
+
+    /**
+     * @param QueryResultInterface<Event> $events
+     * @return QueryResultInterface<Event>
+     */
+    protected function removeLimit(QueryResultInterface $events): QueryResultInterface
+    {
+        $query = $events->getQuery();
+        if (!$query instanceof Query || $query->getLimit() === null) {
+            return $events;
+        }
+        $query->unsetLimit();
+
+        return $query->execute();
     }
 
     /**

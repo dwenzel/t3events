@@ -35,10 +35,11 @@ use DWenzel\T3events\Utility\SettingsInterface as SI;
 class EventRepository extends AbstractDemandedRepository implements
     PeriodConstraintRepositoryInterface,
     LocationConstraintRepositoryInterface,
-    AudienceConstraintRepositoryInterface
+    AudienceConstraintRepositoryInterface,
+    StatusConstraintRepositoryInterface
 {
     use PeriodConstraintRepositoryTrait, LocationConstraintRepositoryTrait,
-        AudienceConstraintRepositoryTrait;
+        AudienceConstraintRepositoryTrait, StatusConstraintRepositoryTrait;
 
     /**
      * Create category constraints from demand
@@ -107,6 +108,16 @@ class EventRepository extends AbstractDemandedRepository implements
         }
         if ((bool) $audienceConstraints = $this->createAudienceConstraints($query, $demand)) {
             $this->combineConstraints($query, $constraints, $audienceConstraints, 'AND');
+        }
+        // Constraints on performances.status: the event matches if one of its
+        // performances has (or, if excluded, has not) one of the statuses.
+        if ((bool) $statusConstraints = $this->createStatusConstraints($query, $demand)) {
+            $this->combineConstraints(
+                $query,
+                $constraints,
+                $statusConstraints,
+                $demand->isExcludeSelectedStatuses() ? 'NOTOR' : 'OR'
+            );
         }
 
         return $constraints;

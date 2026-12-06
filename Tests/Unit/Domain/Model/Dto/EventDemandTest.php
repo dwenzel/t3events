@@ -198,4 +198,12 @@ class EventDemandTest extends UnitTestCase
             $this->fixture->getAudienceField()
         );
     }
+
+    /**
+     * @test
+     */
+    public function getStatusFieldReturnsStatusOfPerformances()
+    {
+        $this->assertSame('performances.status', $this->fixture->getStatusField());
+    }
 }
