@@ -1,6 +1,8 @@
 <?php
 namespace DWenzel\T3events\ViewHelpers;
 
+use DWenzel\T3events\PageTitle\EventPageTitleProvider;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /***************************************************************
@@ -35,13 +37,15 @@ class TitleTagViewHelper extends AbstractViewHelper
 {
 
     /**
-     * Override the title tag
+     * Sets the page title to the content of the tag (see EventPageTitleProvider).
      */
-    public function render(): void
+    public function render(): string
     {
-        $content = $this->renderChildren();
-        if (!empty($content) && isset($GLOBALS['TSFE'])) {
-            $GLOBALS['TSFE']->pageTitle = $content;
+        $content = trim((string)$this->renderChildren());
+        if ($content !== '') {
+            GeneralUtility::makeInstance(EventPageTitleProvider::class)->setTitle($content);
         }
+
+        return '';
     }
 }

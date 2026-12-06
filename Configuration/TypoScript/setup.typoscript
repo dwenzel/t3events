@@ -223,7 +223,11 @@ lib.tx_t3events.contentElementRendering {
     dontCheckPid = 1
 }
 
-# Page type for ICS download
+# Page types for iCalendar downloads: performance 1481289579, event 1481289580.
+# Detail links of the plugins with one of these page types return the
+# template Show.ical, e.g.
+# <f:link.action action="show" pluginName="EventList" controller="Event"
+#     arguments="{event: event}" pageType="1481289580">...</f:link.action>
 pagePerformanceICS = PAGE
 pagePerformanceICS {
     typeNum = 1481289579
@@ -243,31 +247,23 @@ pagePerformanceICS {
         }
     }
 
-    10 = USER
+    # Plugin "Performance list" with the format "ical" (templates *.ical)
+    10 = EXTBASEPLUGIN
     10 {
-        userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
         extensionName = T3events
-        vendorName = DWenzel
-        pluginName = Events
-        controller = Performance
-        action = show
-        switchableControllerActions {
-            Performance {
-                1 = show
-            }
-        }
+        pluginName = PerformanceList
+        format = ical
     }
 }
 
 pageEventICS < pagePerformanceICS
 pageEventICS {
     typeNum = 1481289580
-    10 {
-        controller = Event
-        switchableControllerActions {
-            Event {
-                1 = show
-            }
-        }
-    }
+    10.pluginName = EventList
+}
+
+# Page title set by templates with the ViewHelper ts:titleTag
+config.pageTitleProviders.t3events {
+    provider = DWenzel\T3events\PageTitle\EventPageTitleProvider
+    before = record,seo
 }
