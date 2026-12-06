@@ -17,6 +17,7 @@ use Ssch\TYPO3Rector\TYPO311\v5\SubstituteBackendTemplateViewWithModuleTemplateR
  * Rector is installed separately in Build/Tools (composer tools:install):
  * TYPO3 11 requires nikic/php-parser 4, Rector needs version 5. The classes
  * of the extension and of TYPO3 are loaded from .Build/vendor.
+ * No PHP 8 syntax here: the CI lints all files with PHP 7.4.
  */
 return RectorConfig::configure()
     ->withAutoloadPaths([
@@ -43,7 +44,8 @@ return RectorConfig::configure()
         ],
     ])
     ->withPhpVersion(PhpVersion::PHP_74)
-    ->withPhpSets(php74: true)
+    // PHP sets for the version in composer.json (require.php)
+    ->withPhpSets()
     ->withSets([
         Typo3LevelSetList::UP_TO_TYPO3_11,
         Typo3SetList::CODE_QUALITY,
