@@ -48,7 +48,20 @@
     }
   },
   "scripts": {
-    "test:unit": "phpunit -c Tests/Build/UnitTests.xml"
+    "test:unit": "phpunit -c Tests/Build/UnitTests.xml",
+    "tools:install": "@composer install --working-dir=Build/Tools --no-progress",
+    "rector:check": ".Build/tools/bin/rector process --dry-run",
+    "rector:fix": ".Build/tools/bin/rector process",
+    "fractor:check": ".Build/tools/bin/fractor process --dry-run",
+    "fractor:fix": ".Build/tools/bin/fractor process"
+  },
+  "scripts-descriptions": {
+    "test:unit": "Run the unit tests",
+    "tools:install": "Install Rector and Fractor in .Build/tools (Build/Tools, PHP 8.2 or later)",
+    "rector:check": "Show changes Rector would make (PHP)",
+    "rector:fix": "Apply Rector changes (PHP)",
+    "fractor:check": "Show changes Fractor would make (TypoScript, FlexForms, Fluid, YAML)",
+    "fractor:fix": "Apply Fractor changes"
   },
   "extra": {
     "typo3/cms": {

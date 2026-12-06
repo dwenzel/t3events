@@ -68,7 +68,7 @@ class RoutingTraitTest extends UnitTestCase
     {
         $identifier = 'foo';
 
-        $mockRequest = $this->getMockBuilder(Request::class)
+        $mockRequest = $this->getMockBuilder(\TYPO3\CMS\Extbase\Mvc\Request::class)
             ->setMethods(['getControllerActionName', 'getControllerObjectName'])->getMock();
         $this->inject($this->subject, 'request', $mockRequest);
         $mockRequest->expects($this->once())

@@ -29,7 +29,7 @@ trait RoutingTrait
     protected $router;
 
     /**
-     * @var Request
+     * @var \TYPO3\CMS\Extbase\Mvc\Request
      */
     protected $request;
 
@@ -54,9 +54,7 @@ trait RoutingTrait
      */
     public function dispatch(array $arguments = null, $identifier = null)
     {
-        if (is_null($identifier)) {
-            $identifier = $this->getOrigin();
-        }
+        $identifier ??= $this->getOrigin();
         $route = $this->router->getRoute($identifier);
 
         $method = $route->getMethod();
@@ -68,7 +66,7 @@ trait RoutingTrait
                 'identifier' => $identifier,
                 'route' => $route
             ];
-            $this->emitSignal(__CLASS__, 'dispatchBegin', $signalArguments);
+            $this->emitSignal(self::class, 'dispatchBegin', $signalArguments);
         }
         $targetArguments = [];
         if (!is_null($arguments)) {

@@ -198,8 +198,8 @@ trait DownloadTrait
             'Content-Disposition' => 'attachment; filename="' . $fileName . '.' . $ext . '"',
             'Content-Transfer-Encoding' => 'binary',
         ];
-        if (!$this->response instanceof Response) {
-            $this->response = $this->objectManager->get(Response::class);
+        if (!$this->response instanceof \TYPO3\CMS\Extbase\Mvc\Response) {
+            $this->response = $this->objectManager->get(\TYPO3\CMS\Extbase\Mvc\Response::class);
         }
         foreach ($headers as $header => $data) {
             $this->response->setHeader($header, $data);

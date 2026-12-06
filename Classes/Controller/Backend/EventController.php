@@ -156,7 +156,7 @@ class EventController extends AbstractBackendController implements FilterableCon
             SI::MODULE => SI::ROUTE_EVENT_MODULE
         ];
 
-        $this->emitSignal(__CLASS__, self::LIST_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::LIST_ACTION, $templateVariables);
         $this->view->assignMultiple($templateVariables);
     }
 
