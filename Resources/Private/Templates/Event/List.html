@@ -61,18 +61,8 @@ This Template is responsible for creating a list of events.
                 </f:form>
             </f:if>
         </f:if>
-        <f:if condition="{settings.event.list.paginate}">
-            <f:then>
-                <f:comment><!--Todo: replace pagination widget with partial--></f:comment>
-                <f:for each="{event}" as="event">
-                    <f:render partial="Event/ListItem" arguments="{event: event}"/>
-                </f:for>
-            </f:then>
-            <f:else>
-                <f:for each="{events}" as="event">
-                    <f:render partial="Event/ListItem" arguments="{event: event}"/>
-                </f:for>
-            </f:else>
-        </f:if>
+        <f:for each="{events}" as="event">
+            <f:render partial="Event/ListItem" arguments="{event: event}"/>
+        </f:for>
     </div>
 </f:section>
