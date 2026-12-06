@@ -97,5 +97,5 @@ Admin Tools > Settings > Extension Configuration > t3events:
             to restrict them to the storage folder like event lists.
     *   -   ``showEventModule``
         -   on
-        -   Has no effect; the modules are always registered. Removed after
-            3.0.2.
+        -   Has no effect; the modules are always registered. Removed in
+            3.0.3.

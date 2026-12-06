@@ -51,8 +51,8 @@ Changes in 3.0
     the module API of TYPO3 12.
 *   3.0.1: the backend modules can be granted to backend user groups.
 
-Changes after 3.0.2
-===================
+Changes in 3.0.3
+================
 
 These fixes change what existing plugins show (see :ref:`known-problems`):
 
