@@ -46,7 +46,7 @@ class EventController extends ActionController
         ICalendarResponseTrait, OverwriteDemandSessionTrait, PaginatorTrait, SettingsUtilityTrait, SearchTrait,
         TranslateTrait;
 
-    /** @deprecated since 4.0, the quick menu was removed; will be removed in 5.0 */
+    /** @deprecated since 4.1, the quick menu was removed; will be removed in 5.0 */
     const EVENT_QUICK_MENU_ACTION = 'quickMenuAction';
     const EVENT_LIST_ACTION = 'listAction';
     const EVENT_SHOW_ACTION = 'showAction';

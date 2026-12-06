@@ -44,7 +44,7 @@ class EventRepository extends AbstractDemandedRepository implements
     /**
      * All constraints of the classification in one list.
      *
-     * @deprecated since 4.0.x, will be removed in 5.0. The conjunction applies
+     * @deprecated since 4.1, will be removed in 5.0. The conjunction applies
      *             per group, use createClassificationConstraints().
      * @param QueryInterface<DomainObjectInterface> $query
      * @return array<ConstraintInterface>

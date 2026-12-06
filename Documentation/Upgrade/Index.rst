@@ -50,10 +50,12 @@ offered; this is fixed in 4.0.0 and 3.0.0.
 Then update the database schema; 4.0 adds the column
 ``tx_t3events_domain_model_event.slug``.
 
-Changes in 4.0 bugfix releases
-==============================
+Changes in 4.1
+==============
 
-These fixes after 4.0.3 change what the plugins show:
+4.1.0 adds the lists with filter and fixes many problems of 4.0 (see
+:ref:`known-problems`). These changes affect what the plugins show and
+custom templates:
 
 *   **Conjunction of the event list.** *Or* applies within each field
     (genres, venues, event types, categories); the fields are combined with
@@ -165,17 +167,17 @@ Changes in 4.0
     ``list`` (see the wizard above).
 *   The combined plugin *Events* has no settings any more; use *Event list*
     and *Performance list*.
-*   Records can only be stored in folders by default. To keep records on
-    standard pages, turn on the extension setting
-    ``allowRecordsOnStandardPages`` (see :ref:`installation`).
-*   The field *Record storage page* is in the tab *Configuration* of the
-    plugin form (earlier 4.0 versions did not show it; stored values were
-    used nevertheless). Alternatively set the storage folder in TypoScript (see
+*   Records can only be stored in folders by default. Since 4.1, the
+    extension setting ``allowRecordsOnStandardPages`` keeps records on
+    standard pages (see :ref:`installation`).
+*   Since 4.1 the field *Record storage page* is in the tab *Configuration*
+    of the plugin form (4.0 did not show it; stored values were used
+    nevertheless). Alternatively set the storage folder in TypoScript (see
     :ref:`plugin-storage`).
 *   Signals and slots were replaced by PSR-14 events (see
     :ref:`developer-events`).
 *   New: manual sorting, readable URLs, the option to render list plugins
-    uncached (replaced by the lists with filter in a bugfix release), the
+    uncached (replaced by the lists with filter in 4.1), the
     console command ``t3events:seed-fixtures``.
 
 Changes in 3.0

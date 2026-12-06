@@ -17,8 +17,8 @@
     />
     <project
         title="Events"
-        release="4.0"
-        version="4.0"
+        release="4.1"
+        version="4.1"
         copyright="since 2013 by Dirk Wenzel and contributors"
     />
     <inventory id="t3tsref" url="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/"/>
