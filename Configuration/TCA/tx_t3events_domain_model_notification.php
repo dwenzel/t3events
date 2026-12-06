@@ -92,9 +92,8 @@ return [
             'label' => $ll . ':tx_t3events_domain_model_notification.bodytext',
             'config' => [
                 'type' => 'text',
-                'readOnly' => '1',
-                'cols' => 30,
-                'rows' => 50,
+                'renderType' => 't3eventsNotificationBody',
+                'readOnly' => true,
             ],
         ],
         'format' => [

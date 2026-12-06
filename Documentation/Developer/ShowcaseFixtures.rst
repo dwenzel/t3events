@@ -128,6 +128,10 @@ Records in the storage folder:
      * - Hidden event
        - a hidden record, which must not appear in the frontend
 
+- two sent notifications, "Booking confirmation (HTML)" and "Booking
+  confirmation (plain text)": open them in the backend to see how the text of
+  a notification is shown (HTML formatted, a script in it is not run)
+
 
 Using the plugin configurations as examples
 ===========================================

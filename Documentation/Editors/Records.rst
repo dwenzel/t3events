@@ -172,4 +172,6 @@ Other records
             plugins.
     *   -   Notification, Task
         -   Used by extensions based on t3events. t3events itself does not
-            send notifications or process tasks.
+            send notifications or process tasks. Sent notifications are
+            read-only; the text is shown as the recipient sees it (HTML
+            formatted, plain text as text).

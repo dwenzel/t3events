@@ -6,6 +6,7 @@ use DWenzel\T3events\Controller\PerformanceController;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 use DWenzel\T3events\Configuration\PeriodConstraintLegendFormElement;
+use DWenzel\T3events\Form\Element\NotificationBodyElement;
 
 defined('TYPO3') || die();
 
@@ -67,6 +68,11 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry']['t3eventsLegend
     'nodeName' => 't3eventsLegendPeriodConstraints',
     'priority' => 40,
     'class' => PeriodConstraintLegendFormElement::class,
+];
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry']['t3eventsNotificationBody'] = [
+    'nodeName' => 't3eventsNotificationBody',
+    'priority' => 40,
+    'class' => NotificationBodyElement::class,
 ];
 
 // Session interface binding is handled via Configuration/Services.yaml

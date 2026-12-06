@@ -101,7 +101,9 @@ These fixes after 4.0.3 change what the plugins show:
     templates offer them as downloads.
 *   **Notifications**: templates are looked up in ``view.templateRootPaths``
     (``view.templateRootPath`` was used before, and is still the fallback);
-    attachments are attached as files instead of by public URL.
+    attachments are attached as files instead of by public URL. The text of
+    a sent notification is shown read-only as the recipient sees it: HTML
+    rendered in a sandboxed frame (no scripts), plain text as text.
 *   **Deprecated, removed in 5.0**: task records
     (``tx_t3events_domain_model_task``, processed by no code; the table is
     hidden in the backend, existing records are kept), the relation table
