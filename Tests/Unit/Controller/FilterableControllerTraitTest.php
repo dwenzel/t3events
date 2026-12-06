@@ -155,6 +155,32 @@ class FilterableControllerTraitTest extends UnitTestCase
     }
 
     /**
+     * "all" is the default of module.tx_t3events.settings.*.list.filter.*
+     *
+     * @test
+     * @throws \ReflectionException
+     */
+    public function getFilterOptionsAddsAllOptionsForValueAll()
+    {
+        $this->subject = $this->getMockBuilder(DummyControllerWithAudienceRepository::class)
+            ->setMethods(['translate'])->getMock();
+        $audienceRepository = $this->getMockAudienceRepository(['findAll', 'findMultipleByUid']);
+        $mockQueryResult = $this->getMockQueryResult();
+        $this->inject($this->subject, 'audienceRepository', $audienceRepository);
+
+        $audienceRepository->expects($this->once())
+            ->method('findAll')
+            ->willReturn($mockQueryResult);
+        $audienceRepository->expects($this->never())
+            ->method('findMultipleByUid');
+
+        $this->assertSame(
+            ['audiences' => $mockQueryResult],
+            $this->getFilterOptionsReflection()->invoke($this->subject, ['audience' => 'all'])
+        );
+    }
+
+    /**
      * @test
      * @throws \ReflectionException
      */
