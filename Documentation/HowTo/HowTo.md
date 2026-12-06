@@ -31,28 +31,24 @@ pagePerformanceICS {
         }
     }
 
-    10 = USER
+    10 = EXTBASEPLUGIN
     10 {
-        userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
         extensionName = T3events
-        vendorName = DWenzel
-        pluginName = Events
-        controller = Performance
-        action = show
-        switchableControllerActions {
-            Performance {
-                1 = show
-            }
-        }
+        pluginName = PerformanceList
+        format = ical
     }
 }
 ```
-The code above renders a file in the iCalendar format for download.  
-It can be used by adding a page link to your template:
+The code above renders a file in the iCalendar format for download: the
+plugin *Performance list* with the format `ical` (templates `*.ical`).
+It can be used by adding a link to your template:
 ```xml
-<f:link.page
-    pageType="1481289579"
-    additionalParams="{tx_t3events_events: {performance: performance, format: 'ical'}}">{f:translate(key: 'button.downloadICS', default: 'label.saveSchedulePage')}</f:link.page>
+<f:link.action
+    action="show"
+    controller="Performance"
+    pluginName="PerformanceList"
+    arguments="{performance: performance}"
+    pageType="1481289579">{f:translate(key: 'button.downloadICS', default: 'label.saveSchedulePage')}</f:link.action>
 ```
 When a user clicks this link it presents an ICS file named *Event.ics* for download. 
 
@@ -62,10 +58,10 @@ Resources/Private/Templates/Performance/Show.ical
 ```
 and here:
 ```
-Resources/Private/Partials/Performance/ICalendarItem.html
+Resources/Private/Partials/Event/ICalendarItem.html
 ```
 Templates and partials for *Events* are included too. 
-In order to use them you may use the pre-defined *pageEventICS* TypoScript page object which offers a page type *1481289580* for the EventController (adapt the link attribute accordingly).  
+In order to use them you may use the pre-defined *pageEventICS* TypoScript page object which offers a page type *1481289580* for the plugin *Event list* (`controller="Event"`, `pluginName="EventList"`, `arguments="{event: event}"`).  
 Templates for list views are included too. We do not provide a default TypoScript setup though.
 
 **Note:** The iCalendar file format is very delicate regarding white-space and line breaks.
