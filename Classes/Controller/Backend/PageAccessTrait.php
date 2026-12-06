@@ -58,9 +58,7 @@ trait PageAccessTrait
         }
         $storagePages = array_filter(
             array_unique(GeneralUtility::intExplode(',', (string)$storagePid, true)),
-            function (int $pid): bool {
-                return $pid > 0 && $this->hasPageAccess($pid);
-            }
+            fn(int $pid): bool => $pid > 0 && $this->hasPageAccess($pid)
         );
 
         return implode(',', $storagePages);

@@ -20,7 +20,6 @@ class PageAccessTraitTest extends TestCase
     {
         unset($GLOBALS['BE_USER']);
         GeneralUtility::purgeInstances();
-        parent::tearDown();
     }
 
     /**

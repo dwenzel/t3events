@@ -103,9 +103,7 @@ class EventControllerTest extends UnitTestCase
             [$this->createMock(ModuleDataStorageService::class)]
         );
         $this->subject->method('restrictDemandToAccessiblePages')
-            ->willReturnCallback(function (): bool {
-                return $this->hasAccessiblePages;
-            });
+            ->willReturnCallback(fn(): bool => $this->hasAccessiblePages);
         $this->view = $this->getMockForAbstractClass(
             ViewInterface::class
         );

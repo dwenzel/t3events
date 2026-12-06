@@ -87,9 +87,7 @@ class ScheduleControllerTest extends UnitTestCase
             ->disableOriginalConstructor()
             ->getMock();
         $this->subject->method('restrictDemandToAccessiblePages')
-            ->willReturnCallback(function (): bool {
-                return $this->hasAccessiblePages;
-            });
+            ->willReturnCallback(fn(): bool => $this->hasAccessiblePages);
         $this->view = $this->getMockForAbstractClass(
             ViewInterface::class
         );
