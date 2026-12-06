@@ -6,32 +6,32 @@
     <sheets>
         <sDEF>
             <ROOT>
-                <sheetTitle>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_tab.settings</sheetTitle>
+                <sheetTitle>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_tab.settings</sheetTitle>
                 <cshFile>LLL:EXT:t3events/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
                 <type>array</type>
                 <el>
                     <settings.order>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.sortBy</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.sortBy</label>
                         <config>
                             <type>radio</type>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.date</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.date</label>
                                     <value>performances.date|asc,performances.begin|asc</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.dateDesc</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.dateDesc</label>
                                     <value>performances.date|desc,performances.begin|desc</value>
                                 </numIndex>
                                 <numIndex index="2" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.title</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.title</label>
                                     <value>event.headline|asc</value>
                                 </numIndex>
                             </items>
                         </config>
                     </settings.order>
                     <settings.maxItems>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.maxItems</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.maxItems</label>
                         <config>
                             <type>number</type>
                             <size>3</size>
@@ -46,7 +46,7 @@
                         </config>
                     </view.pluginNamespace>
                     <settings.cache.notCacheable>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.cache.makeNonCacheable</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.cache.makeNonCacheable</label>
                         <config>
                             <type>check</type>
                         </config>
@@ -60,7 +60,7 @@
                 <type>array</type>
                 <el>
                     <settings.statuses>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.statuses</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.statuses</label>
                         <config>
                             <type>group</type>
                             <allowed>tx_t3events_domain_model_performancestatus</allowed>
@@ -76,46 +76,46 @@
                         </config>
                     </settings.statuses>
                     <settings.excludeSelectedStatuses>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.excludeSelectedStatuses</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.excludeSelectedStatuses</label>
                         <config>
                             <type>check</type>
                         </config>
                     </settings.excludeSelectedStatuses>
                     <settings.period>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period</label>
                         <onChange>reload</onChange>
                         <config>
                             <type>select</type>
                             <renderType>selectSingle</renderType>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.all</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.all</label>
                                     <value>all</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.futureOnly</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.futureOnly</label>
                                     <value>futureOnly</value>
                                 </numIndex>
                                 <numIndex index="2" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.pastOnly</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.pastOnly</label>
                                     <value>pastOnly</value>
                                 </numIndex>
                                 <numIndex index="3" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.specific</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.specific</label>
                                     <value>specific</value>
                                 </numIndex>
                             </items>
                         </config>
                     </settings.period>
                     <legend>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.legendPeriodConstraints</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.legendPeriodConstraints</label>
                         <config>
                             <type>user</type>
                             <renderType>t3eventsLegendPeriodConstraints</renderType>
                         </config>
                     </legend>
                     <settings.respectEndDate>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.respectEndDate</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.respectEndDate</label>
                         <displayCond>FIELD:settings.period:!=:all</displayCond>
                         <onChange>reload</onChange>
                         <config>
@@ -123,33 +123,33 @@
                         </config>
                     </settings.respectEndDate>
                     <settings.periodType>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.constraintBy</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.constraintBy</label>
                         <onChange>reload</onChange>
                         <displayCond>FIELD:settings.period:=:specific</displayCond>
                         <config>
                             <type>radio</type>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.specific.byDay</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.specific.byDay</label>
                                     <value>byDay</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.specific.byMonth</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.specific.byMonth</label>
                                     <value>byMonth</value>
                                 </numIndex>
                                 <numIndex index="2" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.specific.byYear</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.specific.byYear</label>
                                     <value>byYear</value>
                                 </numIndex>
                                 <numIndex index="3" type="array">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.period.specific.byDate</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.period.specific.byDate</label>
                                     <value>byDate</value>
                                 </numIndex>
                             </items>
                         </config>
                     </settings.periodType>
                     <settings.periodStart>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.start</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.start</label>
                         <displayCond>
                             <AND>
                                 <numIndex index="0">FIELD:settings.period:=:specific</numIndex>
@@ -167,7 +167,7 @@
                         </config>
                     </settings.periodStart>
                     <settings.periodDuration>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.duration</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.duration</label>
                         <displayCond>
                             <AND>
                                 <numIndex index="0">FIELD:settings.period:=:specific</numIndex>
@@ -186,7 +186,7 @@
                         </config>
                     </settings.periodDuration>
                     <settings.periodStartDate>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.start</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.start</label>
                         <displayCond>FIELD:settings.periodType:=:byDate</displayCond>
                         <config>
                             <type>input</type>
@@ -196,7 +196,7 @@
                         </config>
                     </settings.periodStartDate>
                     <settings.periodEndDate>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.end</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.end</label>
                         <displayCond>FIELD:settings.periodType:=:byDate</displayCond>
                         <config>
                             <type>input</type>
@@ -206,24 +206,24 @@
                         </config>
                     </settings.periodEndDate>
                     <settings.categoryConjunction>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.conjunction</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.conjunction</label>
                         <config>
                             <type>select</type>
                             <renderType>selectSingle</renderType>
                             <items>
                                 <numIndex index="0">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.conjunction.or</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.conjunction.or</label>
                                     <value>OR</value>
                                 </numIndex>
                                 <numIndex index="1">
-                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.conjunction.and</label>
+                                    <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.conjunction.and</label>
                                     <value>AND</value>
                                 </numIndex>
                             </items>
                         </config>
                     </settings.categoryConjunction>
                     <settings.venues>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.venues</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.venues</label>
                         <config>
                             <type>group</type>
                             <allowed>tx_t3events_domain_model_venue</allowed>
@@ -239,7 +239,7 @@
                         </config>
                     </settings.venues>
                     <settings.genres>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.quick_menu.type.genres</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.quick_menu.type.genres</label>
                         <config>
                             <type>group</type>
                             <allowed>tx_t3events_domain_model_genre</allowed>
@@ -255,7 +255,7 @@
                         </config>
                     </settings.genres>
                     <settings.eventTypes>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.quick_menu.type.eventtypes</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.quick_menu.type.eventTypes</label>
                         <config>
                             <type>group</type>
                             <allowed>tx_t3events_domain_model_eventtype</allowed>
@@ -271,7 +271,7 @@
                         </config>
                     </settings.eventTypes>
                     <settings.categories>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.categories</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.categories</label>
                         <exclude>1</exclude>
                         <config>
                             <type>select</type>
@@ -300,7 +300,7 @@
                 <type>array</type>
                 <el>
                     <settings.templateLayout>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.templateLayout</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.templateLayout</label>
                         <config>
                             <type>select</type>
                             <renderType>selectSingle</renderType>
@@ -314,7 +314,7 @@
                         </config>
                     </settings.templateLayout>
                     <settings.hideIfEmptyResult>
-                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xml:flexforms_general.hideIfEmptyResult</label>
+                        <label>LLL:EXT:t3events/Resources/Private/Language/locallang_be.xlf:flexforms_general.hideIfEmptyResult</label>
                         <config>
                             <type>check</type>
                         </config>
