@@ -218,9 +218,9 @@ static template:
     *   -   ``settings.event.list.filter.*``,
             ``settings.schedule.list.filter.*``
         -   Options of the filter form: ``genre``, ``venue``, ``audience``,
-            ``eventType`` (empty: all records, or a list of uids) and
-            ``periods`` (``futureOnly,pastOnly,all``). The default ``all``
-            hides the field.
+            ``eventType`` (``all`` or empty: all records, or a list of uids)
+            and ``periods`` (``futureOnly,pastOnly,all``). The default is
+            ``all``. Up to 3.0.2 ``all`` hid the field.
     *   -   ``settings.event.list.search.fields``,
             ``settings.schedule.list.search.fields``
         -   Fields searched by the search term (``headline,subtitle`` and

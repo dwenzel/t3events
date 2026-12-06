@@ -61,10 +61,9 @@ Backend modules
     Extbase's default storage page; the button *New Event* does not know a
     target page.
 *   The filter fields for genre, venue, audience and event type are not shown
-    with the default configuration.
-*   The actions *show* (both modules), *edit* and *delete* (*Schedules*) are
-    registered but not implemented; records are edited in the form via the
-    edit icon.
+    with the default configuration; the actions *show* (both modules), *edit*
+    and *delete* (*Schedules*) are registered but not implemented. Fixed
+    after 3.0.2 (`#220 <https://github.com/dwenzel/t3events/issues/220>`__).
 
 For developers
 ==============
