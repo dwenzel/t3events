@@ -47,7 +47,7 @@
 			<source>all event types</source>
 		</trans-unit>
 		<trans-unit id="label.allGenres" xml:space="preserve">
-			<source>all Products</source>
+			<source>all genres</source>
 		</trans-unit>
 		<trans-unit id="label.allVenues" xml:space="preserve">
 			<source>all venues</source>
