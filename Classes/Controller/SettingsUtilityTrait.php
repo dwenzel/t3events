@@ -37,7 +37,26 @@ trait SettingsUtilityTrait
         }
 
         ArrayUtility::mergeRecursiveWithOverrule($controllerSettings, $actionSettings);
-        ArrayUtility::mergeRecursiveWithOverrule($controllerSettings, $this->settings);
+        // Empty values (e.g. an empty plugin option) do not replace the
+        // settings of the controller and action (settings.<controller>.<action>.*).
+        ArrayUtility::mergeRecursiveWithOverrule($controllerSettings, $this->withoutEmptyStrings($this->settings));
         return $controllerSettings;
+    }
+
+    /**
+     * @param array<mixed> $settings
+     * @return array<mixed>
+     */
+    protected function withoutEmptyStrings(array $settings): array
+    {
+        foreach ($settings as $key => $value) {
+            if ($value === '') {
+                unset($settings[$key]);
+            } elseif (is_array($value)) {
+                $settings[$key] = $this->withoutEmptyStrings($value);
+            }
+        }
+
+        return $settings;
     }
 }

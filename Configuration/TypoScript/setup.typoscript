@@ -2,6 +2,10 @@ plugin.tx_t3events {
     # prevent exception #1313855175 with two plugins at the same page (http://forge.typo3.org/issues/31322):
     mvc.callDefaultActionIfActionCantBeResolved = 1
 
+    # Empty plugin options (or "0") do not replace these settings from TypoScript.
+    # Not listed: check boxes and periodStart, where 0 is a value.
+    ignoreFlexFormSettingsIfEmpty = order,maxItems,statuses,period,periodType,periodDuration,periodStartDate,periodEndDate,categoryConjunction,venues,genres,eventTypes,categories,templateLayout,listPid,detailPid
+
     view {
         # keep old templateRootPath for backward compatibility
         templateRootPath = {$plugin.tx_t3events.view.templateRootPath}
