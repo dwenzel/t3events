@@ -47,7 +47,10 @@ trait FilterableControllerTrait
             ) {
                 /** @var DemandedRepositoryInterface $repository */
                 $repository = $this->{$propertyName};
-                $result = empty($value) ? $repository->findAll() : $repository->findMultipleByUid($value, 'title');
+                // empty or "all": every record; otherwise a comma separated list of uids
+                $result = (empty($value) || $value === 'all')
+                    ? $repository->findAll()
+                    : $repository->findMultipleByUid($value, 'title');
                 $filterOptions[$key . 's'] = $result;
             }
             if ($key === 'periods') {
