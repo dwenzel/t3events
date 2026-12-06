@@ -9,6 +9,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\Generic\Query;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\GenreConstraintRepositoryTrait.
@@ -53,9 +54,7 @@ class GenreConstraintRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createGenreConstraintsInitiallyReturnsEmptyArray()
     {
         $mockGenreAwareDemand = $this->getMockGenreAwareDemand();
@@ -70,9 +69,7 @@ class GenreConstraintRepositoryTraitTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createGenreConstraintsCreatesGenreConstraints()
     {
         $genreList = '1,2';

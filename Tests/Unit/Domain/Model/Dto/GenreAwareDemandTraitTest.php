@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\GenreAwareDemandTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\GenreAwareDemandTrait.
@@ -28,17 +29,13 @@ class GenreAwareDemandTraitTest extends UnitTestCase
         unset($this->subject);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getGenresReturnsInitialValueForString()
     {
         $this->assertNull($this->subject->getGenres());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setGenresForStringSetsGenre()
     {
         $this->subject->setGenres('foo');

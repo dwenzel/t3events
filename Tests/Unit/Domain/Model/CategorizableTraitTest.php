@@ -5,6 +5,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Extbase\Domain\Model\Category;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use DWenzel\T3events\Domain\Model\CategorizableTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -48,9 +49,7 @@ class CategorizableTraitTest extends UnitTestCase
         $this->inject($this->subject, 'categories', new ObjectStorage());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCategoriesReturnsInitialNull()
     {
         $this->assertEquals(
@@ -59,9 +58,7 @@ class CategorizableTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCategoryForObjectStorageContainingCategorySetsCategories()
     {
         $category = new Category();
@@ -75,9 +72,7 @@ class CategorizableTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addCategoryToObjectStorageHoldingCategory()
     {
         $category = new Category();
@@ -93,9 +88,7 @@ class CategorizableTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeCategoryFromObjectStorageHoldingCategory()
     {
         $category = new Category();

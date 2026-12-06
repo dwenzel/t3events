@@ -5,6 +5,7 @@ namespace DWenzel\T3events\Tests\Controller;
 use DWenzel\T3events\Controller\PerformanceRepositoryTrait;
 use DWenzel\T3events\Domain\Repository\PerformanceRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -41,9 +42,7 @@ class PerformanceRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function performanceRepositoryCanBeInjected()
     {
         /** @var PerformanceRepository|\PHPUnit_Framework_MockObject_MockObject $performanceRepository */

@@ -17,6 +17,8 @@ namespace DWenzel\T3events\Tests\ViewHelpers\Location;
 
 use DWenzel\T3events\ViewHelpers\Format\ArrayToCsvViewHelper;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class ArrayToCsvTest
@@ -69,9 +71,7 @@ class ArrayToCsvViewHelperTest extends UnitTestCase
             ],
         ];
     }
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeArgumentsRegistersArguments()
     {
         $expectedRegisterArgs = [
@@ -91,11 +91,11 @@ class ArrayToCsvViewHelperTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider argumentsDataProvider
      * @param array $arguments
      * @param $expected
      */
+    #[DataProvider('argumentsDataProvider')]
+    #[Test]
     public function renderInitiallyReturnsExpectedString($arguments, $expected)
     {
         $this->subject->setArguments($arguments);

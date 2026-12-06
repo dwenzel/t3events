@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\EmConfiguration;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -46,9 +47,7 @@ class EmConfigurationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function constructorSetsExistingProperty()
     {
         $configuration = [
@@ -62,9 +61,7 @@ class EmConfigurationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function isRespectPerformanceStoragePageInitiallyReturnsFalse()
     {
         $this->assertFalse(
@@ -72,9 +69,7 @@ class EmConfigurationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function respectPerformanceStoragePageCanBeSet()
     {
         $this->subject->setRespectPerformanceStoragePage(true);
@@ -84,9 +79,7 @@ class EmConfigurationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function isAllowRecordsOnStandardPagesInitiallyReturnsFalse()
     {
         $this->assertFalse((new EmConfiguration([]))->isAllowRecordsOnStandardPages());
@@ -94,8 +87,8 @@ class EmConfigurationTest extends UnitTestCase
 
     /**
      * Values of the extension configuration are strings.
-     * @test
      */
+    #[Test]
     public function constructorSetsAllowRecordsOnStandardPagesFromString()
     {
         $this->assertTrue((new EmConfiguration(['allowRecordsOnStandardPages' => '1']))->isAllowRecordsOnStandardPages());

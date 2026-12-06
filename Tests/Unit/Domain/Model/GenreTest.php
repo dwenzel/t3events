@@ -1,6 +1,8 @@
 <?php
 namespace DWenzel\T3events\Tests\Unit\Domain\Model;
 
+use PHPUnit\Framework\Attributes\Test;
+
 /***************************************************************
      *  Copyright notice
      *  (c) 2012 Dirk Wenzel <wenzel@webfox01.de>, Agentur Webfox
@@ -50,9 +52,7 @@ class GenreTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTitleReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -61,9 +61,7 @@ class GenreTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTitleForStringSetsTitle()
     {
         $this->fixture->setTitle('Conceived at T3CON10');
@@ -74,9 +72,7 @@ class GenreTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLanguageUidReturnsInitialValueForInteger()
     {
         $this->assertNull(
@@ -84,9 +80,7 @@ class GenreTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLanguageUidReturnsLanguageUid()
     {
         $this->fixture->_setProperty('_languageUid', 5);
@@ -97,9 +91,7 @@ class GenreTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLinkReturnsInitiallyNull()
     {
         $this->assertSame(
@@ -108,9 +100,7 @@ class GenreTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLinkForStringSetsLink()
     {
         $link = 'foo';

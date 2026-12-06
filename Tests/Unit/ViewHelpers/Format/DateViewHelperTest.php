@@ -4,6 +4,8 @@ namespace DWenzel\T3events\Tests\Unit\ViewHelpers\Format;
 
 use DWenzel\T3events\ViewHelpers\Format\DateViewHelper;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class DateViewHelperTest extends UnitTestCase
 {
@@ -18,10 +20,8 @@ class DateViewHelperTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider formatDataProvider
-     */
+    #[DataProvider('formatDataProvider')]
+    #[Test]
     public function renderFormatsDate(string $format, string $expected): void
     {
         $subject = new DateViewHelper();

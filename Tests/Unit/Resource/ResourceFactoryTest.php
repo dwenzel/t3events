@@ -11,6 +11,7 @@ use TYPO3\CMS\Core\Resource\FileInterface;
 use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\Resource\Folder;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference as ExtbaseFileReference;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -59,9 +60,7 @@ class ResourceFactoryTest extends UnitTestCase
         $this->subject = new ResourceFactory($this->coreResourceFactory);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileObjectByCombinedIdentifierInitiallyReturnsNull()
     {
         $this->coreResourceFactory->method('retrieveFileOrFolderObject')
@@ -72,9 +71,7 @@ class ResourceFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileObjectByCombinedIdentifierReturnsNullForFolder()
     {
         $mockFolder = $this->getMockBuilder(Folder::class)
@@ -89,9 +86,7 @@ class ResourceFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileObjectByCombinedIdentifierReturnsFile()
     {
         $mockFile = $this->getMockBuilder(FileInterface::class)
@@ -106,9 +101,7 @@ class ResourceFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFileReferenceFromFileObjectCreatesObject()
     {
         /** @var FileReference|MockObject $mockCoreFileReference */

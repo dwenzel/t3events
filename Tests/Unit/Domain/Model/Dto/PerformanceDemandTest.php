@@ -22,13 +22,15 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
  ***************************************************************/
 use DWenzel\T3events\Domain\Model\Dto\PerformanceDemand;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\PerformanceDemand.
  *
  * @author Dirk Wenzel <wenzel@webfox01.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\Dto\PerformanceDemand
  */
+#[CoversClass(\DWenzel\T3events\Domain\Model\Dto\PerformanceDemand::class)]
 class PerformanceDemandTest extends UnitTestCase
 {
 
@@ -44,17 +46,13 @@ class PerformanceDemandTest extends UnitTestCase
         $this->subject = new PerformanceDemand();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getDateReturnsInitialNull()
     {
         $this->assertNull($this->subject->getDate());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setDateForDateTimeSetsDate()
     {
         $now = new \DateTime();
@@ -63,9 +61,7 @@ class PerformanceDemandTest extends UnitTestCase
         $this->assertEquals($now, $this->subject->getDate());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getStartDateFieldForStringReturnsStartDateFieldConstant()
     {
         $this->assertSame(
@@ -74,9 +70,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEndDateFieldForStringReturnsEndDateFieldConstant()
     {
         $this->assertSame(
@@ -85,9 +79,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getStatusFieldForStringReturnsStatusFieldConstant()
     {
         $this->assertSame(
@@ -96,9 +88,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCategoryFieldForStringReturnsCategoryFieldConstant()
     {
         $this->assertSame(
@@ -107,9 +97,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function excludeSelectedStatusForBoolCanBeSet()
     {
         $this->subject->setExcludeSelectedStatuses(true);
@@ -118,9 +106,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEventLocationFieldReturnsClassConstant()
     {
         $this->assertSame(
@@ -129,9 +115,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAudienceFieldReturnsClassConstant()
     {
         $this->assertSame(
@@ -140,9 +124,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getGenreFieldReturnsClassConstant()
     {
         $this->assertSame(
@@ -151,9 +133,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getVenueFieldReturnsClassConstant()
     {
         $this->assertSame(
@@ -162,9 +142,7 @@ class PerformanceDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEventTypeFieldReturnsClassConstant()
     {
         $this->assertSame(

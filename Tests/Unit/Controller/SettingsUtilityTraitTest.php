@@ -7,6 +7,7 @@ use DWenzel\T3events\Utility\SettingsUtility;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -43,9 +44,7 @@ class SettingsUtilityTraitTest extends UnitTestCase
             ->getMockForTrait();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function injectSettingsUtilitySetsObject()
     {
         $object = $this->mockSettingsUtility();
@@ -76,9 +75,7 @@ class SettingsUtilityTraitTest extends UnitTestCase
         return $object;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function mergeSettingsMergesControllerSettings()
     {
         $controllerKey = 'foo';
@@ -109,9 +106,7 @@ class SettingsUtilityTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function mergeSettingsMergesActionSettings()
     {
         $controllerKey = 'foo';
@@ -154,9 +149,7 @@ class SettingsUtilityTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function configurationFromSettingsOverRulesTypoScriptSettings()
     {
         $controllerKey = 'foo';
@@ -200,9 +193,7 @@ class SettingsUtilityTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function mergeSettingsDoesNotReplaceActionSettingsByEmptyValues()
     {
         $this->inject($this->fixture, 'actionMethodName', 'listAction');
@@ -230,8 +221,8 @@ class SettingsUtilityTraitTest extends UnitTestCase
 
     /**
      * The lists with filter (action filterList) use settings.<controller>.list.
-     * @test
      */
+    #[Test]
     public function mergeSettingsUsesListSettingsForFilterList()
     {
         $this->inject($this->fixture, 'actionMethodName', 'filterListAction');

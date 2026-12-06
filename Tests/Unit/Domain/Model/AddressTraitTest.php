@@ -21,13 +21,15 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
      ***************************************************************/
 use DWenzel\T3events\Domain\Model\AddressTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\CoversTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\AddressTrait.
  *
  * @author Dirk Wenzel <wenzel@cps-it.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\AddressTrait
  */
+#[CoversTrait(\DWenzel\T3events\Domain\Model\AddressTrait::class)]
 class AddressTraitTest extends UnitTestCase
 {
 
@@ -49,9 +51,7 @@ class AddressTraitTest extends UnitTestCase
         unset($this->subject);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAddressReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -60,9 +60,7 @@ class AddressTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setAddressForStringSetsAddress()
     {
         $this->subject->setAddress('Conceived at T3CON10');
@@ -74,9 +72,7 @@ class AddressTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getZipReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -85,9 +81,7 @@ class AddressTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setZipForStringSetsZip()
     {
         $this->subject->setZip('Conceived at T3CON10');
@@ -99,9 +93,7 @@ class AddressTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCityReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -110,9 +102,7 @@ class AddressTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCityForStringSetsCity()
     {
         $this->subject->setCity('Conceived at T3CON10');
@@ -124,9 +114,7 @@ class AddressTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCountryReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -135,9 +123,7 @@ class AddressTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCountryForStringSetsCountry()
     {
         $this->subject->setCountry('Conceived at T3CON10');

@@ -19,6 +19,7 @@ use DWenzel\T3events\ResourceNotFoundException;
 use Nimut\TestingFramework\MockObject\AccessibleMockObjectInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Core\SingletonInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class RouterTest
@@ -43,9 +44,7 @@ class RouterTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function classImplementsSingletonInterface()
     {
         $this->assertInstanceOf(
@@ -54,9 +53,7 @@ class RouterTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getRoutesReturnsInitialValue()
     {
         $this->assertSame(
@@ -65,9 +62,7 @@ class RouterTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getRoutesReturnsAllRoutes()
     {
         $routes = ['foo' => 'bar'];
@@ -79,9 +74,7 @@ class RouterTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addRouteAddsRouteByOrigin()
     {
         $origin = 'fooOriginOfRoute';
@@ -99,9 +92,7 @@ class RouterTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addRouteAddsRouteByIdentifier()
     {
         $origin = 'fooOriginOfRoute';
@@ -118,9 +109,7 @@ class RouterTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getRouteThrowsExceptionForMissingRoute()
     {
         $this->expectException(ResourceNotFoundException::class);

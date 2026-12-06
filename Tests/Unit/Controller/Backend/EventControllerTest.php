@@ -33,6 +33,7 @@ use TYPO3\CMS\Core\Utility\HttpUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Core\View\ViewInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
@@ -128,9 +129,7 @@ class EventControllerTest extends UnitTestCase
             ->onlyMethods(['buildUriFromRoute'])->getMock();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionCreatesDemandFromSettings()
     {
         $settings = [
@@ -156,9 +155,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionGetsOverwriteDemandFromModuleData()
     {
         $this->mockCreateDemandFromSettings();
@@ -185,9 +182,7 @@ class EventControllerTest extends UnitTestCase
         return $mockDemand;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionSetsOverwriteDemandOnModuleData()
     {
         $overwriteDemand = ['foo'];
@@ -199,9 +194,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction($overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionOverwritesDemandObject()
     {
         $mockDemandObject = $this->mockCreateDemandFromSettings();
@@ -213,9 +206,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction($overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionEmitsSignal()
     {
         $this->mockCreateDemandFromSettings();
@@ -227,9 +218,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionFindsEventsOnStoragePages()
     {
         $this->configurationManager->method('getConfiguration')
@@ -243,9 +232,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionAsksForPageSelectionWithoutStoragePages()
     {
         $this->configurationManager->method('getConfiguration')
@@ -262,9 +249,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionAssignsVariablesToView()
     {
         $this->eventDemandFactory->expects($this->once())
@@ -277,9 +262,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeNewActionSetsPageUidFromFrameworkConfiguration()
     {
         $pageIdFromFrameWorkConfiguration = 678;
@@ -302,9 +285,7 @@ class EventControllerTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeNewActionSetPageUidFromModuleSettings()
     {
         $pageIdFromFrameWorkConfiguration = 678;
@@ -334,9 +315,7 @@ class EventControllerTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getConfigurationManagerReturnsConfigurationManager()
     {
         $this->assertEquals(

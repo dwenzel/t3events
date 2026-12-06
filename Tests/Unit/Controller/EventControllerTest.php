@@ -32,12 +32,13 @@ use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Core\View\ViewInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Controller\EventController.
- *
- * @coversDefaultClass \DWenzel\T3events\Controller\EventController
  */
+#[CoversClass(\DWenzel\T3events\Controller\EventController::class)]
 class EventControllerTest extends UnitTestCase
 {
 
@@ -107,8 +108,8 @@ class EventControllerTest extends UnitTestCase
 
     /**
      * The argument is optional: Extbase passes null for a missing or hidden event.
-     * @test
      */
+    #[Test]
     public function showActionThrowsTargetNotFoundExceptionIfEventArgumentHasNoRecord()
     {
         $mockRequest = $this->getMockBuilder(Request::class)->disableOriginalConstructor()->getMock();
@@ -149,9 +150,7 @@ class EventControllerTest extends UnitTestCase
         return $mockEventDemand;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeActionInitializesOverwriteDemandSession()
     {
         $this->subject = $this->getAccessibleMock(
@@ -183,9 +182,7 @@ class EventControllerTest extends UnitTestCase
             ->willReturn('performance');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function showActionAssignsVariablesToView()
     {
         $mockEvent = $this->getMockEvent();
@@ -203,9 +200,7 @@ class EventControllerTest extends UnitTestCase
         return $this->getMockBuilder(Event::class)->getMock();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function showActionEmitsSignal()
     {
         $mockEvent = $this->getMockEvent();
@@ -219,9 +214,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->showAction($mockEvent);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionGetsEventDemandFromFactory()
     {
         $mockDemand = $this->getMockEventDemand();
@@ -233,9 +226,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionOverwritesDemandObject()
     {
         $mockDemand = $this->getMockEventDemand();
@@ -248,9 +239,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionGetsEventsFromRepository()
     {
         $this->eventRepository->expects($this->once())
@@ -260,9 +249,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionAddsFlashMessageForEmptyResult()
     {
         $title = 'foo';
@@ -286,9 +273,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionEmitsSignal()
     {
         $this->subject->expects($this->once())
@@ -297,9 +282,7 @@ class EventControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionAssignsVariablesToView()
     {
         $this->view->expects($this->once())

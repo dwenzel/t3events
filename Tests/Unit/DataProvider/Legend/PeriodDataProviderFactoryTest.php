@@ -11,6 +11,8 @@ use DWenzel\T3events\DataProvider\Legend\PeriodUnknownDataProvider;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Core\Utility\VersionNumberUtility;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -47,9 +49,7 @@ class PeriodDataProviderFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getInitiallyReturnsPeriodUnknownDataProvider()
     {
         $this->assertInstanceOf(
@@ -107,12 +107,12 @@ class PeriodDataProviderFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider getValidParamsDataProvider
      * @param $params
      * @param $expectedClass
      * @throws \DWenzel\T3events\InvalidConfigurationException
      */
+    #[DataProvider('getValidParamsDataProvider')]
+    #[Test]
     public function getReturnsDataProvider($params, $expectedClass)
     {
         $this->assertInstanceOf(

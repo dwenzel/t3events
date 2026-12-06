@@ -7,6 +7,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Typo3QuerySettings;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This file is part of the TYPO3 CMS project.
@@ -39,9 +40,7 @@ class TaskRepositoryTest extends UnitTestCase
             ->getMock();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeObjectsSetsDefaultQuerySettings()
     {
         $mockQuerySettings = $this->getMockBuilder(Typo3QuerySettings::class)

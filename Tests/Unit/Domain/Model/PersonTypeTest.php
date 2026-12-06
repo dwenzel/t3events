@@ -22,6 +22,8 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
      ***************************************************************/
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\PersonType;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\PersonType.
@@ -30,8 +32,8 @@ use DWenzel\T3events\Domain\Model\PersonType;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Dirk Wenzel <wenzel@cps-it.de>
  * @author Boerge Franck <franck@cps-it.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\PersonType
  */
+#[CoversClass(\DWenzel\T3events\Domain\Model\PersonType::class)]
 class PersonTypeTest extends UnitTestCase
 {
 
@@ -46,17 +48,13 @@ class PersonTypeTest extends UnitTestCase
         $this->subject = new PersonType();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTitleReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getTitle());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTitleForStringSetsTitle()
     {
         $this->subject->setTitle('Conceived at T3CON10');

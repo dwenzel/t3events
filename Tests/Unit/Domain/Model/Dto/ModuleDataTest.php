@@ -5,6 +5,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\DemandInterface;
 use DWenzel\T3events\Domain\Model\Dto\ModuleData;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -46,9 +47,7 @@ class ModuleDataTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getDemandInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -56,9 +55,7 @@ class ModuleDataTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function demandCanBeSet()
     {
         /** @var DemandInterface|MockObject $demand */
@@ -71,9 +68,7 @@ class ModuleDataTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOverwriteDemandInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -81,9 +76,7 @@ class ModuleDataTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandCanBeSet()
     {
         $overwriteDemand = ['foo'];

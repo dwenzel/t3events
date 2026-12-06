@@ -4,6 +4,7 @@ namespace DWenzel\T3events\Tests\Unit\Object;
 use DWenzel\T3events\Object\ObjectManagerTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Extbase\Object\ObjectManager;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -41,9 +42,7 @@ class ObjectManagerTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function objectManagerCanBeInjected()
     {
         /** @var ObjectManager|\PHPUnit_Framework_MockObject_MockObject $objectManager */

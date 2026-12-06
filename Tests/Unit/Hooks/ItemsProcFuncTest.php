@@ -19,6 +19,7 @@ use DWenzel\T3events\Hooks\ItemsProcFunc;
 use DWenzel\T3events\Utility\TemplateLayoutUtility;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Lang\LanguageService;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class ItemsProcFuncTest
@@ -57,9 +58,7 @@ class ItemsProcFuncTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function constructorSetsTemplateLayoutUtility()
     {
         unset($this->templateLayoutUtility);
@@ -73,9 +72,7 @@ class ItemsProcFuncTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function user_templateLayoutGetsTemplateLayoutsFromUtility()
     {
         $extensionKey = ItemsProcFunc::EXTENSION_KEY;
@@ -88,9 +85,7 @@ class ItemsProcFuncTest extends UnitTestCase
         $this->subject->user_templateLayout($config);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function user_templateLayoutGetsPidFromConfigRow()
     {
         $extensionKey = ItemsProcFunc::EXTENSION_KEY;
@@ -108,9 +103,7 @@ class ItemsProcFuncTest extends UnitTestCase
         $this->subject->user_templateLayout($config);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function user_templateLayoutGetsPidFromConfigFlexParentDatabaseRow()
     {
         $extensionKey = ItemsProcFunc::EXTENSION_KEY;
@@ -128,9 +121,7 @@ class ItemsProcFuncTest extends UnitTestCase
         $this->subject->user_templateLayout($config);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function user_templateLayoutAddsItemsToConfig()
     {
         $mockLanguageService = $this->getMockBuilder(LanguageService::class)

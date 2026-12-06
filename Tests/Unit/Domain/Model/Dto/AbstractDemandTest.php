@@ -1,25 +1,28 @@
 <?php
 namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
-/***************************************************************
-     *  Copyright notice
-     *  (c) 2012 Dirk Wenzel <wenzel@webfox01.de>, Agentur Webfox
-     *            Michael Kasten <kasten@webfox01.de>, Agentur Webfox
-     *  All rights reserved
-     *  This script is part of the TYPO3 project. The TYPO3 project is
-     *  free software; you can redistribute it and/or modify
-     *  it under the terms of the GNU General Public License as published by
-     *  the Free Software Foundation; either version 2 of the License, or
-     *  (at your option) any later version.
-     *  The GNU General Public License can be found at
-     *  http://www.gnu.org/copyleft/gpl.html.
-     *  This script is distributed in the hope that it will be useful,
-     *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-     *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-     *  GNU General Public License for more details.
-     *  This copyright notice MUST APPEAR in all copies of the script!
-     ***************************************************************/
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
 
+/***************************************************************
+ *  Copyright notice
+ *  (c) 2012 Dirk Wenzel <wenzel@webfox01.de>, Agentur Webfox
+ *            Michael Kasten <kasten@webfox01.de>, Agentur Webfox
+ *  All rights reserved
+ *  This script is part of the TYPO3 project. The TYPO3 project is
+ *  free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 2 of the License, or
+ *  (at your option) any later version.
+ *  The GNU General Public License can be found at
+ *  http://www.gnu.org/copyleft/gpl.html.
+ *  This script is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *  This copyright notice MUST APPEAR in all copies of the script!
+ ***************************************************************/
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\AbstractDemand.
  *
@@ -30,8 +33,26 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
  * @subpackage Events
  * @author Dirk Wenzel <wenzel@webfox01.de>
  * @author Michael Kasten <kasten@webfox01.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\Dto\AbstractDemand
  */
+#[CoversClass(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getLimit')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setLimit')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getOffset')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setOffset')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getSortDirection')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setSortDirection')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getSortBy')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setSortBy')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getStoragePages')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setStoragePages')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getUidList')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setUidList')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getCategoryConjunction')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setCategoryConjunction')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getConstraintsConjunction')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setConstraintsConjunction')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'getOrder')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\AbstractDemand::class, 'setOrder')]
 class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
 {
 
@@ -51,29 +72,20 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     * @covers ::getLimit
-     */
+    #[Test]
     public function getLimitReturnsInitialValueForInteger()
     {
         $this->assertSame(1000, $this->fixture->getLimit());
     }
 
-    /**
-     * @test
-     * @covers ::setLimit
-     */
+    #[Test]
     public function setLimitForIntegerSetsLimit()
     {
         $this->fixture->setLimit(3);
         $this->assertSame(3, $this->fixture->getLimit());
     }
 
-    /**
-     * @test
-     * @covers ::setLimit
-     */
+    #[Test]
     public function setLimitCastsStringToInteger()
     {
         $this->fixture->setLimit('2');
@@ -83,10 +95,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setLimit
-     */
+    #[Test]
     public function setLimitValidatesLimitGreaterThanZero()
     {
         $this->fixture->setLimit(-1);
@@ -96,19 +105,13 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getOffset
-     */
+    #[Test]
     public function getOffsetReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getOffset());
     }
 
-    /**
-     * @test
-     * @covers ::setOffset
-     */
+    #[Test]
     public function setOffsetSetsDefaultValueZeroForInteger()
     {
         $this->fixture->setOffset();
@@ -117,10 +120,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
             $this->fixture->getOffset());
     }
 
-    /**
-     * @test
-     * @covers ::setOffset
-     */
+    #[Test]
     public function setOffsetSetsOffsetForInteger()
     {
         $this->fixture->setOffset(99);
@@ -129,19 +129,13 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
             $this->fixture->getOffset());
     }
 
-    /**
-     * @test
-     * @covers ::getSortDirection
-     */
+    #[Test]
     public function getSortDirectionReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getSortDirection());
     }
 
-    /**
-     * @test
-     * @covers ::setSortDirection
-     */
+    #[Test]
     public function setSortDirectionForStringSetsSort()
     {
         $this->fixture->setSortDirection('baz');
@@ -151,19 +145,13 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getSortBy
-     */
+    #[Test]
     public function getSortByReturnsInitiallyNull()
     {
         $this->assertNull($this->fixture->getSortBy());
     }
 
-    /**
-     * @test
-     * @covers ::setSortBy
-     */
+    #[Test]
     public function setSortByForStringSetsSortBy()
     {
         $this->fixture->setSortBy('my.sort.string.with.dots');
@@ -173,48 +161,33 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getStoragePages
-     */
+    #[Test]
     public function getStoragePagesReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getStoragePages());
     }
 
-    /**
-     * @test
-     * @covers ::setStoragePages
-     */
+    #[Test]
     public function setStoragePagesForStringSetsStoragePages()
     {
         $this->fixture->setStoragePages('15,78,39');
         $this->assertSame('15,78,39', $this->fixture->getStoragePages());
     }
 
-    /**
-     * @test
-     * @covers ::getUidList
-     */
+    #[Test]
     public function getUidListReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getUidList());
     }
 
-    /**
-     * @test
-     * @covers ::setUidList
-     */
+    #[Test]
     public function setUidListForStringSetsUidList()
     {
         $this->fixture->setUidList('1,3,5');
         $this->assertSame('1,3,5', $this->fixture->getUidList());
     }
 
-    /**
-     * @test
-     * @covers ::getCategoryConjunction
-     */
+    #[Test]
     public function getCategoryConjunctionReturnsInitialNull()
     {
         $this->assertEquals(
@@ -223,10 +196,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setCategoryConjunction
-     */
+    #[Test]
     public function setCategoryConjunctionForStringSetsCategoryConjunction()
     {
         $this->fixture->setCategoryConjunction('asc');
@@ -237,10 +207,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getConstraintsConjunction
-     */
+    #[Test]
     public function getConstraintsConjunctionReturnsInitialNull()
     {
         $this->assertEquals(
@@ -249,10 +216,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setConstraintsConjunction
-     */
+    #[Test]
     public function setConstraintsConjunctionForStringSetsConstraintsConjunction()
     {
         $conjunction = 'foo';
@@ -264,10 +228,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getOrder
-     */
+    #[Test]
     public function getOrderReturnsInitialNull()
     {
         $this->assertEquals(
@@ -276,10 +237,7 @@ class AbstractDemandTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setOrder
-     */
+    #[Test]
     public function setOrderForStringSetsCategoryConjunction()
     {
         $order = 'fieldA|asc,fieldB|desc';

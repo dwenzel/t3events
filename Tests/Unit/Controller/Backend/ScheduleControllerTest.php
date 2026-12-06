@@ -14,6 +14,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\View\ViewInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This file is part of the TYPO3 CMS project.
@@ -117,9 +118,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->inject($this->subject, SI::SETTINGS, $this->settings);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionCreatesDemandFromSettings()
     {
         $settings = [
@@ -139,9 +138,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionGetsOverwriteDemandFromModuleData()
     {
         $this->mockCreateDemandFromSettings();
@@ -164,9 +161,7 @@ class ScheduleControllerTest extends UnitTestCase
         return $mockDemand;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionSetsOverwriteDemandOnModuleData()
     {
         $overwriteDemand = ['foo'];
@@ -178,9 +173,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->subject->listAction($overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionOverwritesDemandObject()
     {
         $mockDemandObject = $this->mockCreateDemandFromSettings();
@@ -192,9 +185,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->subject->listAction($overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionEmitsSignal()
     {
         $this->mockCreateDemandFromSettings();
@@ -206,9 +197,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionRendersModuleTemplate()
     {
         $this->mockCreateDemandFromSettings();
@@ -217,9 +206,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionSetsStoragePagesOnDemand()
     {
         $mockDemand = $this->demand;
@@ -231,9 +218,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionFindsPerformancesOnStoragePages()
     {
         $mockDemand = $this->demand;
@@ -245,9 +230,7 @@ class ScheduleControllerTest extends UnitTestCase
         $this->subject->listAction();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listActionAsksForPageSelectionWithoutStoragePages()
     {
         $this->subject->method('getStoragePages')->willReturn('');

@@ -1,6 +1,8 @@
 <?php
 namespace DWenzel\T3events\Tests\Unit\Domain\Model;
 
+use PHPUnit\Framework\Attributes\Test;
+
 /***************************************************************
      *  Copyright notice
      *  (c) 2012 Dirk Wenzel <wenzel@webfox01.de>, Agentur Webfox
@@ -50,17 +52,13 @@ class OrganizerTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getNameReturnsInitialValueForString()
     {
         $this->assertSame('', $this->fixture->getName());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNameForStringSetsName()
     {
         $this->fixture->setName('Conceived at T3CON10');
@@ -71,17 +69,13 @@ class OrganizerTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLinkReturnsInitialValueForString()
     {
         $this->assertSame('', $this->fixture->getLink());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLinkForStringSetsLink()
     {
         $this->fixture->setLink('Conceived at T3CON10');

@@ -12,6 +12,7 @@ namespace DWenzel\T3events\Tests;
  */
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\LocationAwareTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\LocationAwareTrait.
@@ -32,51 +33,39 @@ class LocationAwareTraitTest extends UnitTestCase
         $this->fixture = $this->getMockForTrait(LocationAwareTrait::class);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLocationReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getLocation());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLocationForStringSetsLocation()
     {
         $this->fixture->setLocation('ping');
         $this->assertSame('ping', $this->fixture->getLocation());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getRadiusReturnsInitialValueForInteger()
     {
         $this->assertNull($this->fixture->getRadius());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setRadiusForIntegerSetsRadius()
     {
         $this->fixture->setRadius(5000);
         $this->assertSame(5000, $this->fixture->getRadius());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getBoundsReturnsInitialValueForArray()
     {
         $this->assertNull($this->fixture->getBounds());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setBoundsForArraySetsBounds()
     {
         $bounds = ['test' => 'value'];

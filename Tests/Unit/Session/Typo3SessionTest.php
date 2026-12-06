@@ -18,6 +18,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 use DWenzel\T3events\Session\Typo3Session;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class Typo3SessionTest
@@ -57,9 +58,7 @@ class Typo3SessionTest extends UnitTestCase
         $GLOBALS['TYPO3_REQUEST'] = $mockRequest;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function constructorSetsNameSpace()
     {
         $namespace = 'foo';
@@ -71,9 +70,7 @@ class Typo3SessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNamespaceForStringSetsNamespace()
     {
         $namespace = 'foo';
@@ -85,9 +82,7 @@ class Typo3SessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSetsData()
     {
         $value = 'foo';
@@ -100,9 +95,7 @@ class Typo3SessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSetsStoresDataInSession()
     {
         $value = 'foo';
@@ -115,9 +108,7 @@ class Typo3SessionTest extends UnitTestCase
         $this->subject->set($identifier, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getReturnsDataFromSessionIfDataIsEmptyAndKeyIsSet()
     {
         $value = 'foo';
@@ -134,9 +125,7 @@ class Typo3SessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getReadsDataOfNewNamespaceAfterNamespaceChange()
     {
         $this->feUser->expects($this->exactly(2))
@@ -151,9 +140,7 @@ class Typo3SessionTest extends UnitTestCase
         $this->assertSame('second', $this->subject->get('bar'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getReturnsNullIfDataIsEmptyAndKeyIsNotSetInSession()
     {
         $identifier = 'bar';
@@ -167,9 +154,7 @@ class Typo3SessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasReturnsInitiallyFalse()
     {
         $identifier = 'bar';
@@ -178,9 +163,7 @@ class Typo3SessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasReturnsTrueIfIdentifierIsSet()
     {
         $value = 'foo';
@@ -192,9 +175,7 @@ class Typo3SessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cleanEmptiesSession()
     {
         $this->feUser->expects($this->once())
@@ -206,9 +187,7 @@ class Typo3SessionTest extends UnitTestCase
         $this->subject->clean();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cleanEmptiesData()
     {
         $value = 'foo';

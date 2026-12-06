@@ -7,6 +7,7 @@ use DWenzel\T3events\Domain\Repository\AudienceRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\Test;
 /***************************************************************
  *
  *  Copyright notice
@@ -112,9 +113,9 @@ class FilterableControllerTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \ReflectionException
      */
+    #[Test]
     public function getFilterOptionsInitiallyReturnsEmptyArray()
     {
         $settings = [];
@@ -126,9 +127,9 @@ class FilterableControllerTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \ReflectionException
      */
+    #[Test]
     public function getFilterOptionsAddsAllOptionsForExistingRepositoryProperty()
     {
         $this->subject = $this->getMockBuilder(DummyControllerWithAudienceRepository::class)
@@ -155,9 +156,9 @@ class FilterableControllerTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \ReflectionException
      */
+    #[Test]
     public function getFilterOptionsAddsSelectedOptionsForAbstractDemandedRepositoryProperty()
     {
         $uidList = '1,3';
@@ -188,9 +189,9 @@ class FilterableControllerTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \ReflectionException
      */
+    #[Test]
     public function getFilterOptionsAddsDefaultPeriodOptions()
     {
         $this->subject = $this->getAccessibleMock(
@@ -214,9 +215,9 @@ class FilterableControllerTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \ReflectionException
      */
+    #[Test]
     public function getFilterOptionsAddsSelectedPeriodOptions()
     {
         $this->subject = $this->getMockForTrait(

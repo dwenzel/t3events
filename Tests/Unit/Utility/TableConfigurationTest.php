@@ -30,6 +30,8 @@ namespace DWenzel\T3events\Tests\Unit\Utility;
 use DWenzel\T3events\Utility\TableConfiguration;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Core\Utility\VersionNumberUtility;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class TableConfigurationTest extends UnitTestCase
 {
@@ -86,11 +88,11 @@ class TableConfigurationTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider wizardIconDataProvider
      * @param string $wizardName
      * @param string $expectedValue
      */
+    #[DataProvider('wizardIconDataProvider')]
+    #[Test]
     public function getWizardIconReturnsCorrectValue($wizardName, $expectedValue)
     {
         $this->assertSame(
@@ -126,10 +128,8 @@ class TableConfigurationTest extends UnitTestCase
         return $pathStrings[$version];
     }
 
-    /**
-     * @test
-     * @dataProvider languageFilePathDataProvider
-     */
+    #[DataProvider('languageFilePathDataProvider')]
+    #[Test]
     public function getLanguageFilePathReturnsCorrectPaths($extensionName, $expectedPath)
     {
         if (is_null($extensionName))

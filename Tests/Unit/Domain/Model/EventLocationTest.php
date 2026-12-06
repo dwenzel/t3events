@@ -23,6 +23,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
 
 use DWenzel\T3events\Domain\Model\EventLocation;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\EventLocation.
@@ -55,17 +56,13 @@ class EventLocationTest extends UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getNameReturnsInitialValueForString()
     {
         $this->assertSame('', $this->fixture->getName());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNameForStringSetsName()
     {
         $this->fixture->setName('Conceived at T3CON10');
@@ -76,9 +73,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAddressReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -86,9 +81,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setAddressForStringSetsAddress()
     {
         $this->fixture->setAddress('Conceived at T3CON10');
@@ -99,9 +92,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getImageReturnsInitialValueForString()
     {
         $this->assertInstanceOf(
@@ -111,9 +102,7 @@ class EventLocationTest extends UnitTestCase
         $this->assertCount(0, $this->fixture->getImage());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setImageForStringSetsImage()
     {
         $imageStorage = new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
@@ -126,9 +115,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getZipReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -136,9 +123,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setZipForStringSetsZip()
     {
         $this->fixture->setZip('Conceived at T3CON10');
@@ -149,9 +134,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPlaceReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -159,9 +142,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPlaceForStringSetsPlace()
     {
         $this->fixture->setPlace('Conceived at T3CON10');
@@ -172,9 +153,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getDetailsReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -182,9 +161,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setDetailsForStringSetsDetails()
     {
         $this->fixture->setDetails('Conceived at T3CON10');
@@ -195,9 +172,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getWwwReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -205,9 +180,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setWwwForStringSetsWww()
     {
         $this->fixture->setWww('Conceived at T3CON10');
@@ -218,9 +191,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCountryReturnsInitialValueForString()
     {
         $this->assertEquals(
@@ -229,9 +200,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCountryForCountrySetsCountry()
     {
         $this->fixture->setCountry('foo');
@@ -242,9 +211,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLatitudeReturnsInitiallyNull()
     {
         $this->assertNull(
@@ -252,9 +219,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLatitudeForFloatSetsLatitude()
     {
         $this->fixture->setLatitude(1.23);
@@ -264,9 +229,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLongitudeReturnsInitiallyNull()
     {
         $this->assertNull(
@@ -274,9 +237,7 @@ class EventLocationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLongitudeForFloatSetsLongitude()
     {
         $this->fixture->setLongitude(1.23);

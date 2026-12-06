@@ -26,6 +26,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Query;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class DemandedRepositoryTraitTest
@@ -53,9 +54,7 @@ class DemandedRepositoryTraitTest extends UnitTestCase
         GeneralUtility::setSingletonInstance(EventDispatcherInterface::class, $mockEventDispatcher);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function magicCallMethodAcceptsCountContainingSomethingCallsAndExecutesAQueryWithThatCriteria()
     {
         $countResult = 5;
@@ -82,9 +81,7 @@ class DemandedRepositoryTraitTest extends UnitTestCase
         $this->assertSame($countResult, $this->subject->countContainingFoo('bar'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function magicCallMethodThrowsUnsupportedMethodException()
     {
         $this->expectException(UnsupportedMethodException::class);
@@ -93,9 +90,7 @@ class DemandedRepositoryTraitTest extends UnitTestCase
         $this->subject->unsupportedMethod();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function generateQuerySetsLimitFromDemand()
     {
         /** @var AbstractDemandedRepository|AccessibleMockObjectInterface|MockObject $fixture */
@@ -122,9 +117,7 @@ class DemandedRepositoryTraitTest extends UnitTestCase
         $fixture->generateQuery($mockDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function generateQuerySetsStoragePageIdsFromDemand()
     {
         /** @var AbstractDemandedRepository|MockObject|AccessibleMockObjectInterface $fixture */

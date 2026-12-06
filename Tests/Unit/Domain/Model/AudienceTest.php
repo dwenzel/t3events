@@ -21,6 +21,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
      ***************************************************************/
 use DWenzel\T3events\Domain\Model\Audience;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Audience.
@@ -49,9 +50,7 @@ class AudienceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTitleReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -60,9 +59,7 @@ class AudienceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTitleForStringSetsTitle()
     {
         $this->fixture->setTitle('Conceived at T3CON10');
@@ -73,9 +70,7 @@ class AudienceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getDescriptionReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -84,9 +79,7 @@ class AudienceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setDescriptionForStringSetsDescription()
     {
         $this->fixture->setDescription('Conceived at T3CON10');
@@ -97,9 +90,7 @@ class AudienceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLinkReturnsInitiallyNull()
     {
         $this->assertSame(
@@ -108,9 +99,7 @@ class AudienceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLinkForStringSetsLink()
     {
         $link = 'foo';

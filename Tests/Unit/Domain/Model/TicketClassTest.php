@@ -23,6 +23,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
 
 use DWenzel\T3events\Domain\Model\TicketClass;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\TicketClass.
@@ -54,9 +55,7 @@ class TicketClassTest extends UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTitleReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -64,9 +63,7 @@ class TicketClassTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTitleForStringSetsTitle()
     {
         $this->fixture->setTitle('Conceived at T3CON10');
@@ -77,9 +74,7 @@ class TicketClassTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getColorReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -87,9 +82,7 @@ class TicketClassTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setColorForStringSetsColor()
     {
         $this->fixture->setColor('Conceived at T3CON10');
@@ -100,9 +93,7 @@ class TicketClassTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPriceReturnsInitialValueForFloat()
     {
         $this->assertSame(
@@ -111,9 +102,7 @@ class TicketClassTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPriceForFloatSetsPrice()
     {
         $this->fixture->setPrice(3.14159265);
@@ -124,9 +113,7 @@ class TicketClassTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTypeReturnsInitialValueForInteger()
     {
         $this->assertSame(
@@ -135,9 +122,7 @@ class TicketClassTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTypeForIntegerSetsType()
     {
         $this->fixture->setType(12);

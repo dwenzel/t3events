@@ -6,6 +6,7 @@ use DWenzel\T3events\DataProvider\Legend\AbstractPeriodDataProvider;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -40,9 +41,7 @@ class AbstractPeriodDataProviderTest extends UnitTestCase
         $this->subject = $this->getAccessibleMock(AbstractPeriodDataProvider::class, null);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function respectEndDateIsInitiallyFalse()
     {
         $this->assertAttributeSame(
@@ -52,9 +51,7 @@ class AbstractPeriodDataProviderTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function constructorSetsRespectEndDate()
     {
         /** @noinspection ImplicitMagicMethodCallInspection */
@@ -66,9 +63,7 @@ class AbstractPeriodDataProviderTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAllLayerIdsReturnsLayerIdsFromClassConstant()
     {
         $expectedLayerIds = GeneralUtility::trimExplode(',', AbstractPeriodDataProvider::ALL_LAYERS, true);
@@ -78,9 +73,7 @@ class AbstractPeriodDataProviderTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getVisibleLayerIdsReturnsInitialValue()
     {
         $expectedLayerIds = GeneralUtility::trimExplode(',', AbstractPeriodDataProvider::VISIBLE_LAYERS, true);
@@ -90,9 +83,7 @@ class AbstractPeriodDataProviderTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getVisibleLayersReturnsLayersRespectingEndDate()
     {
         $allLayers = ['foo', 'bar'];

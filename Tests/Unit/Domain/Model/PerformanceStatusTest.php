@@ -21,6 +21,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
      ***************************************************************/
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\PerformanceStatus.
@@ -52,17 +53,13 @@ class PerformanceStatusTest extends UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTitleReturnsInitialValueForString()
     {
         $this->assertSame('', $this->fixture->getTitle());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTitleForStringSetsTitle()
     {
         $this->fixture->setTitle('Conceived at T3CON10');
@@ -73,17 +70,13 @@ class PerformanceStatusTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCssClassReturnsInitialValueForString()
     {
         $this->assertSame('', $this->fixture->getCssClass());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCssClassForStringSetsCssClass()
     {
         $this->fixture->setCssClass('Conceived at T3CON10');
@@ -94,9 +87,7 @@ class PerformanceStatusTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPriorityReturnsInitialValueForInteger()
     {
         $this->assertSame(
@@ -106,9 +97,7 @@ class PerformanceStatusTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPriorityForIntegerSetsPriority()
     {
         $this->fixture->setPriority(12);

@@ -17,6 +17,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
 use DWenzel\T3events\Domain\Model\PerformanceStatus;
 use DWenzel\T3events\Domain\Model\Task;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Task.
@@ -36,17 +37,13 @@ class TaskTest extends UnitTestCase
         $this->subject = new Task();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getNameReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getName());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNameForStringSetsName()
     {
         $this->subject->setName('Conceived at T3CON10');
@@ -57,17 +54,13 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getActionReturnsInitialNull()
     {
         $this->assertSame(Task::ACTION_NONE, $this->subject->getAction());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setActionForIntegerSetsAction()
     {
         $this->subject->setAction(12);
@@ -78,17 +71,13 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPeriodReturnsInitialNull()
     {
         $this->assertSame('', $this->subject->getPeriod());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPeriodForStringSetsPeriod()
     {
         $period = 'foo';
@@ -99,17 +88,13 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPeriodDurationReturnsInitialNull()
     {
         $this->assertSame(0, $this->subject->getPeriodDuration());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPeriodDurationForIntegerSetsPeriodDuration()
     {
         $this->subject->setPeriodDuration(-30000);
@@ -120,9 +105,7 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOldStatusReturnsInitialNull()
     {
         $this->assertNull(
@@ -130,9 +113,7 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setOldStatusForPerformanceStatusSetsOldStatus()
     {
         $status = new PerformanceStatus();
@@ -144,9 +125,7 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getNewStatusReturnsInitialNull()
     {
         $this->assertNull(
@@ -154,9 +133,7 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNewStatusForPerformanceStatusSetsNewStatus()
     {
         $status = new PerformanceStatus();
@@ -168,17 +145,13 @@ class TaskTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFolderReturnsInitialNull()
     {
         $this->assertSame('', $this->subject->getFolder());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setFolderForStringSetsFolder()
     {
         $this->subject->setFolder('Conceived at T3CON10');

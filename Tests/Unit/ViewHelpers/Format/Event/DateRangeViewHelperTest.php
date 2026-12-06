@@ -19,6 +19,8 @@ use DWenzel\T3events\Domain\Model\Event;
 use DWenzel\T3events\Domain\Model\Performance;
 use DWenzel\T3events\ViewHelpers\Format\Event\DateRangeViewHelper;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class DateRangeViewHelperTest
@@ -120,9 +122,7 @@ class DateRangeViewHelperTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeArgumentsRegistersArguments()
     {
         $this->subject = $this->getMockBuilder(DateRangeViewHelper::class)
@@ -147,11 +147,11 @@ class DateRangeViewHelperTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider argumentsDataProvider
      * @param array $arguments
      * @param $expected
      */
+    #[DataProvider('argumentsDataProvider')]
+    #[Test]
     public function renderReturnsExpectedString($arguments, $expected)
     {
         $this->subject->setArguments($arguments);

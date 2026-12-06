@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\EventTypeAwareDemandTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\EventTypeAwareDemandTrait.
@@ -28,17 +29,13 @@ class EventTypeAwareDemandTraitTest extends UnitTestCase
         unset($this->subject);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEventTypesReturnsInitialValueForString()
     {
         $this->assertNull($this->subject->getEventTypes());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setEventTypesForStringSetsEventType()
     {
         $this->subject->setEventTypes('foo');

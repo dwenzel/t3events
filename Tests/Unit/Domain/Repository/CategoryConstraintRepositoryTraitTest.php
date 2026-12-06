@@ -8,6 +8,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\Generic\Query;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\CategoryConstraintRepositoryTrait.
@@ -54,9 +55,7 @@ class CategoryConstraintRepositoryTraitTest extends UnitTestCase
             ->getMockForAbstractClass();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createCategoryConstraintsInitiallyReturnsEmptyArray()
     {
         /** @var CategoryAwareDemandInterface|MockObject $demand */
@@ -72,9 +71,7 @@ class CategoryConstraintRepositoryTraitTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createCategoryConstraintsCreatesCategoryConstraints()
     {
         $categoryList = '1,2';

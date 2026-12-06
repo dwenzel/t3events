@@ -8,6 +8,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This file is part of the TYPO3 CMS project.
@@ -39,9 +41,7 @@ class PerformanceDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsReturnsPerformanceDemand()
     {
         $mockDemand = $this->getMockPerformanceDemand();
@@ -78,12 +78,12 @@ class PerformanceDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider settablePropertiesDataProvider
      * @param string $propertyName
      * @param string|int $settingsValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('settablePropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsSetsSettableProperties($propertyName, $settingsValue, $expectedValue)
     {
         $settings = [
@@ -112,13 +112,13 @@ class PerformanceDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider mappedPropertiesDataProvider
      * @param string $settingsKey
      * @param string $propertyName
      * @param string|int $settingsValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('mappedPropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsSetsMappedProperties($settingsKey, $propertyName, $settingsValue, $expectedValue)
     {
         $settings = [
@@ -149,11 +149,11 @@ class PerformanceDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider skippedPropertiesDataProvider
      * @param $propertyName
      * @param $propertyValue
      */
+    #[DataProvider('skippedPropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsDoesNotSetSkippedValues($propertyName, $propertyValue = null)
     {
         $settings = [
@@ -169,9 +169,7 @@ class PerformanceDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsPeriodTypeForSpecificPeriod()
     {
         $periodType = 'foo';
@@ -190,9 +188,7 @@ class PerformanceDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsPeriodStartAndDurationIfPeriodTypeIsNotByDate()
     {
         $periodType = 'fooPeriodType-notByDate';
@@ -220,9 +216,7 @@ class PerformanceDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsStartDateForPeriodTypeByDate()
     {
         $periodType = 'byDate';
@@ -246,9 +240,7 @@ class PerformanceDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsEndDateForPeriodTypeByDate()
     {
         $periodType = 'byDate';
@@ -272,9 +264,7 @@ class PerformanceDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsOrderFromLegacySettings()
     {
         $settings = [
@@ -309,11 +299,11 @@ class PerformanceDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider allowedValuesForCreateFormSettingsMapsOrderFormEventSettingsDataProvider
      * @param $expected
      * @param $order
      */
+    #[DataProvider('allowedValuesForCreateFormSettingsMapsOrderFormEventSettingsDataProvider')]
+    #[Test]
     public function createFromSettingsMapsOrderFromEventSettings($expected, $order)
     {
         $settings = [

@@ -7,6 +7,7 @@ use DWenzel\T3events\Domain\Model\RelatedSchedulesTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -42,9 +43,7 @@ class RelatedSchedulesTraitTest extends UnitTestCase
 
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function relatedSchedulesCanBeSet()
     {
         $performance = new Performance();
@@ -58,9 +57,7 @@ class RelatedSchedulesTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function relatedScheduleCanBeAdded()
     {
         $performance = new Performance();
@@ -76,9 +73,7 @@ class RelatedSchedulesTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function relatedScheduleCanBeRemoved()
     {
         $performance = new Performance();

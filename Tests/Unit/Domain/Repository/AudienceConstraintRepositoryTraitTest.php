@@ -8,6 +8,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\Generic\Query;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\AudienceConstraintRepositoryTrait.
@@ -53,9 +54,7 @@ class AudienceConstraintRepositoryTraitTest extends UnitTestCase
             )->getMockForAbstractClass();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createAudienceConstraintsInitiallyReturnsEmptyArray()
     {
         /** @var AudienceAwareDemandInterface|MockObject $demand */
@@ -71,9 +70,7 @@ class AudienceConstraintRepositoryTraitTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createAudienceConstraintsCreatesAudienceConstraints()
     {
         $audienceList = '1,2';

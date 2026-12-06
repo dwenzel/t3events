@@ -10,6 +10,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Object\ObjectManager;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -61,9 +62,7 @@ class ModuleDataStorageServiceTest extends UnitTestCase
             ->getMock();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getBackendUserAuthenticationReturnsAuthenticationFromGlobals()
     {
         self::assertSame(
@@ -72,9 +71,7 @@ class ModuleDataStorageServiceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function persistModuleDataCanBePersisted()
     {
         $this->subject = $this->getAccessibleMock(
@@ -94,9 +91,7 @@ class ModuleDataStorageServiceTest extends UnitTestCase
         $this->subject->persistModuleData($moduleData, $key);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function loadModuleDataInitiallyReturnsNewModuleDataObject()
     {
         $key = 'foo';
@@ -109,9 +104,7 @@ class ModuleDataStorageServiceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function loadModuleDataReturnsModuleDataFromBackendUserAuthentication()
     {
         $this->subject = $this->getAccessibleMock(

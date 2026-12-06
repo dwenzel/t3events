@@ -8,6 +8,7 @@ use DWenzel\T3events\Tests\Unit\Domain\Repository\MockQueryTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\VenueConstraintRepositoryTrait.
@@ -53,9 +54,7 @@ class VenueConstraintRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createVenueConstraintsInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockVenueAwareDemand();
@@ -69,9 +68,7 @@ class VenueConstraintRepositoryTraitTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createVenueConstraintsCreatesVenueConstraints()
     {
         $venueList = '1,2';

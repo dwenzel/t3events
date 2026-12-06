@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Resource;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Resource\VectorImage;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -38,9 +39,7 @@ class VectorImageTest extends UnitTestCase
         $this->subject->getXPath();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hideElementsDoesNotSetAttributeForMissingElements()
     {
         $unchangedSubject = clone $this->subject;
@@ -53,9 +52,7 @@ class VectorImageTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hideElementsSetsAttributeForExistingElement()
     {
         $this->subject = $this->getAccessibleMock(
@@ -82,9 +79,7 @@ class VectorImageTest extends UnitTestCase
         $this->subject->hideElements($existingElementIds);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function showElementsDoesNotSetAttributeForMissingElements()
     {
         $unchangedSubject = clone $this->subject;
@@ -97,9 +92,7 @@ class VectorImageTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function showElementsSetsAttributeForExistingElement()
     {
         $this->subject = $this->getAccessibleMock(
@@ -126,9 +119,7 @@ class VectorImageTest extends UnitTestCase
         $this->subject->showElements($existingElementIds);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function replaceNodeTextDoesNotChangeDocumentIfElementDoesNotExist()
     {
         $nonExistingElementId = 'foo';

@@ -7,6 +7,8 @@ use DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -92,11 +94,11 @@ class PeriodAwareDemandFactoryTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider startDateDataProvider
      * @param array $settings
      * @param \DateTime $startDate
      */
+    #[DataProvider('startDateDataProvider')]
+    #[Test]
     public function setPeriodConstraintsSetsStartDate($settings, $startDate)
     {
         $mockDemand = $this->getMockPeriodAwareDemand();
@@ -109,11 +111,11 @@ class PeriodAwareDemandFactoryTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider dateDataProvider
      * @param array $settings
      * @param \DateTime $startDate
      */
+    #[DataProvider('dateDataProvider')]
+    #[Test]
     public function setPeriodConstraintsSetsDate($settings, $startDate)
     {
         $mockDemand = $this->getMockPeriodAwareDemand();
@@ -136,9 +138,7 @@ class PeriodAwareDemandFactoryTraitTest extends UnitTestCase
         return $mockDemand;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPeriodConstraintsSetsStartDateForPeriodTypeByDate()
     {
         $specificDateString = '1536656550';
@@ -160,9 +160,7 @@ class PeriodAwareDemandFactoryTraitTest extends UnitTestCase
 
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPeriodConstraintsSetsEndDateForPeriodTypeByDate()
     {
         $specificDateString = '1536656550';

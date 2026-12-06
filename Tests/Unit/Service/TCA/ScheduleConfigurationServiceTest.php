@@ -24,6 +24,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class ScheduleConfigurationServiceTest
@@ -46,9 +47,7 @@ class ScheduleConfigurationServiceTest extends UnitTestCase
             ->getMock();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLabelGetsRecord()
     {
         $parameters = [
@@ -69,9 +68,7 @@ class ScheduleConfigurationServiceTest extends UnitTestCase
         $this->subject->getLabel($parameters);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLabelGetsTranslatedDateFormat() {
         $parameters = [
             'row' => [
@@ -94,9 +91,7 @@ class ScheduleConfigurationServiceTest extends UnitTestCase
         $this->subject->getLabel($parameters);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLabelsSetsTitleToDate()
     {
         $parameters = [
@@ -131,9 +126,7 @@ class ScheduleConfigurationServiceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLabelGetsRecordTitleFromEventRecord()
     {
         $parameters = [

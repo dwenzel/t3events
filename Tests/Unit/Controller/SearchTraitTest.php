@@ -7,6 +7,7 @@ use DWenzel\T3events\Domain\Model\Dto\Search;
 use DWenzel\T3events\Domain\Model\Dto\SearchFactory;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -43,9 +44,7 @@ class SearchTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function searchFactoryCanBeInjected()
     {
         /** @var SearchFactory|MockObject $mockFactory */
@@ -60,9 +59,7 @@ class SearchTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createSearchObjectGetsSearchFromFactory()
     {
         $searchRequest = ['foo'];

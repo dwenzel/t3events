@@ -24,13 +24,17 @@ use DWenzel\T3events\Domain\Repository\StatusConstraintRepositoryTrait;
 use DWenzel\T3events\Tests\Unit\Domain\Repository\MockQueryTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\CoversTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\PeriodConstraintRepositoryTrait.
  *
  * @author Dirk Wenzel <t3events@gmx.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Repository\StatusConstraintRepositoryTrait
  */
+#[CoversTrait(\DWenzel\T3events\Domain\Repository\StatusConstraintRepositoryTrait::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Repository\StatusConstraintRepositoryTrait::class, 'createStatusConstraints')]
 class StatusConstraintRepositoryTraitTest extends UnitTestCase
 {
     use MockDemandTrait, MockQueryTrait;
@@ -74,10 +78,7 @@ class StatusConstraintRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::createStatusConstraints
-     */
+    #[Test]
     public function createStatusConstraintsInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockStatusAwareDemand();
@@ -91,9 +92,7 @@ class StatusConstraintRepositoryTraitTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createStatusConstraintsCreatesStatusesConstraints()
     {
         $statusList = '1,2';

@@ -33,6 +33,8 @@ use TYPO3\CMS\Extbase\Persistence\Generic\Qom\AndInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\Qom\ConstraintInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\AbstractDemandedRepository.
@@ -42,8 +44,8 @@ use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
  * @package TYPO3
  * @subpackage Events
  * @author Dirk Wenzel <dirk.wenzel@cps-it.de>
- * @coversDefaultClass AbstractDemandedRepository
  */
+#[CoversClass(AbstractDemandedRepository::class)]
 class AbstractDemandedRepositoryTest extends UnitTestCase
 {
     use MockConstraintsTrait, MockDemandTrait, MockQueryTrait, MockQuerySettingsTrait;
@@ -67,9 +69,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         GeneralUtility::setSingletonInstance(EventDispatcherInterface::class, $mockEventDispatcher);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createOrderingsFromDemandReturnsInitiallyEmptyArray()
     {
         $expectedResult = [];
@@ -80,9 +80,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createOrderingsFromDemandReturnsEmptyArrayForEmptyOrderList()
     {
         $expectedResult = [];
@@ -98,9 +96,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createOrderingsFromDemandReturnsOrderingsForFieldWithoutOrder()
     {
         $fieldName = 'foo';
@@ -119,9 +115,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createOrderingsFromDemandReturnsOrderingsForFieldWithDescendingOrder()
     {
         $fieldWithDescendingOrder = 'foo|desc';
@@ -142,9 +136,8 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
 
     /**
      * Value of the FlexForm option "manual sorting"
-     *
-     * @test
      */
+    #[Test]
     public function createOrderingsFromDemandReturnsOrderingForManualSorting()
     {
         $mockDemand = $this->getMockDemand(['getOrder']);
@@ -156,9 +149,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createOrderingsFromDemandReturnsOrderingsForMultipleFieldsWithDifferentOrder()
     {
         $fieldsWithDifferentOrder = 'foo|desc,bar|asc';
@@ -178,9 +169,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function findDemandedGeneratesAndExecutesQuery()
     {
         /** @var AbstractDemandedRepository|MockObject $fixture */
@@ -207,9 +196,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function generateQueryCreatesQueryAndConstraints()
     {
         /** @var AbstractDemandedRepository|MockObject $fixture */
@@ -236,9 +223,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function generateQueryReturnsQueryMatchingConstraints()
     {
         /** @var AbstractDemandedRepository|MockObject $fixture */
@@ -270,9 +255,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         $fixture->generateQuery($mockDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function generateQuerySetsOrderings()
     {
         /** @var AbstractDemandedRepository|MockObject|AccessibleMockObjectInterface $fixture */
@@ -297,9 +280,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         $fixture->generateQuery($mockDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function generateQuerySetsIgnoreEnableFields()
     {
         /** @var AbstractDemandedRepository|AccessibleMockObjectInterface|MockObject $fixture */
@@ -328,9 +309,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function generateQuerySetsOffsetFromDemand()
     {
         /** @var AbstractDemandedRepository|AccessibleMockObjectInterface|MockObject $fixture */
@@ -355,9 +334,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function combineConstraintsInitiallyCombinesLogicalAnd()
     {
         $fixture = $this->getAccessibleMock(
@@ -377,9 +354,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function combineConstraintsCombinesLogicalOr()
     {
         $fixture = $this->getAccessibleMock(
@@ -401,9 +376,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function combineConstraintsCombinesLogicalNotAnd()
     {
         $fixture = $this->getAccessibleMock(
@@ -426,9 +399,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function combineConstraintsCombinesLogicalNotOr()
     {
         $fixture = $this->getAccessibleMock(
@@ -451,9 +422,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function findMultipleByUidReturnsQuery()
     {
         $mockQuery = $this->getMockQuery();
@@ -473,9 +442,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function findMultipleByUidMatchesUidList()
     {
         $uidList = '1,2';
@@ -500,9 +467,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         $this->fixture->findMultipleByUid($uidList);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function findMultipleByUidSetsDefaultOrderings()
     {
         $uidList = '';
@@ -523,9 +488,7 @@ class AbstractDemandedRepositoryTest extends UnitTestCase
         $this->fixture->findMultipleByUid($uidList);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function findMultipleByUidSetsOrderings()
     {
         $sortField = 'foo';

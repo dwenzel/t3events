@@ -25,13 +25,17 @@ use DWenzel\T3events\Domain\Repository\EventTypeRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\EventTypeRepository.
  *
  * @author Dirk Wenzel <dirk.wenzel@cps-it.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Repository\EventTypeRepository
  */
+#[CoversClass(\DWenzel\T3events\Domain\Repository\EventTypeRepository::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Repository\EventTypeRepository::class, 'createConstraintsFromDemand')]
 class EventTypeRepositoryTest extends UnitTestCase
 {
 
@@ -48,10 +52,7 @@ class EventTypeRepositoryTest extends UnitTestCase
             [], [], '', false);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandInitiallyReturnsEmptyArray()
     {
         /** @var DemandInterface|MockObject $demand */

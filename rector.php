@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\ValueObject\PhpVersion;
 use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 use Ssch\TYPO3Rector\Set\Typo3SetList;
@@ -34,4 +35,6 @@ return RectorConfig::configure()
         $typo3Set,
         Typo3SetList::CODE_QUALITY,
         Typo3SetList::GENERAL,
+        // PHPUnit 12 reads attributes only (#[Test], #[DataProvider], ...)
+        PHPUnitSetList::ANNOTATIONS_TO_ATTRIBUTES,
     ]);

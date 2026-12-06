@@ -16,6 +16,7 @@ use DWenzel\T3events\Controller\TaskRepositoryTrait;
 use DWenzel\T3events\Domain\Repository\TaskRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class TaskRepositoryTraitTest
@@ -38,9 +39,7 @@ class TaskRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function taskRepositoryCanBeInjected()
     {
         /** @var TaskRepository|MockObject $taskRepository */

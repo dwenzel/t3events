@@ -4,6 +4,7 @@ namespace DWenzel\T3events\Tests\Unit\Controller;
 use DWenzel\T3events\Controller\EventDemandFactoryTrait;
 use DWenzel\T3events\Domain\Factory\Dto\EventDemandFactory;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -40,9 +41,7 @@ class EventDemandFactoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function eventDemandFactoryCanBeInjected()
     {
         /** @var EventDemandFactory|\PHPUnit_Framework_MockObject_MockObject $eventDemandFactory */

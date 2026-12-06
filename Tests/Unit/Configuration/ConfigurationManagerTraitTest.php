@@ -4,6 +4,7 @@ namespace DWenzel\T3events\Tests\Unit\Configuration;
 use DWenzel\T3events\Configuration\ConfigurationManagerTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -40,9 +41,7 @@ class ConfigurationManagerTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function configurationManagerCanBeInjected()
     {
         /** @var ConfigurationManagerInterface|\PHPUnit_Framework_MockObject_MockObject $configurationManager */

@@ -18,6 +18,7 @@ namespace DWenzel\T3events\Tests\Controller;
 use DWenzel\T3events\Controller\EventLocationRepositoryTrait;
 use DWenzel\T3events\Domain\Repository\EventLocationRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class EventLocationRepositoryTraitTest
@@ -40,9 +41,7 @@ class EventLocationRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function eventLocationRepositoryCanBeInjected()
     {
         /** @var EventLocationRepository|\PHPUnit_Framework_MockObject_MockObject $eventLocationRepository */

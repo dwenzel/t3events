@@ -18,6 +18,7 @@ namespace DWenzel\T3events\Tests\Unit\Controller;
 use DWenzel\T3events\Controller\PersonDemandFactoryTrait;
 use DWenzel\T3events\Domain\Factory\Dto\PersonDemandFactory;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class PersonDemandFactoryTraitTest extends UnitTestCase
 {
@@ -37,9 +38,7 @@ class PersonDemandFactoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function personDemandFactoryCanBeInjected()
     {
         /** @var PersonDemandFactory|\PHPUnit_Framework_MockObject_MockObject $personDemandFactory */

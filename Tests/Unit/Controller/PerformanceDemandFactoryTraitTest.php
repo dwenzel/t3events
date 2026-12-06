@@ -5,6 +5,7 @@ namespace DWenzel\T3events\Tests\Unit\Controller;
 use DWenzel\T3events\Controller\PerformanceDemandFactoryTrait;
 use DWenzel\T3events\Domain\Factory\Dto\PerformanceDemandFactory;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -41,9 +42,7 @@ class PerformanceDemandFactoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function performanceDemandFactoryCanBeInjected()
     {
         /** @var PerformanceDemandFactory|\PHPUnit_Framework_MockObject_MockObject $performanceDemandFactory */

@@ -11,6 +11,7 @@ namespace DWenzel\T3events\Tests;
  * The TYPO3 project - inspiring people to share!
  */
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\Search.
@@ -42,34 +43,26 @@ class SearchTest extends UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSubjectReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getSubject());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSubjectForStringSetsSubject()
     {
         $this->fixture->setSubject('ping');
         $this->assertSame('ping', $this->fixture->getSubject());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFieldsReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getFields());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setFieldsForStringSetsFields()
     {
         $this->fixture->setFields('ping');

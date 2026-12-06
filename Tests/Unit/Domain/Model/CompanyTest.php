@@ -21,13 +21,15 @@ namespace CPSIT\T3events\Tests\Unit\Domain\Model;
      *  This copyright notice MUST APPEAR in all copies of the script!
      ***************************************************************/
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class CompanyTest
  *
  * @package CPSIT\T3events\Tests\Unit\Domain\Model
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\Company
  */
+#[CoversClass(\DWenzel\T3events\Domain\Model\Company::class)]
 class CompanyTest extends UnitTestCase
 {
 
@@ -47,9 +49,7 @@ class CompanyTest extends UnitTestCase
         unset($this->subject);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getNameReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -58,9 +58,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNameForStringSetsName()
     {
         $this->subject->setName('Conceived at T3CON10');
@@ -72,9 +70,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAddressReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -83,9 +79,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setAddressForStringSetsAddress()
     {
         $this->subject->setAddress('Conceived at T3CON10');
@@ -97,9 +91,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getZipReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -108,9 +100,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setZipForStringSetsZip()
     {
         $this->subject->setZip('Conceived at T3CON10');
@@ -122,9 +112,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCityReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -133,9 +121,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCityForStringSetsCity()
     {
         $this->subject->setCity('Conceived at T3CON10');
@@ -147,9 +133,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCountryReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -158,9 +142,7 @@ class CompanyTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCountryForStringSetsCountry()
     {
         $this->subject->setCountry('Conceived at T3CON10');
