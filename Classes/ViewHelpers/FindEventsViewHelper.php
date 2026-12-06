@@ -28,13 +28,32 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  */
 class FindEventsViewHelper extends AbstractViewHelper
 {
+    /**
+     * The content of the tag is returned as rendered; variables in it are
+     * escaped.
+     *
+     * @var bool
+     */
+    protected $escapeOutput = false;
 
     /**
-     * @param array<mixed> $events
-     * @return string
+     * @var bool
      */
-    public function render(int $timestamp, array $events, string $as): mixed
+    protected $escapeChildren = true;
+
+    public function initializeArguments(): void
     {
+        $this->registerArgument('timestamp', 'int', 'Unix timestamp to filter by', true);
+        $this->registerArgument('events', 'array', 'Array of events to filter', true);
+        $this->registerArgument('as', 'string', 'Template variable name for filtered events', true);
+    }
+
+    public function render(): mixed
+    {
+        $timestamp = (int)$this->arguments['timestamp'];
+        $events = $this->arguments['events'];
+        $as = (string)$this->arguments['as'];
+
         $filteredEvents = [];
         foreach ($events as $event) {
             foreach ($event->getPerformances() as $performance) {
@@ -49,7 +68,6 @@ class FindEventsViewHelper extends AbstractViewHelper
         $this->templateVariableContainer->add($as, $filteredEvents);
         $content = $this->renderChildren();
         $this->templateVariableContainer->remove($as);
-
 
         return $content;
     }

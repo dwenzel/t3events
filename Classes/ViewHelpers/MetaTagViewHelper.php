@@ -43,37 +43,35 @@ class MetaTagViewHelper extends AbstractTagBasedViewHelper
      */
     public function initializeArguments(): void
     {
+        parent::initializeArguments();
         $this->registerTagAttribute('name', 'string', 'Name of meta tag');
         $this->registerTagAttribute('property', 'string', 'Property of meta tag');
         $this->registerTagAttribute('content', 'string', 'Content of meta tag');
+        $this->registerArgument('useCurrentDomain', 'bool', 'Use the URL of the current request as content', false, false);
+        $this->registerArgument('forceAbsoluteUrl', 'bool', 'Prepend the site URL to the content', false, false);
     }
 
-
     /**
-     * Renders a meta tag
-     *
-     * @param boolean $useCurrentDomain If set, current domain is used
-     * @param boolean $forceAbsoluteUrl If set, absolute url is forced
+     * Adds the meta tag to the page header.
      */
-    public function render(bool $useCurrentDomain = false, bool $forceAbsoluteUrl = false): string
+    public function render(): string
     {
+        $content = (string)($this->arguments['content'] ?? '');
 
-        // set current domain
-        if ($useCurrentDomain) {
-            $this->tag->addAttribute('content', GeneralUtility::getIndpEnv('TYPO3_REQUEST_URL'));
-        }
-
-        // prepend current domain
-        if ($forceAbsoluteUrl) {
-            $path = $this->arguments['content'];
-            if (!\str_starts_with((string) $path, GeneralUtility::getIndpEnv('TYPO3_SITE_URL'))) {
-                $this->tag->addAttribute('content', GeneralUtility::getIndpEnv('TYPO3_SITE_URL') . $this->arguments['content']);
+        if ($this->arguments['useCurrentDomain']) {
+            $content = (string)GeneralUtility::getIndpEnv('TYPO3_REQUEST_URL');
+        } elseif ($this->arguments['forceAbsoluteUrl'] && $content !== '') {
+            $siteUrl = (string)GeneralUtility::getIndpEnv('TYPO3_SITE_URL');
+            if (!str_starts_with($content, $siteUrl)) {
+                $content = $siteUrl . ltrim($content, '/');
             }
         }
 
-        if ($useCurrentDomain || (isset($this->arguments['content']) && !empty($this->arguments['content']))) {
+        if ($content !== '') {
+            $this->tag->addAttribute('content', $content);
             GeneralUtility::makeInstance(PageRenderer::class)->addHeaderData($this->tag->render());
         }
+
         return '';
     }
 }
