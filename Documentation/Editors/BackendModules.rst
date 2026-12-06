@@ -32,7 +32,7 @@ The filter fields for genre, venue, audience and event type are shown from
 the release after 3.0.2; in 3.0.2 they are missing with the default
 configuration (see :ref:`known-problems`). The selection is
 stored for each backend user and is still active after a new login; *reset*
-clears it.
+clears it. Up to 3.0.2 the selection was lost with the next request.
 
 Editors need access to the modules in their backend user group (Access
 Lists > Modules). In t3events 3.0.0 the modules cannot be granted to groups;

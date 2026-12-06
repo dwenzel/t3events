@@ -34,8 +34,8 @@ Constants
     *   -   ``plugin.tx_t3events.persistence.storagePid``
         -   empty. Storage folder of the plugins (see :ref:`plugin-storage`).
     *   -   ``plugin.tx_t3events.settings.detail.errorHandling``
-        -   ``pageNotFoundHandler``. Behaviour if the event of a detail view
-            is not found, see `Error handling`_.
+        -   ``pageNotFoundHandler``. Behaviour if the record of a detail
+            view is not found, see `Error handling`_.
     *   -   ``plugin.tx_t3events.settings.event.search.fields``
         -   ``headline,subtitle,teaser,description,keywords``
     *   -   ``plugin.tx_t3events.settings.performance.search.fields``
@@ -131,8 +131,9 @@ Error handling
 detail view does not exist, is hidden or outside its start/stop time. By
 default it is copied from ``settings.event.detail.errorHandling`` (the
 constant ``plugin.tx_t3events.settings.detail.errorHandling``). The detail
-view of performances reads ``settings.performance.show.errorHandling``, which
-is not set by default.
+view of performances reads ``settings.performance.show.errorHandling`` and,
+if it is not set, ``settings.performance.detail.errorHandling`` (the same
+constant).
 
 ``redirectToListView``
     Redirect to the list action.
@@ -141,11 +142,16 @@ is not set by default.
     Redirect to the page with this uid, optionally with an HTTP status, e.g.
     ``redirectToPage,12,301``.
 
-Any other value, including the default ``pageNotFoundHandler``
+``pageNotFoundHandler`` (default)
     Dispatches the event ``handleEntityNotFoundError`` (see
     :ref:`developer-events`). A listener can set a redirect or a forward. If
-    no listener does, the exception of Extbase is not caught: t3events has
-    no implementation for ``pageNotFoundHandler``.
+    no listener does, the 404 page of the site is shown. Up to 3.0.2 the
+    exception of Extbase was not caught
+    (`#216 <https://github.com/dwenzel/t3events/issues/216>`__).
+
+Any other value
+    Dispatches the event ``handleEntityNotFoundError``. If no listener sets a
+    redirect or a forward, the exception of Extbase is not caught.
 
 An empty value disables the error handling.
 
@@ -169,8 +175,7 @@ Other objects
 
 ``pagePerformanceICS``, ``pageEventICS``
     Page types 1481289579 (performance) and 1481289580 (event) for
-    iCalendar downloads. They do not work with the default configuration
-    (see :ref:`icalendar`).
+    iCalendar downloads (see :ref:`icalendar`).
 
 ..  _template-layouts:
 
@@ -192,10 +197,11 @@ as a list of ``[label, value]`` pairs. The selected key is available as
 ``{settings.templateLayout}`` in the templates.
 
 t3events adds the layout ``2`` (short performance list) with its page
-TSconfig ``Configuration/TSConfig/PageTSConfig.ts``. ``ext_localconf.php``
-includes the file with a different spelling of the path, so it is not found
-on case-sensitive file systems; there, add the definition above to your page
-TSconfig. The key ``10`` is used by the default performance template for a
+TSconfig ``Configuration/TSConfig/PageTSConfig.ts``. Up to 3.0.2
+``ext_localconf.php`` included the file with a different spelling of the
+path, so it was not found on case-sensitive file systems
+(`#218 <https://github.com/dwenzel/t3events/issues/218>`__); there, add the
+definition above to your page TSconfig. The key ``10`` is used by the default performance template for a
 section that does not exist; do not define a layout ``10``.
 
 ..  _typoscript-modules:

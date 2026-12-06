@@ -27,9 +27,6 @@ element, select the plugin in the field *Selected Plugin*.
             always shows an event list. Use *Events: List* instead (see
             :ref:`upgrade`).
 
-The plugin titles may be shown without a label in the backend (see
-:ref:`known-problems`).
-
 Configuring a plugin
 ====================
 
@@ -38,19 +35,19 @@ four sheets. Both list plugins use the same form; some fields only apply to
 one of them. :ref:`flexform-reference` lists every field with its exact
 effect.
 
-Once a plugin has been saved, its empty fields replace the TypoScript
-settings of the same name (see :ref:`plugin-settings`).
+Empty fields do not replace the TypoScript settings of the same name (see
+:ref:`plugin-settings`).
 
 Settings
 --------
 
 *sort by*
     Order of the list: by date (ascending or descending) or by title.
-    *Title* only works for performance lists.
 
 *Items count (max)*
-    Maximum number of items. Empty means 100. In paginated event lists this
-    is the maximum number of items of all pages together.
+    Maximum number of items. In paginated event lists this is the maximum
+    number of items of all pages together. Empty means 100, and paginated
+    event lists show all items, page by page.
 
 *Plugin Namespace*
     Leave empty. Changing it breaks the links between list and detail view.
@@ -63,7 +60,7 @@ Constraints
 
 *Status*, *exclude selected statuses*
     Show only performances with the selected statuses, or all except them.
-    Only performance lists; event lists ignore these fields.
+    Event lists show the events with a matching performance.
 
 *Period*
     *all*, *future only*, *past only* or *specific*. The graphic below the

@@ -53,22 +53,31 @@ Settings come from three places. Later ones win:
 
 #.  ``plugin.tx_t3events.settings`` from TypoScript.
 #.  The plugin options of the content element (FlexForm). Extbase merges
-    them over the TypoScript settings. **Empty fields count as values**: once
-    the content element has been saved, an empty field replaces the
-    TypoScript setting of the same name.
+    them over the TypoScript settings. Empty fields (or ``0``) of the fields
+    listed in ``plugin.tx_t3events.ignoreFlexFormSettingsIfEmpty`` do not
+    replace the TypoScript setting of the same name. The static template
+    lists ``order``, ``maxItems``, ``statuses``, ``period``, ``periodType``,
+    ``periodDuration``, ``periodStartDate``, ``periodEndDate``,
+    ``categoryConjunction``, ``venues``, ``genres``, ``eventTypes``,
+    ``categories``, ``templateLayout``, ``listPid`` and ``detailPid``; check
+    boxes and ``periodStart``, where ``0`` is a value, are not listed.
 #.  t3events then builds the settings for the controller (``event`` or
     ``performance``) and the action (``list``, ``show``):
 
     *   ``settings.<controller>.search`` and ``settings.<controller>.notify``,
     *   overlaid by ``settings.<controller>.<action>.*``,
-    *   overlaid by all top-level settings (TypoScript and plugin options),
-        including empty ones.
+    *   overlaid by all top-level settings (TypoScript and plugin options)
+        that are not empty.
 
-So ``plugin.tx_t3events.settings.performance.list.order`` only becomes
-``settings.order`` for a performance list if the content element has no
-value for *sort by* stored, that is, if its plugin options have never been
-saved. The nested settings stay available, so templates can read
+So ``plugin.tx_t3events.settings.performance.list.order`` becomes
+``settings.order`` for a performance list if neither the plugin option
+*sort by* nor ``plugin.tx_t3events.settings.order`` has a value. The nested
+settings stay available, so templates can read
 ``settings.event.list.paginate`` as well.
+
+Up to 3.0.2 empty plugin options replaced the TypoScript settings once the
+content element had been saved
+(`#214 <https://github.com/dwenzel/t3events/issues/214>`__).
 
 Settings without a field in the plugin form are not affected. Example: all
 event lists show events for the audience with uid 2 only:
@@ -77,9 +86,9 @@ event lists show events for the audience with uid 2 only:
 
     plugin.tx_t3events.settings.event.list.audiences = 2
 
-To make TypoScript defaults win over empty plugin fields, Extbase offers
-``plugin.tx_t3events.ignoreFlexFormSettingsIfEmpty``, a comma separated list
-of setting names; t3events 3.x does not set it.
+To let empty plugin fields replace further TypoScript settings, or to keep
+other ones, override ``plugin.tx_t3events.ignoreFlexFormSettingsIfEmpty``
+(a comma separated list of setting names).
 
 ..  _plugin-demand:
 
@@ -98,7 +107,8 @@ are mapped:
         -   Event list (event demand)
         -   Performance list (performance demand)
     *   -   ``order``
-        -   ``order``
+        -   ``order``; paths of the event (``event.headline``) are mapped
+            to the event's own fields (``headline``)
         -   ``order``, date options rewritten to the performance fields
             (``date``, ``begin``)
     *   -   ``maxItems``
@@ -118,7 +128,7 @@ are mapped:
         -   ``categories``, ``categoryConjunction``
         -   ``categories``, ``categoryConjunction``
     *   -   ``statuses``, ``excludeSelectedStatuses``
-        -   no effect
+        -   status constraint on the event's performances
         -   status constraint
 
 Further demand properties have no field in the plugin form but can be set in
@@ -217,29 +227,29 @@ For the period *specific*, *constraint by* defines the range:
 
     *   -   Constraint by
         -   Start of the range
-        -   End of the range (included)
+        -   End of the range
     *   -   Days
         -   today + *Start* days
-        -   today + *Duration* days
+        -   start + *Duration* days (not included)
     *   -   Months
         -   first day of the current month + *Start* months
-        -   today + *Duration* months
+        -   start + *Duration* months (not included)
     *   -   Years
         -   January 1st of the current year + *Start* years
-        -   today + *Duration* years
+        -   start + *Duration* years (not included)
     *   -   Date
         -   the date *Start*
-        -   the date *End*, or one day after *Start* if empty
+        -   the date *End* (included), or one day after *Start* if empty
 
-*Start* may be negative. The end is counted from today, not from the start
-of the range, and is part of the range: *Days*, Start 0, Duration 7 selects
-today and the next seven days (eight days); *Days*, Start 5, Duration 7
-selects the days 5 to 7 from today; *Months*, Start -1, Duration 1 selects
-the time from the first day of last month to the same day next month;
-*Date* without *End* selects the start day and the day after it. Without a
-duration the range ends after 999 days, months or years. To select a range
-that does not begin today, set *Duration* to the number of days (months,
-years) from today to its end.
+*Start* may be negative. The range starts at *Start* and lasts *Duration*:
+*Days*, Start 0, Duration 7 selects today and the next six days (seven
+days); *Days*, Start 5, Duration 7 selects the days 5 to 11 from today;
+*Months*, Start -1, Duration 1 selects last month; *Date* without *End*
+selects the start day and the day after it. Without a duration the range
+lasts 999 days, months or years.
+
+Up to 3.0.2 the end was counted from today and was part of the range
+(`#215 <https://github.com/dwenzel/t3events/issues/215>`__).
 
 Classification
 --------------
@@ -276,12 +286,17 @@ The field *Conjunction* shows *Or* first; plugins whose options were saved
 store *Or*. Performance lists check the classification of the performance's
 event.
 
+..  _plugin-status:
+
 Status
 ------
 
 Performance lists: with *exclude selected statuses* off, only performances
 with one of the selected statuses are listed, with the option on, all
-others. Event lists do not evaluate the statuses.
+others. Event lists apply the same constraint to the performances of the
+event: an event is listed if one of its performances matches. Up to 3.0.2
+event lists ignored the statuses
+(`#213 <https://github.com/dwenzel/t3events/issues/213>`__).
 
 Search
 ------
@@ -317,16 +332,17 @@ paths of the listed record.
         -   ``performances.date|desc,performances.begin|desc``
         -   ``date|desc,begin|desc``
     *   -   Title
-        -   ``event.headline|asc``: the event has no property ``event``, the
-            list fails
+        -   ``headline|asc`` (the option stores ``event.headline|asc``,
+            which is mapped to the field of the event)
         -   ``event.headline|asc``
     *   -   empty
         -   no explicit order
         -   ``sorting`` ascending
 
 The order from TypoScript (``plugin.tx_t3events.settings.order`` or
-``plugin.tx_t3events.settings.<controller>.list.order``) only applies as long
-as the plugin options have not been saved (see :ref:`plugin-settings`).
+``plugin.tx_t3events.settings.<controller>.list.order``) applies if *sort by*
+is empty (see :ref:`plugin-settings`). Up to 3.0.2 event lists sorted by
+title failed (`#212 <https://github.com/dwenzel/t3events/issues/212>`__).
 
 For other orders set ``sortBy`` and ``sortDirection`` in TypoScript. They are
 applied before ``order`` and are not part of the plugin form. Example, events
@@ -350,14 +366,19 @@ Limit and pagination
 ====================
 
 *Items count (max)* limits the number of records. Without a value the limit
-is 100.
+of a list that is not paginated is 100.
 
 Event lists are paginated if ``settings.event.list.paginate`` is set
 (default ``1``) with ``settings.event.list.itemsPerPage`` items per page
 (default ``5``; not set in the default TypoScript). The page number is the
-argument ``currentPage``. The limit applies to the whole list, so a
-paginated list shows at most *Items count (max)* (or 100) items on all pages
-together.
+argument ``currentPage``. With *Items count (max)* a paginated list shows at
+most this number of items on all pages together; without it, the list is
+not limited.
+
+Up to 3.0.2 a paginated list showed full pages up to the limit and was
+limited to 100 items without *Items count (max)*
+(`#214 <https://github.com/dwenzel/t3events/issues/214>`__,
+`#219 <https://github.com/dwenzel/t3events/issues/219>`__).
 
 Performance lists are not paginated.
 
@@ -372,14 +393,18 @@ link to the detail view of the **event**; the detail page must contain an
 
 The event is resolved by its uid. If it does not exist, is hidden or outside
 its start/stop time, the error handling of
-``settings.event.show.errorHandling`` applies (see
-:ref:`typoscript-error-handling`). The default value
-``pageNotFoundHandler`` has no implementation, so the error of Extbase is
-shown. A detail link without an event fails as well.
+``settings.event.show.errorHandling`` (or ``settings.event.detail.errorHandling``)
+applies (see :ref:`typoscript-error-handling`). The default value
+``pageNotFoundHandler`` shows the 404 page of the site. A detail link without
+an event fails with the error of Extbase.
 
 The detail view of a performance (action ``show`` of the performance list)
-exists, but the default templates do not link to it. It has no error
-handling.
+exists, but the default templates do not link to it. It uses
+``settings.performance.detail.errorHandling`` in the same way.
+
+Up to 3.0.2 ``pageNotFoundHandler`` had no implementation, so the error of
+Extbase was shown, and the detail view of a performance had no error
+handling (`#216 <https://github.com/dwenzel/t3events/issues/216>`__).
 
 ..  _plugin-caching:
 

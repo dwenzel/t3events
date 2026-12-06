@@ -7,8 +7,8 @@ Plugin options (reference)
 Both list plugins, *Events: List* and *Performances: List*, use the FlexForm
 ``EXT:t3events/Configuration/FlexForms/flexform_eventlist.xml``. The combined
 plugin *Events* has no plugin options.
-Once a plugin has been saved, empty fields replace TypoScript settings of the
-same name (see :ref:`plugin-settings`). The column
+Empty fields do not replace TypoScript settings of the same name (see
+:ref:`plugin-settings`). The column
 *Applies to* names the plugin for which a field has an effect. Settings keys
 are relative to ``settings`` unless noted.
 
@@ -30,13 +30,13 @@ Sheet Settings
     *   -   sort by
         -   ``order``
         -   both
-        -   *Date*, *Date descending*, *Title*. *Title* makes event lists
-            fail. See :ref:`plugin-sorting`.
+        -   *Date*, *Date descending*, *Title*. See :ref:`plugin-sorting`.
     *   -   Items count (max)
         -   ``maxItems``
         -   both
-        -   Maximum number of records. Empty: 100. In paginated event lists
-            the maximum of all pages together.
+        -   Maximum number of records, in paginated event lists of all
+            pages together. Empty: 100; paginated event lists are then not
+            limited.
     *   -   Plugin Namespace
         -   ``view.pluginNamespace``
         -   both
@@ -61,13 +61,13 @@ Sheet Constraints
         -   Values and effect
     *   -   Status
         -   ``statuses``
-        -   performance list
+        -   both
         -   Performance statuses (comma separated uids).
     *   -   exclude selected statuses
         -   ``excludeSelectedStatuses``
-        -   performance list
-        -   Off: only the selected statuses. On: all except them. Event
-            lists ignore both fields.
+        -   both
+        -   Off: only the selected statuses. On: all except them. See
+            :ref:`plugin-status`.
     *   -   Period
         -   ``period``
         -   both
@@ -76,8 +76,7 @@ Sheet Constraints
     *   -   (legend)
         -   –
         -   –
-        -   Graphic showing which dates the selected period includes. May
-            be shown without a label.
+        -   Graphic showing which dates the selected period includes.
     *   -   respect end date
         -   ``respectEndDate``
         -   both
@@ -97,7 +96,8 @@ Sheet Constraints
         -   ``periodDuration``
         -   both
         -   Length of the range in days, months or years (1 to 999,
-            default 1), counted from the start. The end is included.
+            default 1), counted from the start. The first day after the
+            range is not included.
     *   -   Start, End (dates)
         -   ``periodStartDate``, ``periodEndDate``
         -   both
@@ -117,7 +117,7 @@ Sheet Constraints
         -   ``genres``
         -   both
         -   Genre uids. Empty: no restriction.
-    *   -   Event types (may be shown without a label)
+    *   -   Event types
         -   ``eventTypes``
         -   both
         -   Event type uids. Empty: no restriction.

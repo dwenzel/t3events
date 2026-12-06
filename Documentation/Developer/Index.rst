@@ -106,13 +106,20 @@ templates.
         -   Adds its content to the head data of the page.
     *   -   ``ts:metaTag``
         -   Adds a meta tag (``name``, ``property``, ``content``) to the head
-            data if ``content`` is not empty. The options
-            ``useCurrentDomain`` and ``forceAbsoluteUrl`` have no effect.
+            data if ``content`` is not empty. ``useCurrentDomain`` uses the URL
+            of the current request as ``content``; ``forceAbsoluteUrl``
+            prepends the site URL to a relative ``content``.
     *   -   ``ts:titleTag``
-        -   Has no effect in TYPO3 12. Use a page title provider of your
-            site package.
+        -   Sets the page title to its content, with the page title provider
+            ``EventPageTitleProvider`` (``config.pageTitleProviders.t3events``
+            of the static template).
     *   -   ``ts:findEvents``
-        -   Cannot be used in TYPO3 12 (it declares no arguments).
+        -   Renders its content with the events of ``events`` that have a
+            performance on the day of ``timestamp``, as variable ``as``.
+
+Up to 3.0.2 ``ts:titleTag`` had no effect, the options of ``ts:metaTag`` were
+ignored and ``ts:findEvents`` could not be used
+(`#221 <https://github.com/dwenzel/t3events/issues/221>`__).
 
 Notification service
 ====================
@@ -125,7 +132,9 @@ service is used by extensions based on t3events.
 *   Templates are ``<view.templateRootPath>/<folder>/<name>.html`` (folder
     ``Email`` by default), using only the single ``view.templateRootPath`` of
     the Extbase configuration. ``templateRootPaths`` with several keys are not
-    searched.
+    searched. Up to 3.0.2 ``render()`` passed the folder as format and the
+    format as folder, and a folder ``null`` was not accepted
+    (`#222 <https://github.com/dwenzel/t3events/issues/222>`__).
 *   In ``notify()``, attachments given as an array (``templateName``,
     ``folderName``, ``variables``, ``fileName``, ``mimeType``) are rendered from
     templates and attached with name and MIME type.

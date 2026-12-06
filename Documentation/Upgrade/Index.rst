@@ -51,5 +51,25 @@ Changes in 3.0
     the module API of TYPO3 12.
 *   3.0.1: the backend modules can be granted to backend user groups.
 
+Changes after 3.0.2
+===================
+
+These fixes change what existing plugins show (see :ref:`known-problems`):
+
+*   **Empty plugin options** no longer replace TypoScript settings of the
+    same name. Plugins whose options were saved with empty fields now use
+    the TypoScript settings again.
+*   **Statuses** apply to event lists as well: an event is listed if one of
+    its performances matches.
+*   **Period *specific***: the range starts at *Start* and lasts *Duration*;
+    the end is not included (7 days are 7 days). Ranges that were set up as
+    "days from today to the end" select more days now.
+*   **Paginated event lists** show at most *Items count (max)* items on all
+    pages together, and all items without it (before: at most 100).
+*   **Missing records in detail views** show the 404 page of the site.
+*   **iCalendar page types** render the list plugins with the format
+    ``ical``. Links that set ``controller`` and ``action`` in the namespace
+    ``tx_t3events_events`` no longer reach them (see :ref:`icalendar`).
+
 Notes for developers who adapted classes of earlier versions are collected in
 ``UPGRADING.md`` in the repository.

@@ -87,21 +87,36 @@ Main partials:
 iCalendar downloads
 ===================
 
-The page types 1481289579 (performance) and 1481289580 (event) of the static
-template are meant to render a detail view as iCalendar file with the
-templates ``Show.ical``. They do not work with the default configuration:
+The page types 1481289579 (``pagePerformanceICS``) and 1481289580
+(``pageEventICS``) of the static template render the plugins *Performances:
+List* and *Events: List* with the format ``ical`` (templates ``*.ical``) and
+send the result as file ``Event.ics``. A link to the detail view with the
+page type downloads one event or performance:
 
-*   They call the combined plugin *Events* with the options
-    ``switchableControllerActions``, which TYPO3 12 no longer supports;
-    without further arguments the plugin renders the HTML event list.
-*   The event templates use the partial ``Event/ICalendarItem``, which only
-    exists as ``Event/ICalendarItem.html`` and is not found for the format
-    ``ical``.
+..  code-block:: html
+
+    <f:link.action action="show" controller="Event" pluginName="EventList"
+        arguments="{event: event}" pageType="1481289580">
+        Add to calendar
+    </f:link.action>
+
+For a performance use ``controller="Performance"``,
+``pluginName="PerformanceList"``, ``arguments="{performance: performance}"``
+and ``pageType="1481289579"``. No default template links to the page types.
+
+Limitations:
+
 *   The entries have no stable UID and use the time zone
     ``Europe/Berlin``; the setting ``settings.icalEmail`` used in the UID is
     not defined.
+*   Links that set ``controller`` and ``action`` in the namespace
+    ``tx_t3events_events`` of the combined plugin do not reach the page
+    types.
 
-No default template links to the page types.
+Up to 3.0.2 the page types called the combined plugin *Events* with
+``switchableControllerActions``, which TYPO3 12 no longer supports, and
+rendered the HTML event list
+(`#217 <https://github.com/dwenzel/t3events/issues/217>`__).
 
 ViewHelpers
 ===========
