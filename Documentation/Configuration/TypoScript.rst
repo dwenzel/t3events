@@ -208,9 +208,9 @@ The modules read ``module.tx_t3events``:
     *   -   ``settings.event.list.filter.*``,
             ``settings.schedule.list.filter.*``
         -   Options of the filter form: ``genre``, ``venue``, ``audience``,
-            ``eventType`` (empty: all records, or a list of uids) and
-            ``periods`` (``futureOnly,pastOnly,all``). The default ``all``
-            hides the field in 4.0.
+            ``eventType`` (``all`` or empty: all records, or a list of uids)
+            and ``periods`` (``futureOnly,pastOnly,all``). The default is
+            ``all``. In earlier 4.0 releases ``all`` hid the field.
     *   -   ``settings.event.list.search.fields``,
             ``settings.schedule.list.search.fields``
         -   Fields searched by the search term.

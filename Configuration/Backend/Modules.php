@@ -28,7 +28,7 @@ return [
         'labels' => 'LLL:EXT:t3events/Resources/Private/Language/locallang_mod_main.xlf',
         'iconIdentifier' => 'ext-t3events-event',
         'controllerActions' => [
-            EventController::class => ['list', 'show', 'reset', 'new'],
+            EventController::class => ['list', 'reset', 'new'],
         ],
     ],
     'events_m2' => [
@@ -42,7 +42,7 @@ return [
         'labels' => 'LLL:EXT:t3events/Resources/Private/Language/locallang_m2.xlf',
         'iconIdentifier' => 'ext-t3events-performance',
         'controllerActions' => [
-            ScheduleController::class => ['list', 'show', 'edit', 'delete', 'reset'],
+            ScheduleController::class => ['list', 'reset'],
         ],
     ],
 ];
