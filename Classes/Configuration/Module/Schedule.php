@@ -32,7 +32,7 @@ abstract class Schedule extends DefaultRegistration implements ModuleRegistratio
 
     static protected string $subModuleName = 'm2';
     static protected array $controllerActions = [
-        ScheduleController::class => 'list, show, edit, delete, reset',
+        ScheduleController::class => 'list, reset',
     ];
     static protected array $moduleConfiguration = [
         'access' => 'user,group',

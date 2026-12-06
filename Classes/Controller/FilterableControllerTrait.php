@@ -47,7 +47,8 @@ trait FilterableControllerTrait
             ) {
                 /** @var DemandedRepositoryInterface $repository */
                 $repository = $this->{$propertyName};
-                if (!empty($value)) {
+                // empty or "all": every record; otherwise a comma separated list of uids
+                if (!empty($value) && $value !== 'all') {
                     $result = $repository->findMultipleByUid($value, 'title');
                 } else {
                     $result = $repository->findAll();

@@ -32,7 +32,7 @@ abstract class Event extends DefaultRegistration implements ModuleRegistrationIn
 
     static protected string $subModuleName = 'm1';
     static protected array $controllerActions = [
-        EventController::class => 'list, show, reset, new',
+        EventController::class => 'list, reset, new',
     ];
     static protected array $moduleConfiguration = [
         'access' => 'user,group',
