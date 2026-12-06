@@ -49,13 +49,17 @@ class FixtureSeederTest extends FunctionalTestCase
             'organizers' => ['tx_t3events_domain_model_organizer', 1],
             'statuses' => ['tx_t3events_domain_model_performancestatus', 2],
             'locations' => ['tx_t3events_domain_model_eventlocation', 1],
+            'categories' => ['sys_category', 1],
+            'ticket classes' => ['tx_t3events_domain_model_ticketclass', 3],
             'events' => ['tx_t3events_domain_model_event', 7],
             'performances' => ['tx_t3events_domain_model_performance', 9],
             'notifications' => ['tx_t3events_domain_model_notification', 2],
-            'content elements' => ['tt_content', 7],
+            'content elements (plugins and one of an event)' => ['tt_content', 8],
             'event genre relations' => ['tx_t3events_event_genre_mm', 6],
             'event venue relations' => ['tx_t3events_event_venue_mm', 7],
             'event audience relations' => ['tx_t3events_event_audience_mm', 7],
+            'related events' => ['tx_t3events_event_event_mm', 1],
+            'event category relations' => ['sys_category_record_mm', 1],
         ];
     }
 

@@ -109,31 +109,10 @@ plugin.tx_t3events {
             }
         }
     }
-
-    // settings
-    _CSS_DEFAULT_STYLE (
-		input.f3-form-error {
-			background-color:#FF9F9F;
-			border: 1px #FF0000 solid;
-		}
-
-		.tx-t3events table {
-			border-collapse:separate;
-			border-spacing:10px;
-		}
-
-		.tx-t3events table th {
-			font-weight:bold;
-		}
-
-		.tx-t3events table td {
-			vertical-align:top;
-		}
-    )
 }
 
 ####################
-# include default CSS
+# Minimal CSS for the example templates (scoped to .tx-t3events)
 
 page.includeCSS.t3eventsBasic = EXT:t3events/Resources/Public/Css/t3eventsBasic.css
 

@@ -43,6 +43,26 @@ class FrontendLabelsTest extends TestCase
         self::assertSame([], $missing);
     }
 
+    /**
+     * Keys built from field values in the templates: ticket class types
+     * (TicketClass/List) and provider types (Performance/Item).
+     */
+    #[Test]
+    #[DataProvider('languageFileDataProvider')]
+    public function labelsOfFieldValuesExist(string $languageFile): void
+    {
+        $ids = $this->labelIds(self::PRIVATE_PATH . 'Language/' . $languageFile);
+        $keys = [
+            'tx_t3events_domain_model_ticketclass.type.0',
+            'tx_t3events_domain_model_ticketclass.type.1',
+            'tx_t3events_domain_model_ticketclass.type.2',
+            'tx_t3events_domain_model_performance.provider_type.0',
+            'tx_t3events_domain_model_performance.provider_type.1',
+        ];
+
+        self::assertSame([], array_values(array_diff($keys, $ids)));
+    }
+
     #[Test]
     public function englishTitleLabelIsEnglish(): void
     {
@@ -92,7 +112,7 @@ class FrontendLabelsTest extends TestCase
                 $key = $match[1] !== '' ? $match[1] : ($match[3] ?? '');
                 $arguments = ($match[2] ?? '') . ($match[4] ?? '');
                 if (str_contains($key, '{')
-                    || (str_contains($arguments, 'extensionName') && !str_contains($arguments, 't3events'))
+                    || (str_contains($arguments, 'extensionName') && stripos($arguments, 't3events') === false)
                 ) {
                     continue;
                 }

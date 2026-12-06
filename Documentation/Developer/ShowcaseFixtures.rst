@@ -105,7 +105,7 @@ Records in the storage folder:
 - event types Concert, Workshop and Festival; genres Jazz, Classical and
   Theatre; audiences Adults and Children; venues Main hall and Studio
 - an organizer, a location, the performance statuses "Sold out" and
-  "Cancelled"
+  "Cancelled", the category "Outdoor"
 - seven events with nine performances:
 
   .. list-table::
@@ -128,6 +128,15 @@ Records in the storage folder:
      * - Hidden event
        - a hidden record, which must not appear in the frontend
 
+- values for the remaining fields, so the default templates show each of
+  them at least once: links of event types, genres, venues, audiences and
+  the organizer, an audience description, the address, website, details and
+  coordinates of the location. The "Jazz evening" has keywords, a related
+  event, a related performance, a content element, a performance with status
+  information, price notice, ticket provider links and two ticket classes.
+  The "Summer festival" has a category, *New until* and *Archive date*; the
+  first workshop date has a ticket class without handling fee. Images, files
+  and seating plans are not part of the fixtures.
 - two sent notifications, "Booking confirmation (HTML)" and "Booking
   confirmation (plain text)": open them in the backend to see how the text of
   a notification is shown (HTML formatted, a script in it is not run)

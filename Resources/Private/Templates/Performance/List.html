@@ -1,55 +1,30 @@
-<f:layout name="Default"/>
+<f:layout name="Default" />
 
+<f:comment>
+	Performance list (plugins "Events" and "Performance list"): one entry per
+	date. Template layout 2 renders a short list (date, place, headline).
+	Paginated if settings.performance.list.paginate is set.
+</f:comment>
 <f:section name="main">
-    <f:if condition="{settings.debug.performance.settings}">
-        <f:debug title="settings">{settings}</f:debug>
-    </f:if>
-    <f:if condition="{settings.debug.performance.list}">
-        <f:debug title="performances">{performances}</f:debug>
-        <f:debug title="demand">{demand}</f:debug>
-    </f:if>
-    <f:if condition="{settings.templateLayout} == 2">
-        <f:then>
-            <div class="performance-list short">
-                <f:flashMessages/>
-                <f:if condition="{paginator}">
-                    <f:then>
-                        <f:render section="performanceShortList" arguments="{performances: paginator.paginatedItems, settings: settings}"/>
-                        <f:render partial="Common/Pagination" arguments="{paginator: paginator, pagination: pagination}"/>
-                    </f:then>
-                    <f:else>
-                        <f:render section="performanceShortList" arguments="{performances: performances, settings: settings}"/>
-                    </f:else>
-                </f:if>
-            </div>
-        </f:then>
-        <f:else>
-            <div class="performance-list">
-                <f:flashMessages/>
-                <f:if condition="{paginator}">
-                    <f:then>
-                        <f:render section="performanceList" arguments="{performances: paginator.paginatedItems, settings: settings}"/>
-                        <f:render partial="Common/Pagination" arguments="{paginator: paginator, pagination: pagination}"/>
-                    </f:then>
-                    <f:else>
-                        <f:render section="performanceList" arguments="{performances: performances, settings: settings}"/>
-                    </f:else>
-                </f:if>
-            </div>
-        </f:else>
-    </f:if>
-</f:section>
-
-<f:section name="performanceList">
-    <f:for each="{performances}" as="performance" iteration="iteration">
-        {f:if(condition: '{iteration.isFirst}', then: '<hr/>')}
-        <f:render partial="Performance/ListItem" arguments="{performance: '{performance}', settings: settings}"/>
-        <hr/>
-    </f:for>
-</f:section>
-
-<f:section name="performanceShortList">
-    <f:for each="{performances}" as="performance" iteration="iteration">
-        <f:render partial="Performance/ListItemShort" arguments="{performance: '{performance}', settings: settings}"/>
-    </f:for>
+	<f:flashMessages />
+	<f:variable name="performances" value="{f:if(condition: paginator, then: paginator.paginatedItems, else: performances)}" />
+	<f:if condition="{settings.templateLayout} == 2">
+		<f:then>
+			<ul class="tx-t3events-performance-list tx-t3events-short">
+				<f:for each="{performances}" as="performance">
+					<f:render partial="Performance/ListItemShort" arguments="{performance: performance, settings: settings}" />
+				</f:for>
+			</ul>
+		</f:then>
+		<f:else>
+			<div class="tx-t3events-performance-list">
+				<f:for each="{performances}" as="performance">
+					<f:render partial="Performance/ListItem" arguments="{performance: performance, settings: settings, linkPerformanceDetail: 1}" />
+				</f:for>
+			</div>
+		</f:else>
+	</f:if>
+	<f:if condition="{paginator}">
+		<f:render partial="Common/Pagination" arguments="{paginator: paginator, pagination: pagination}" />
+	</f:if>
 </f:section>

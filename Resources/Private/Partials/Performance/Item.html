@@ -1,64 +1,82 @@
 {namespace ts=DWenzel\T3events\ViewHelpers}
-<div class="performanceItem {f:if(condition:'{iteration.total}==1', then: 'open')}">
-	<div class="performance short">
-		<div class="performanceHeader clearfix">
-			<div class="infos location">
-				<div class="inside">
-					<strong><f:translate key="tx_t3events_domain_model_eventlocation" />:</strong>
-					{performance.eventLocation.name}
-				</div>
-			</div>
-			<div class="infos date">
-				<div class="inside">
-					<strong><f:translate key="tx_t3events.date" />, <f:translate key="tx_t3events.time" />:</strong>
-					<f:format.date date="{performance.date}" pattern="EEE, dd.MM.yy" />
-					<ts:format.time value="{performance.begin}" />
-				</div>
-			</div>
-			<f:if condition="{performance.status}">
-				<div title="{performance.status.title}" class="infos ticketSignal">
-					<div class="inside">
-						<strong><f:translate key="tx_t3events.tickets" />:</strong>
-						<span class="{performance.status.cssClass}">{performance.status.title}</span>
-					</div>
-				</div>
-			</f:if>
-		</div>
-	</div>
-	<div class="performance long">
-		<f:comment>Status</f:comment>
+<f:comment>
+	All fields of a performance, used in the event detail view and in the
+	performance detail view. Arguments: performance, settings
+</f:comment>
+<section class="tx-t3events-performance" data-t3events-performance-item="{performance.uid}">
+	<h3>
+		<f:format.date format="d.m.Y">{performance.date}</f:format.date>
+		<f:if condition="{performance.endDate}"> – <f:format.date format="d.m.Y">{performance.endDate}</f:format.date></f:if>
+	</h3>
+	<dl>
+		<dt><f:translate key="tx_t3events_domain_model_performance.date" /></dt>
+		<dd data-t3events-performance-date="{performance.uid}">
+			<f:format.date format="d.m.Y">{performance.date}</f:format.date><f:if condition="{performance.begin}">, <ts:format.time value="{performance.begin}" /></f:if>
+		</dd>
+		<f:if condition="{performance.endDate}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.end_date" /></dt>
+			<dd><f:format.date format="d.m.Y">{performance.endDate}</f:format.date></dd>
+		</f:if>
+		<f:if condition="{performance.admission}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.admission" /></dt>
+			<dd><ts:format.time value="{performance.admission}" /></dd>
+		</f:if>
+		<f:if condition="{performance.begin}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.begin" /></dt>
+			<dd><ts:format.time value="{performance.begin}" /></dd>
+		</f:if>
+		<f:if condition="{performance.end}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.end" /></dt>
+			<dd><ts:format.time value="{performance.end}" /></dd>
+		</f:if>
+		<f:if condition="{performance.eventLocation}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.event_location" /></dt>
+			<dd><f:render partial="EventLocation/Item" arguments="{eventLocation: performance.eventLocation, settings: settings}" /></dd>
+		</f:if>
+		<f:if condition="{performance.status}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.status" /></dt>
+			<dd><span class="status {performance.status.cssClass}" data-t3events-status="{performance.status.cssClass}">{performance.status.title}</span></dd>
+		</f:if>
 		<f:if condition="{performance.statusInfo}">
-			<div class="performance statusInfo id{performance.uid}">
-				<p class="statusInfo">{performance.statusInfo}</p>
-			</div>
+			<dt><f:translate key="tx_t3events_domain_model_performance.status_info" /></dt>
+			<dd>{performance.statusInfo}</dd>
 		</f:if>
+		<f:if condition="{performance.externalProviderLink} || {performance.additionalLink}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.provider_type" /></dt>
+			<dd><f:translate key="tx_t3events_domain_model_performance.provider_type.{performance.providerType}" /></dd>
+		</f:if>
+		<f:if condition="{performance.externalProviderLink}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.external_provider_link" /></dt>
+			<dd>
+				<f:link.typolink parameter="{performance.externalProviderLink}"><f:translate key="tx_t3events.tickets" /></f:link.typolink>
+			</dd>
+		</f:if>
+		<f:if condition="{performance.additionalLink}">
+			<dt><f:translate key="tx_t3events_domain_model_performance.additional_link" /></dt>
+			<dd><f:link.typolink parameter="{performance.additionalLink}" /></dd>
+		</f:if>
+	</dl>
 
-		<f:if condition="{settings.iCalendar.showLinks}">
-			<p class="iCalendar">
-				<f:link.action action="show" controller="Performance" pluginName="PerformanceList" extensionName="T3events" arguments="{performance: performance}" format="ical" pageType="1481289579" data="{'t3events-icalendar': 'performance'}"><f:translate key="tx_t3events.iCalendar.performance" extensionName="T3events" /></f:link.action>
-			</p>
-		</f:if>
+	<f:if condition="{performance.images}">
+		<div class="tx-t3events-images">
+			<f:render partial="Common/Images" arguments="{images: performance.images, maxWidth: settings.performance.detail.media.image.maxWidth, maxHeight: settings.performance.detail.media.image.maxHeight}" />
+		</div>
+	</f:if>
 
-		<f:comment>Ticket Classes</f:comment>
-		<f:if condition="{performance.ticketClass}">
-			<f:render partial="TicketClass/List" arguments="{event: event, performance: performance}" />
-		</f:if>
+	<f:if condition="{performance.ticketClass -> f:count()}">
+		<f:render partial="TicketClass/List" arguments="{performance: performance}" />
+	</f:if>
 
-		<f:comment>Seating plan</f:comment>
-		<f:if condition="{performance.plan}">
-			<f:image
-				image="{performance.plan.0}"
-				width="{settings.event.single.plan.image.width}"
-				height="{settings.event.single.plan.image.height}"
-				alt="{f:translate(key: 'tx_t3events_domain_model_performance.plan')}"
-				title="{f:translate(key: 'tx_t3events_domain_model_performance.plan')}"
-				class="performancePlan"
-				/>
-		</f:if>
+	<f:if condition="{performance.plan}">
+		<figure class="tx-t3events-plan">
+			<f:image image="{performance.plan.0}" width="{settings.event.single.plan.image.width}" height="{settings.event.single.plan.image.height}" alt="{f:translate(key: 'tx_t3events_domain_model_performance.plan')}" />
+			<figcaption><f:translate key="tx_t3events_domain_model_performance.plan" /></figcaption>
+		</figure>
+	</f:if>
 
-		<f:comment>Organizer</f:comment>
-		<f:if condition="{event.organizer}">
-			<f:render partial="Organizer/Item" arguments="{organizer: event.organizer}" />
-		</f:if>
-	</div>
-</div>
+	<f:if condition="{settings.iCalendar.showLinks}">
+		<p class="tx-t3events-icalendar">
+			<f:link.action action="show" controller="Performance" pluginName="PerformanceList" extensionName="T3events" arguments="{performance: performance}" format="ical" pageType="1481289579" data="{'t3events-icalendar': 'performance'}"><f:translate key="tx_t3events.iCalendar.performance" extensionName="T3events" /></f:link.action>
+		</p>
+	</f:if>
+</section>

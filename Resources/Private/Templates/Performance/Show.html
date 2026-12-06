@@ -1,13 +1,17 @@
 <f:layout name="Default" />
-This Template is responsible for displaying a single performance
 
+<f:comment>Performance detail view: the event and all fields of the performance.</f:comment>
 <f:section name="main">
-	<div data-t3events-performance-detail="{performance.uid}">
-		<f:render partial="Performance/Properties" arguments="{performance: performance}" />
-		<f:if condition="{settings.iCalendar.showLinks}">
-			<p class="iCalendar">
-				<f:link.action action="show" arguments="{performance: performance}" format="ical" pageType="1481289579" data="{'t3events-icalendar': 'performance'}"><f:translate key="tx_t3events.iCalendar.performance" /></f:link.action>
-			</p>
+	<article class="tx-t3events-performance-detail" data-t3events-performance-detail="{performance.uid}">
+		<h1>
+			<f:link.action action="show" controller="Event" pluginName="EventList" arguments="{event: performance.event}" pageUid="{settings.detailPid}">{performance.event.headline}</f:link.action>
+		</h1>
+		<f:if condition="{performance.event.subtitle}">
+			<p class="tx-t3events-subtitle">{performance.event.subtitle}</p>
 		</f:if>
-	</div>
+		<f:render partial="Performance/Item" arguments="{performance: performance, settings: settings}" />
+	</article>
+	<p>
+		<f:link.action action="list"><f:translate key="tx_t3events.backToList" /></f:link.action>
+	</p>
 </f:section>

@@ -1,9 +1,10 @@
-{namespace ts=DWenzel\T3events\ViewHelpers}
-
 <f:layout name="Default" />
 
-This Template is responsible for creating a list of events.
-
+<f:comment>
+	Event list (plugins "Events" and "Event list"). Paginated if
+	settings.event.list.paginate is set. The debug settings output the
+	settings, the events and the demand.
+</f:comment>
 <f:section name="main">
 	<f:if condition="{settings.debug.settings}">
 		<f:debug title="settings">{settings}</f:debug>
@@ -14,18 +15,18 @@ This Template is responsible for creating a list of events.
 	<f:if condition="{settings.debug.list.demand}">
 		<f:debug title="demand">{demand}</f:debug>
 	</f:if>
-	<f:flashMessages  />
-	<div class="eventList">
+	<f:flashMessages />
+	<div class="tx-t3events-event-list">
 		<f:if condition="{settings.event.list.paginate}">
 			<f:then>
 				<f:for each="{paginator.paginatedItems}" as="event">
-					<f:render partial="Event/ListItem" arguments="{event: event}" />
+					<f:render partial="Event/ListItem" arguments="{event: event, settings: settings}" />
 				</f:for>
 				<f:render partial="Common/Pagination" arguments="{paginator: paginator, pagination: pagination}" />
 			</f:then>
 			<f:else>
 				<f:for each="{events}" as="event">
-					<f:render partial="Event/ListItem" arguments="{event: event}" />
+					<f:render partial="Event/ListItem" arguments="{event: event, settings: settings}" />
 				</f:for>
 			</f:else>
 		</f:if>

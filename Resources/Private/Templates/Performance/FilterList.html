@@ -1,7 +1,7 @@
 <f:layout name="Default"/>
 
 <f:section name="main">
-    <div class="performance-list" data-t3events-filter-list="1">
+    <div class="tx-t3events-performance-list" data-t3events-filter-list="1">
         <f:render partial="Common/FilterForm" arguments="{pluginNamespace: pluginNamespace, filterOptions: filterOptions, overwriteDemand: overwriteDemand, data: data, sortOptions: sortOptions}"/>
         <f:if condition="{paginator.paginatedItems -> f:count()}">
             <f:then>

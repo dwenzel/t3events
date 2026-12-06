@@ -350,7 +350,7 @@
             <target>Veranstaltung</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_event.event_type" approved="yes" xml:space="preserve">
-            <source>eventType</source>
+            <source>Event type</source>
             <target>Veranstaltungstyp</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_event.files" approved="yes" xml:space="preserve">
@@ -358,19 +358,19 @@
             <target>Dateien</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_event.genre" approved="yes" xml:space="preserve">
-            <source>genre</source>
+            <source>Genre</source>
             <target>Genre</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_event.organizer" approved="yes" xml:space="preserve">
-            <source>organizer</source>
-            <target>organizer</target>
+            <source>Organizer</source>
+            <target>Veranstalter</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_event.performance" approved="yes" xml:space="preserve">
             <source>performance</source>
             <target>Vorstellung</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_event.performances" approved="yes" xml:space="preserve">
-            <source>performances</source>
+            <source>Performances</source>
             <target>Vorstellungen</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_event.related" approved="yes" xml:space="preserve">
@@ -450,23 +450,23 @@
             <target>Vorstellung</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.additional_link" approved="yes" xml:space="preserve">
-            <source>additionalLink</source>
-            <target>additionalLink</target>
+            <source>Additional link</source>
+            <target>Weiterer Link</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.admission" approved="yes" xml:space="preserve">
             <source>Admission</source>
             <target>Einlass</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.begin" approved="yes" xml:space="preserve">
-            <source>begin</source>
+            <source>Begin</source>
             <target>Beginn</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.date" approved="yes" xml:space="preserve">
-            <source>date</source>
+            <source>Date</source>
             <target>Datum</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.end" approved="yes" xml:space="preserve">
-            <source>end</source>
+            <source>End</source>
             <target>Ende</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.event" approved="yes" xml:space="preserve">
@@ -474,12 +474,12 @@
             <target>Veranstaltung</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.event_location" approved="yes" xml:space="preserve">
-            <source>eventLocation</source>
+            <source>Event location</source>
             <target>Veranstaltungsort</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.external_provider_link" approved="yes" xml:space="preserve">
-            <source>externalProviderLink</source>
-            <target>externalProviderLink</target>
+            <source>Ticket provider</source>
+            <target>Ticketanbieter</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.hint.external_provider_link" approved="yes" xml:space="preserve">
             <source>Simply print your tickets now!</source>
@@ -494,24 +494,24 @@
             <target>Keine Bearbeitungsgebühr</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.plan" approved="yes" xml:space="preserve">
-            <source>plan of places and price classes</source>
-            <target>Übersicht der Plätze und Preisklassen</target>
+            <source>Seating plan</source>
+            <target>Saalplan</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.price_notice" approved="yes" xml:space="preserve">
             <source>price notice</source>
             <target>Preishinweis</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.provider_type" approved="yes" xml:space="preserve">
-            <source>providerType</source>
-            <target>providerType</target>
+            <source>Provider type</source>
+            <target>Art des Anbieters</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.status" approved="yes" xml:space="preserve">
-            <source>status</source>
+            <source>Status</source>
             <target>Status</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.status_info" approved="yes" xml:space="preserve">
-            <source>statusInfo</source>
-            <target>statusInfo</target>
+            <source>Status information</source>
+            <target>Statusinformation</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_performance.ticket_class" approved="yes" xml:space="preserve">
             <source>ticketClass</source>
@@ -546,7 +546,7 @@
             <target>spezial</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_ticketclass.title" approved="yes" xml:space="preserve">
-            <source>title</source>
+            <source>Title</source>
             <target>Titel</target>
         </trans-unit>
         <trans-unit id="tx_t3events_domain_model_ticketclass.type.0" approved="yes" xml:space="preserve">
@@ -665,6 +665,58 @@
             <trans-unit id="tx_t3events.filter.submit" approved="yes" xml:space="preserve">
                 <source>Apply</source>
                 <target>Anwenden</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.audience" approved="yes" xml:space="preserve">
+                <source>Audience</source>
+                <target>Zielgruppe</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.venue" approved="yes" xml:space="preserve">
+                <source>Venue</source>
+                <target>Einrichtung</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.categories" approved="yes" xml:space="preserve">
+                <source>Categories</source>
+                <target>Kategorien</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.new_until" approved="yes" xml:space="preserve">
+                <source>New until</source>
+                <target>Neu bis</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.archive_date" approved="yes" xml:space="preserve">
+                <source>Archive date</source>
+                <target>Archivdatum</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.related_schedules" approved="yes" xml:space="preserve">
+                <source>Related performances</source>
+                <target>Zugehörige Termine</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_performance.end_date" approved="yes" xml:space="preserve">
+                <source>End date</source>
+                <target>Enddatum</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_performance.provider_type.0" approved="yes" xml:space="preserve">
+                <source>internal</source>
+                <target>intern</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_performance.provider_type.1" approved="yes" xml:space="preserve">
+                <source>external</source>
+                <target>extern</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_eventlocation.coordinates" approved="yes" xml:space="preserve">
+                <source>Coordinates</source>
+                <target>Koordinaten</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_event.keywords" approved="yes" xml:space="preserve">
+                <source>Keywords</source>
+                <target>Schlagworte</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_ticketclass.color" approved="yes" xml:space="preserve">
+                <source>Color</source>
+                <target>Farbe</target>
+            </trans-unit>
+            <trans-unit id="tx_t3events_domain_model_ticketclass.type" approved="yes" xml:space="preserve">
+                <source>Type</source>
+                <target>Art</target>
             </trans-unit>
         </body>
     </file>

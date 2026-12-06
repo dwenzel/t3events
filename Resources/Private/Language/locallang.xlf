@@ -266,28 +266,28 @@
 			<source>description</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.event_type" xml:space="preserve">
-			<source>eventType</source>
+			<source>Event type</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.files" xml:space="preserve">
 			<source>Files</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.genre" xml:space="preserve">
-			<source>genre</source>
+			<source>Genre</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.headline" xml:space="preserve">
 			<source>Title</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.keywords" xml:space="preserve">
-			<source>keywords</source>
+			<source>Keywords</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.organizer" xml:space="preserve">
-			<source>organizer</source>
+			<source>Organizer</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.performance" xml:space="preserve">
 			<source>performance</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.performances" xml:space="preserve">
-			<source>performances</source>
+			<source>Performances</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_event.related" xml:space="preserve">
 			<source>Related events</source>
@@ -347,28 +347,28 @@
 			<source>Performance</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.additional_link" xml:space="preserve">
-			<source>additionalLink</source>
+			<source>Additional link</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.admission" xml:space="preserve">
 			<source>Admission</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.begin" xml:space="preserve">
-			<source>begin</source>
+			<source>Begin</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.date" xml:space="preserve">
-			<source>date</source>
+			<source>Date</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.end" xml:space="preserve">
-			<source>end</source>
+			<source>End</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.event" xml:space="preserve">
 			<source>event</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.event_location" xml:space="preserve">
-			<source>eventLocation</source>
+			<source>Event location</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.external_provider_link" xml:space="preserve">
-			<source>externalProviderLink</source>
+			<source>Ticket provider</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.hint.external_provider_link" xml:space="preserve">
 			<source>Simply print your tickets now!</source>
@@ -380,19 +380,19 @@
 			<source>no handling fee</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.plan" xml:space="preserve">
-			<source>plan of places and price classes</source>
+			<source>Seating plan</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.price_notice" xml:space="preserve">
 			<source>price notice</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.provider_type" xml:space="preserve">
-			<source>providerType</source>
+			<source>Provider type</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.status" xml:space="preserve">
-			<source>status</source>
+			<source>Status</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.status_info" xml:space="preserve">
-			<source>statusInfo</source>
+			<source>Status information</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_performance.ticket_class" xml:space="preserve">
 			<source>ticketClass</source>
@@ -464,7 +464,7 @@
 			<source>TicketClass</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_ticketclass.color" xml:space="preserve">
-			<source>color</source>
+			<source>Color</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_ticketclass.normal" xml:space="preserve">
 			<source>regular</source>
@@ -479,10 +479,10 @@
 			<source>special</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_ticketclass.title" xml:space="preserve">
-			<source>title</source>
+			<source>Title</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_ticketclass.type" xml:space="preserve">
-			<source>type</source>
+			<source>Type</source>
 		</trans-unit>
 		<trans-unit id="tx_t3events_domain_model_ticketclass.type.0" xml:space="preserve">
 			<source>regular</source>
@@ -574,6 +574,36 @@
 		</trans-unit>
 		<trans-unit id="tx_t3events.filter.submit" xml:space="preserve">
 			<source>Apply</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_event.audience" xml:space="preserve">
+			<source>Audience</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_event.venue" xml:space="preserve">
+			<source>Venue</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_event.categories" xml:space="preserve">
+			<source>Categories</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_event.new_until" xml:space="preserve">
+			<source>New until</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_event.archive_date" xml:space="preserve">
+			<source>Archive date</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_event.related_schedules" xml:space="preserve">
+			<source>Related performances</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_performance.end_date" xml:space="preserve">
+			<source>End date</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_performance.provider_type.0" xml:space="preserve">
+			<source>internal</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_performance.provider_type.1" xml:space="preserve">
+			<source>external</source>
+		</trans-unit>
+		<trans-unit id="tx_t3events_domain_model_eventlocation.coordinates" xml:space="preserve">
+			<source>Coordinates</source>
 		</trans-unit>
 	</body>
 	</file>
