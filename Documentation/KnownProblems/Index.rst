@@ -26,6 +26,12 @@ Known problems of 4.0 and their issues on GitHub:
             effect.
         -   Fixed in the next 4.0.x release, see
             `#154 <https://github.com/dwenzel/t3events/issues/154>`__
+    *   -   Backend modules: selection of the filter lost on the next
+            request; no page browser and no CSV download; *New Event* in
+            the doc header creates the event at the root level (page 0)
+            when no page is selected.
+        -   Fixed in the next 4.0.x release, see
+            `#154 <https://github.com/dwenzel/t3events/issues/154>`__
     *   -   Plugin settings without or with unexpected effect: sorting by
             title and statuses in event lists, conjunction, period
             *specific*, empty plugin options, default limit, pagination of

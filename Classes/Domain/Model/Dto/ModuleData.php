@@ -53,4 +53,27 @@ class ModuleData
     {
         return $this->overwriteDemand;
     }
+
+    /**
+     * Only the filter (overwriteDemand) is stored in the module data of the
+     * backend user. The demand is built from it on every request; as object
+     * it could not be restored (ModuleDataStorageService only allows this class).
+     *
+     * @return array{overwriteDemand: array<string, mixed>|null}
+     */
+    public function __serialize(): array
+    {
+        return ['overwriteDemand' => $this->overwriteDemand];
+    }
+
+    /**
+     * Also reads module data stored before, which contained the demand
+     *
+     * @param array<string, mixed> $data
+     */
+    public function __unserialize(array $data): void
+    {
+        $overwriteDemand = $data['overwriteDemand'] ?? $data["\0*\0overwriteDemand"] ?? null;
+        $this->overwriteDemand = is_array($overwriteDemand) ? $overwriteDemand : null;
+    }
 }

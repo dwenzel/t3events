@@ -290,7 +290,7 @@ class EventControllerTest extends UnitTestCase
             ]
         ];
 
-        $this->configurationManager->expects($this->once())
+        $this->configurationManager->expects($this->atLeastOnce())
             ->method('getConfiguration')
             ->with(ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK)
             ->willReturn($configuration);

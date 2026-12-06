@@ -32,7 +32,7 @@
                             <th class="col-control"></th>
                         </tr>
                         </thead>
-                        <f:for each="{events}" as="event">
+                        <f:for each="{f:if(condition: paginator, then: paginator.paginatedItems, else: events)}" as="event">
                             <tr class="db_list_normal">
                                 <td nowrap="nowrap">{event.uid}</td>
                                 <td nowrap="nowrap">
@@ -76,6 +76,7 @@
                         </f:for>
                     </table>
                 </div>
+                <f:render partial="Backend/Pagination" arguments="{paginator: paginator, pagination: pagination}"/>
         </f:then>
     </f:if>
 </f:section>

@@ -20,6 +20,8 @@ module.tx_t3events {
     settings {
         event {
             list {
+                # Records per page, 0: no page browser
+                itemsPerPage = 25
                 filter {
                     genre = all
                     audience = all
@@ -35,6 +37,8 @@ module.tx_t3events {
         }
         schedule {
             list {
+                # Records per page, 0: no page browser
+                itemsPerPage = 25
                 filter {
                     periods = futureOnly,pastOnly,all
                 }

@@ -718,6 +718,66 @@
                 <source>Type</source>
                 <target>Art</target>
             </trans-unit>
+            <trans-unit id="button.downloadCsv" xml:space="preserve">
+                <source>CSV download</source>
+                <target>CSV-Download</target>
+            </trans-unit>
+            <trans-unit id="label.begin" xml:space="preserve">
+                <source>Begin</source>
+                <target>Beginn</target>
+            </trans-unit>
+            <trans-unit id="label.dates" xml:space="preserve">
+                <source>Dates</source>
+                <target>Termine</target>
+            </trans-unit>
+            <trans-unit id="label.event" xml:space="preserve">
+                <source>Event</source>
+                <target>Veranstaltung</target>
+            </trans-unit>
+            <trans-unit id="label.eventLocation" xml:space="preserve">
+                <source>Location</source>
+                <target>Veranstaltungsort</target>
+            </trans-unit>
+            <trans-unit id="label.genres" xml:space="preserve">
+                <source>Genres</source>
+                <target>Genres</target>
+            </trans-unit>
+            <trans-unit id="label.status" xml:space="preserve">
+                <source>Status</source>
+                <target>Status</target>
+            </trans-unit>
+            <trans-unit id="label.subtitle" xml:space="preserve">
+                <source>Subtitle</source>
+                <target>Untertitel</target>
+            </trans-unit>
+            <trans-unit id="pagination.first" xml:space="preserve">
+                <source>first page</source>
+                <target>erste Seite</target>
+            </trans-unit>
+            <trans-unit id="pagination.label" xml:space="preserve">
+                <source>Page browser</source>
+                <target>Seitennavigation</target>
+            </trans-unit>
+            <trans-unit id="pagination.last" xml:space="preserve">
+                <source>last page</source>
+                <target>letzte Seite</target>
+            </trans-unit>
+            <trans-unit id="pagination.next" xml:space="preserve">
+                <source>next page</source>
+                <target>nächste Seite</target>
+            </trans-unit>
+            <trans-unit id="pagination.page" xml:space="preserve">
+                <source>Page %1$s of %2$s</source>
+                <target>Seite %1$s von %2$s</target>
+            </trans-unit>
+            <trans-unit id="pagination.previous" xml:space="preserve">
+                <source>previous page</source>
+                <target>vorherige Seite</target>
+            </trans-unit>
+            <trans-unit id="pagination.records" xml:space="preserve">
+                <source>Records %1$s to %2$s</source>
+                <target>Datensätze %1$s bis %2$s</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -43,11 +43,14 @@ use DWenzel\T3events\Controller\SignalTrait;
 use DWenzel\T3events\Controller\TranslateTrait;
 use DWenzel\T3events\Controller\VenueRepositoryTrait;
 use DWenzel\T3events\Domain\Model\Dto\ButtonDemand;
+use DWenzel\T3events\Domain\Model\Dto\DemandInterface;
+use DWenzel\T3events\Domain\Model\Event;
 use DWenzel\T3events\Domain\Model\Dto\SearchFactory;
 use DWenzel\T3events\Service\ModuleDataStorageService;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use DWenzel\T3events\Utility\SettingsUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
+use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 
 /**
  * Class EventController
@@ -61,7 +64,7 @@ class EventController extends AbstractBackendController implements FilterableCon
         FilterableControllerTrait, FormTrait, GenreRepositoryTrait,
         ModuleDataTrait, NotificationRepositoryTrait, NotificationServiceTrait,
         PersistenceManagerTrait, SearchTrait, SettingsUtilityTrait, SignalTrait,
-        TranslateTrait, VenueRepositoryTrait;
+        ModuleListTrait, TranslateTrait, VenueRepositoryTrait;
 
     const LIST_ACTION = 'listAction';
     const EXTENSION_KEY = 't3events';
@@ -87,19 +90,7 @@ class EventController extends AbstractBackendController implements FilterableCon
 
     public function initializeNewAction(): void
     {
-
-        $configuration = $this->configurationManager->getConfiguration(
-            ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK
-        );
-        $persistence = $configuration[SI::PERSISTENCE] ?? [];
-        if (is_array($persistence) && !empty($persistence[SI::STORAGE_PID])) {
-            $this->pageUid = (int)$persistence[SI::STORAGE_PID];
-        }
-        $configSettings = $configuration[SI::SETTINGS] ?? [];
-        $settingsPersistence = is_array($configSettings) ? ($configSettings[SI::PERSISTENCE] ?? []) : [];
-        if (is_array($settingsPersistence) && !empty($settingsPersistence[SI::STORAGE_PID])) {
-            $this->pageUid = (int)$settingsPersistence[SI::STORAGE_PID];
-        }
+        $this->pageUid = $this->getNewRecordPid();
     }
 
     /**
@@ -107,36 +98,24 @@ class EventController extends AbstractBackendController implements FilterableCon
      *
      * @param array<string, mixed>|null $overwriteDemand
      */
-    public function listAction(?array $overwriteDemand = null): ResponseInterface
+    public function listAction(?array $overwriteDemand = null, int $currentPage = 1): ResponseInterface
     {
-        $demand = $this->eventDemandFactory->createFromSettings($this->settings);
+        $overwriteDemand = $this->resolveModuleOverwriteDemand($overwriteDemand);
+        $demand = $this->createListDemand($overwriteDemand);
+        $events = $this->findListRecords($demand);
 
-        if ($overwriteDemand === null) {
-            $overwriteDemand = $this->moduleData->getOverwriteDemand();
-        } else {
-            $this->moduleData->setOverwriteDemand($overwriteDemand);
-        }
-
-        $this->overwriteDemandObject($demand, $overwriteDemand);
-        $this->moduleData->setDemand($demand);
-
-        // The query is restricted to the storage pages by the Extbase query settings
         if ($this->getStoragePages() === '') {
-            $events = [];
             $this->addFlashMessage(
                 $this->translate('message.selectPage.text'),
                 $this->translate('message.selectPage.title'),
                 ContextualFeedbackSeverity::INFO
             );
-        } else {
-            $events = $this->eventRepository->findDemanded($demand);
-            if ($events->count() === 0) {
-                $this->addFlashMessage(
-                    $this->translate('message.noEventFound.text'),
-                    $this->translate('message.noEventFound.title'),
-                    ContextualFeedbackSeverity::WARNING
-                );
-            }
+        } elseif (count($events) === 0) {
+            $this->addFlashMessage(
+                $this->translate('message.noEventFound.text'),
+                $this->translate('message.noEventFound.title'),
+                ContextualFeedbackSeverity::WARNING
+            );
         }
         $configuration = $this->configurationManager->getConfiguration(
             ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK
@@ -150,10 +129,118 @@ class EventController extends AbstractBackendController implements FilterableCon
             SI::STORAGE_PID => is_array($persistenceConfig) ? ($persistenceConfig[SI::STORAGE_PID] ?? null) : null,
             SI::SETTINGS => $this->settings,
             SI::MODULE => SI::ROUTE_EVENT_MODULE
-        ];
+        ] + $this->getPaginationVariables($events, $this->settings, $currentPage);
 
         $this->emitSignal(self::class, self::LIST_ACTION, $templateVariables);
         return $this->renderWithModuleTemplate($templateVariables);
+    }
+
+    /**
+     * CSV file of all events of the list with the current filter
+     */
+    public function downloadAction(): ResponseInterface
+    {
+        $demand = $this->createListDemand($this->resolveModuleOverwriteDemand(null));
+        $rows = [];
+        foreach ($this->findListRecords($demand) as $event) {
+            if (!$event instanceof Event) {
+                continue;
+            }
+            $dates = [];
+            foreach ($event->getPerformances() as $performance) {
+                $dates[] = $performance->getDate()?->format('Y-m-d');
+            }
+            $rows[] = [
+                $event->getUid(),
+                $event->getHeadline(),
+                $event->getSubtitle(),
+                $event->getEventType()?->getTitle(),
+                implode(', ', array_map(static fn($genre): string => (string)$genre->getTitle(), $event->getGenre()->toArray())),
+                implode(', ', array_map(static fn($audience): string => (string)$audience->getTitle(), $event->getAudience()->toArray())),
+                implode(', ', array_filter($dates)),
+            ];
+        }
+
+        return $this->createCsvResponse(
+            'events_' . date('Y-m-d_H-i') . '.csv',
+            [
+                'uid',
+                $this->translate('label.title'),
+                $this->translate('label.subtitle'),
+                $this->translate('label.eventType'),
+                $this->translate('label.genres'),
+                $this->translate('label.audience'),
+                $this->translate('label.dates'),
+            ],
+            $rows
+        );
+    }
+
+    /**
+     * The filter of the request, otherwise the one stored in the module data
+     *
+     * @param array<string, mixed>|null $overwriteDemand
+     * @return array<string, mixed>
+     */
+    protected function resolveModuleOverwriteDemand(?array $overwriteDemand): array
+    {
+        if ($overwriteDemand === null) {
+            return $this->moduleData->getOverwriteDemand() ?? [];
+        }
+        $this->moduleData->setOverwriteDemand($overwriteDemand);
+
+        return $overwriteDemand;
+    }
+
+    /**
+     * Demand of the list and the CSV download
+     *
+     * @param array<string, mixed> $overwriteDemand
+     */
+    protected function createListDemand(array $overwriteDemand): DemandInterface
+    {
+        $demand = $this->eventDemandFactory->createFromSettings($this->settings);
+        $this->overwriteDemandObject($demand, $overwriteDemand);
+        $this->moduleData->setDemand($demand);
+
+        return $demand;
+    }
+
+    /**
+     * Events of the list and the CSV download
+     *
+     * @return QueryResultInterface<int, \TYPO3\CMS\Extbase\DomainObject\DomainObjectInterface>|array<never>
+     */
+    protected function findListRecords(DemandInterface $demand): QueryResultInterface|array
+    {
+        // The query is restricted to the storage pages by the Extbase query settings
+        if ($this->getStoragePages() === '') {
+            return [];
+        }
+
+        return $this->eventRepository->findDemanded($demand);
+    }
+
+    /**
+     * Page for new events: the storage page from the module settings
+     * (settings.persistence.storagePid), otherwise the first page of the list
+     * (persistence.storagePid or the page selected in the page tree)
+     */
+    protected function getNewRecordPid(): int
+    {
+        $configuration = $this->configurationManager->getConfiguration(
+            ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK
+        );
+        $configSettings = $configuration[SI::SETTINGS] ?? [];
+        $settingsPersistence = is_array($configSettings) ? ($configSettings[SI::PERSISTENCE] ?? []) : [];
+        if (is_array($settingsPersistence) && is_scalar($settingsPersistence[SI::STORAGE_PID] ?? null)) {
+            $pid = $this->getFirstPage((string)$settingsPersistence[SI::STORAGE_PID]);
+            if ($pid > 0) {
+                return $pid;
+            }
+        }
+
+        return $this->getFirstPage($this->getStoragePages());
     }
 
     /**
@@ -164,17 +251,32 @@ class EventController extends AbstractBackendController implements FilterableCon
         $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
 
         // Add "New Event" button to doc header
-        $returnUrl = (string)$this->backendUriBuilder->buildUriFromRoute(SI::ROUTE_EVENT_MODULE);
-        $newUrl = (string)$this->backendUriBuilder->buildUriFromRoute(SI::ROUTE_EDIT_RECORD_MODULE, [
-            SI::EDIT => [SI::TABLE_EVENTS => [$this->pageUid => 'new']],
-            SI::RETURN_URL => $returnUrl,
-        ]);
+        $returnUrl = (string)$this->backendUriBuilder->buildUriFromRoute(
+            SI::ROUTE_EVENT_MODULE,
+            $this->pageUid > 0 ? ['id' => $this->pageUid] : []
+        );
         $buttonBar = $moduleTemplate->getDocHeaderComponent()->getButtonBar();
-        $newButton = $buttonBar->makeLinkButton()
-            ->setHref($newUrl)
-            ->setTitle($this->translate('button.newAction.event'))
-            ->setIcon($this->iconFactory->getIcon('ext-t3events-event', IconSize::SMALL, 'overlay-new'));
-        $buttonBar->addButton($newButton, ButtonBar::BUTTON_POSITION_LEFT, 1);
+        $newRecordPid = $this->getNewRecordPid();
+        if ($newRecordPid > 0) {
+            $newUrl = (string)$this->backendUriBuilder->buildUriFromRoute(SI::ROUTE_EDIT_RECORD_MODULE, [
+                SI::EDIT => [SI::TABLE_EVENTS => [$newRecordPid => 'new']],
+                SI::RETURN_URL => $returnUrl,
+            ]);
+            $newButton = $buttonBar->makeLinkButton()
+                ->setHref($newUrl)
+                ->setTitle($this->translate('button.newAction.event'))
+                ->setShowLabelText(true)
+                ->setIcon($this->iconFactory->getIcon('ext-t3events-event', IconSize::SMALL, 'overlay-new'));
+            $buttonBar->addButton($newButton, ButtonBar::BUTTON_POSITION_LEFT, 1);
+        }
+        if (!empty($templateVariables[SI::EVENTS])) {
+            $downloadButton = $buttonBar->makeLinkButton()
+                ->setHref((string)$this->uriBuilder->reset()->uriFor('download'))
+                ->setTitle($this->translate('button.downloadCsv'))
+                ->setShowLabelText(true)
+                ->setIcon($this->iconFactory->getIcon('actions-download', IconSize::SMALL));
+            $buttonBar->addButton($downloadButton, ButtonBar::BUTTON_POSITION_LEFT, 2);
+        }
 
         $this->patchModuleTemplateView($moduleTemplate);
         $moduleTemplate->assignMultiple($templateVariables);
