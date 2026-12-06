@@ -9,7 +9,7 @@ use DWenzel\T3events\InvalidFileTypeException;
 /**
  * Class DownloadTrait
  *
- * @deprecated after 4.0.3, will be removed in 5.0. Not used by t3events; it sends
+ * @deprecated since 4.1, will be removed in 5.0. Not used by t3events; it sends
  *   headers with header() instead of returning a response. The backend modules
  *   use ModuleListTrait::createCsvResponse() for the CSV download.
  */

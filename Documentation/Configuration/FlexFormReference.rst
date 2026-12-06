@@ -109,7 +109,7 @@ Sheet Constraints
         -   ``genres``
         -   both
         -   Genre uids. Empty: no restriction.
-    *   -   Event types (no label in 4.0)
+    *   -   Event types (no label up to 4.0.2)
         -   ``eventTypes``
         -   both
         -   Event type uids. Empty: no restriction.

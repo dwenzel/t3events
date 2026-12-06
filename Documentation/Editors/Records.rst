@@ -119,8 +119,8 @@ lists; lists sort by date.
         -   Where the performance takes place.
     *   -
         -   Admission, Begin, End
-        -   Times of the day. See :ref:`known-problems`: in 4.0 the backend
-            form shows these fields as dates.
+        -   Times of the day. See :ref:`known-problems`: up to 4.0.2 the
+            backend form shows these fields as dates.
     *   -
         -   Status, Status Info
         -   E.g. "sold out". If several performances of an event have a

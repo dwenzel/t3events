@@ -50,7 +50,7 @@ class PerformanceController
         SettingsUtilityTrait, TranslateTrait;
 
     const PERFORMANCE_LIST_ACTION = 'listAction';
-    /** @deprecated since 4.0, the quick menu was removed; will be removed in 5.0 */
+    /** @deprecated since 4.1, the quick menu was removed; will be removed in 5.0 */
     const PERFORMANCE_QUICK_MENU_ACTION = 'quickMenuAction';
     const PERFORMANCE_SHOW_ACTION = 'showAction';
     const SESSION_NAME_SPACE = 'performanceController';
