@@ -65,6 +65,10 @@ These fixes after 4.0.3 change what the plugins show:
     (``pageNotFoundHandler``) instead of a 301 redirect to the list page.
 *   **Default limit** without *Items count (max)*: 1000 instead of 100.
     Paginated lists are not limited.
+*   **Paginated lists with *Items count (max)*** show at most this number
+    of items. Before, the page browser counted only up to this number but
+    showed full pages, so the last page could show more items. Without
+    *Items count (max)* the page browser counted at most 1000 items.
 *   **Period *specific*** by days, months or years: the range starts at
     *Start* and lasts *Duration*; the end is not included (7 days are 7 days).
 *   **Hide plugin content if empty result** renders nothing for an empty

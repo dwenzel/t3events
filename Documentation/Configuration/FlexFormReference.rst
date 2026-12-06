@@ -32,8 +32,8 @@ Sheet Settings
     *   -   Items count (max)
         -   ``maxItems``
         -   both
-        -   Maximum number of records. Empty: 1000. Not applied to paginated
-            lists.
+        -   Maximum number of records, also of paginated lists. Empty: 1000,
+            paginated lists are not limited.
     *   -   Plugin Namespace
         -   ``view.pluginNamespace``
         -   both

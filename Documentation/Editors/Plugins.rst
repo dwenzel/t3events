@@ -66,8 +66,8 @@ Settings
     performance lists in 4.0.
 
 *Items count (max)*
-    Maximum number of items. Empty means 1000. Paginated lists show all
-    items, page by page.
+    Maximum number of items, also of paginated lists. Empty means 1000;
+    paginated lists then show all items, page by page.
 
 *Plugin Namespace*
     Leave empty. Changing it breaks the links and the readable URLs.

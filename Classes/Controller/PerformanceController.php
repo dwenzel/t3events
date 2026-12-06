@@ -17,7 +17,6 @@ namespace DWenzel\T3events\Controller;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
-use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
 use DWenzel\T3events\Domain\Model\Dto\DemandInterface;
 use DWenzel\T3events\Domain\Factory\Dto\PerformanceDemandFactory;
@@ -47,7 +46,7 @@ class PerformanceController
 {
     use
         DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait, FilterListTrait,
-        ICalendarResponseTrait, OverwriteDemandSessionTrait, SearchTrait, SessionTrait,
+        ICalendarResponseTrait, OverwriteDemandSessionTrait, PaginatorTrait, SearchTrait, SessionTrait,
         SettingsUtilityTrait, TranslateTrait;
 
     const PERFORMANCE_LIST_ACTION = 'listAction';
@@ -111,7 +110,7 @@ class PerformanceController
             $currentPage = $this->request->hasArgument('currentPage')
                 ? max(1, (int)$this->request->getArgument('currentPage'))
                 : 1;
-            $paginator = new QueryResultPaginator($performances, $currentPage, $itemsPerPage > 0 ? $itemsPerPage : 10);
+            $paginator = $this->createPaginator($performances, $this->settings, $currentPage, $itemsPerPage > 0 ? $itemsPerPage : 10);
             $this->view->assignMultiple([
                 'paginator' => $paginator,
                 'pagination' => new SimplePagination($paginator),
@@ -142,7 +141,7 @@ class PerformanceController
         $performances = $this->performanceRepository->findDemanded($demand);
 
         $itemsPerPage = (int)($this->settings['performance']['list']['itemsPerPage'] ?? 10);
-        $paginator = new QueryResultPaginator($performances, max(1, $currentPage), $itemsPerPage > 0 ? $itemsPerPage : 10);
+        $paginator = $this->createPaginator($performances, $this->settings, $currentPage, $itemsPerPage > 0 ? $itemsPerPage : 10);
         $this->view->assignMultiple([
             'performances' => $performances,
             'demand' => $demand,
