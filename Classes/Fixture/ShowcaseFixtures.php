@@ -63,26 +63,34 @@ class ShowcaseFixtures
         return [
             'pages' => $this->pages($parentPageUid),
             'sys_template' => $this->templates(),
+            'sys_category' => [
+                'NEWcategoryOutdoor' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Outdoor'],
+            ],
             'tx_t3events_domain_model_eventtype' => [
-                'NEWtypeConcert' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Concert'],
+                'NEWtypeConcert' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Concert', 'link' => 'https://example.org/concerts'],
                 'NEWtypeWorkshop' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Workshop'],
                 'NEWtypeFestival' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Festival'],
             ],
             'tx_t3events_domain_model_genre' => [
-                'NEWgenreJazz' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Jazz'],
+                'NEWgenreJazz' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Jazz', 'link' => 'https://example.org/jazz'],
                 'NEWgenreClassical' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Classical'],
                 'NEWgenreTheatre' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Theatre'],
             ],
             'tx_t3events_domain_model_audience' => [
-                'NEWaudienceAdults' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Adults'],
+                'NEWaudienceAdults' => [
+                    'pid' => self::STORAGE_FOLDER,
+                    'title' => 'Adults',
+                    'description' => 'Visitors from 18 years',
+                    'link' => 'https://example.org/adults',
+                ],
                 'NEWaudienceChildren' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Children'],
             ],
             'tx_t3events_domain_model_venue' => [
-                'NEWvenueHall' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Main hall'],
+                'NEWvenueHall' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Main hall', 'link' => 'https://example.org/main-hall'],
                 'NEWvenueStudio' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Studio'],
             ],
             'tx_t3events_domain_model_organizer' => [
-                'NEWorganizer' => ['pid' => self::STORAGE_FOLDER, 'name' => 'Showcase cultural centre'],
+                'NEWorganizer' => ['pid' => self::STORAGE_FOLDER, 'name' => 'Showcase cultural centre', 'link' => 'https://example.org'],
             ],
             'tx_t3events_domain_model_performancestatus' => [
                 'NEWstatusSoldOut' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Sold out', 'css_class' => 'sold-out', 'priority' => 10],
@@ -95,10 +103,16 @@ class ShowcaseFixtures
                     'address' => 'Example street 1',
                     'zip' => '12345',
                     'place' => 'Example town',
+                    'country' => 'Germany',
+                    'details' => 'Entrance on the courtyard side, step-free access.',
+                    'www' => 'https://example.org/cultural-centre',
+                    'latitude' => '50.1109',
+                    'longitude' => '8.6821',
                 ],
             ],
-            'tx_t3events_domain_model_event' => $this->events(),
+            'tx_t3events_domain_model_event' => $this->events($today),
             'tx_t3events_domain_model_performance' => $this->performances($today),
+            'tx_t3events_domain_model_ticketclass' => $this->ticketClasses(),
             'tx_t3events_domain_model_notification' => $this->notifications($today),
             'tt_content' => $this->contentElements(),
         ];
@@ -171,6 +185,7 @@ class ShowcaseFixtures
                     page >
                     page = PAGE
                     page {
+                        includeCSS.t3eventsBasic = EXT:t3events/Resources/Public/Css/t3eventsBasic.css
                         10 = HMENU
                         10 {
                             special = directory
@@ -194,7 +209,7 @@ class ShowcaseFixtures
     /**
      * @return array<string, array<string, mixed>>
      */
-    protected function events(): array
+    protected function events(\DateTimeImmutable $today): array
     {
         $event = static fn(array $values): array => $values + [
             'pid' => self::STORAGE_FOLDER,
@@ -212,6 +227,9 @@ class ShowcaseFixtures
                 'genre' => 'NEWgenreJazz',
                 'venue' => 'NEWvenueHall',
                 'audience' => 'NEWaudienceAdults',
+                'keywords' => 'jazz, evening, concert',
+                'related' => 'NEWeventFestival',
+                'related_schedules' => 'NEWperfWorkshop1',
                 'performances' => 'NEWperfJazz',
             ]),
             'NEWeventWorkshop' => $event([
@@ -233,6 +251,9 @@ class ShowcaseFixtures
                 'genre' => 'NEWgenreJazz,NEWgenreClassical',
                 'venue' => 'NEWvenueHall',
                 'audience' => 'NEWaudienceAdults,NEWaudienceChildren',
+                'categories' => 'NEWcategoryOutdoor',
+                'new_until' => $today->modify('+7 days')->getTimestamp(),
+                'archive_date' => $today->modify('+30 days')->getTimestamp(),
                 'performances' => 'NEWperfFestival',
             ]),
             'NEWeventMatinee' => $event([
@@ -295,8 +316,18 @@ class ShowcaseFixtures
         ];
 
         return [
-            'NEWperfJazz' => $performance('+14 days', self::time(19, 30), self::time(22, 0)),
-            'NEWperfWorkshop1' => $performance('+7 days', self::time(10, 0), self::time(16, 0)),
+            'NEWperfJazz' => $performance('+14 days', self::time(19, 30), self::time(22, 0), [
+                'status_info' => 'Few tickets left at the box office.',
+                'price_notice' => 'Reduced prices for students and pensioners.',
+                'provider_type' => 1,
+                'external_provider_link' => 'https://tickets.example.org/jazz-evening',
+                'additional_link' => 'https://example.org/jazz-evening-programme',
+                'ticket_class' => 'NEWticketJazzNormal,NEWticketJazzReduced',
+            ]),
+            'NEWperfWorkshop1' => $performance('+7 days', self::time(10, 0), self::time(16, 0), [
+                'no_handling_fee' => 1,
+                'ticket_class' => 'NEWticketWorkshop',
+            ]),
             'NEWperfWorkshop2' => $performance('+14 days', self::time(10, 0), self::time(16, 0)),
             'NEWperfWorkshop3' => $performance('+21 days', self::time(10, 0), self::time(16, 0), [
                 'status' => 'NEWstatusSoldOut',
@@ -312,6 +343,20 @@ class ShowcaseFixtures
                 'status' => 'NEWstatusCancelled',
             ]),
             'NEWperfHidden' => $performance('+3 days', self::time(18, 0), self::time(20, 0)),
+        ];
+    }
+
+    /**
+     * Ticket classes of the performances; type 0 normal, 1 reduced, 2 special.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    protected function ticketClasses(): array
+    {
+        return [
+            'NEWticketJazzNormal' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Stalls', 'color' => '#1f77b4', 'price' => '25.00', 'type' => 0],
+            'NEWticketJazzReduced' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Stalls', 'color' => '#1f77b4', 'price' => '15.00', 'type' => 1],
+            'NEWticketWorkshop' => ['pid' => self::STORAGE_FOLDER, 'title' => 'Participation', 'color' => '#2ca02c', 'price' => '80.00', 'type' => 2],
         ];
     }
 
@@ -367,6 +412,14 @@ class ShowcaseFixtures
     protected function contentElements(): array
     {
         return [
+            'NEWcontentJazz' => [
+                'pid' => self::STORAGE_FOLDER,
+                'CType' => 'text',
+                'header' => 'Programme',
+                'bodytext' => '<p>A content element of the event "Jazz evening", shown in its detail view.</p>',
+                // inline child of the event (field content_elements); tt_content is written in the second pass
+                'tx_t3events_event' => 'NEWeventJazz',
+            ],
             'NEWcontentUpcoming' => $this->plugin(
                 'NEWupcomingPage',
                 't3events_eventlist',

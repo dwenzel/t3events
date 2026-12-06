@@ -1,0 +1,53 @@
+<f:comment>
+	Classification of an event as a description list: event type, genres,
+	venues, audiences, categories, keywords, organizer and the dates
+	"new until" and "archive date". Arguments: event
+</f:comment>
+<dl class="tx-t3events-classification" data-t3events-classification="{event.uid}">
+	<f:if condition="{event.eventType}">
+		<dt><f:translate key="tx_t3events_domain_model_event.event_type" /></dt>
+		<dd><f:render partial="Common/LinkedTitle" arguments="{title: event.eventType.title, link: event.eventType.link}" /></dd>
+	</f:if>
+	<f:if condition="{event.genre -> f:count()}">
+		<dt><f:translate key="tx_t3events_domain_model_event.genre" /></dt>
+		<f:for each="{event.genre}" as="genre">
+			<dd><f:render partial="Common/LinkedTitle" arguments="{title: genre.title, link: genre.link}" /></dd>
+		</f:for>
+	</f:if>
+	<f:if condition="{event.venue -> f:count()}">
+		<dt><f:translate key="tx_t3events_domain_model_event.venue" /></dt>
+		<f:for each="{event.venue}" as="venue">
+			<dd><f:render partial="Common/LinkedTitle" arguments="{title: venue.title, link: venue.link}" /></dd>
+		</f:for>
+	</f:if>
+	<f:if condition="{event.audience -> f:count()}">
+		<dt><f:translate key="tx_t3events_domain_model_event.audience" /></dt>
+		<f:for each="{event.audience}" as="audience">
+			<dd>
+				<f:render partial="Common/LinkedTitle" arguments="{title: audience.title, link: audience.link}" /><f:if condition="{audience.description}">: {audience.description}</f:if>
+			</dd>
+		</f:for>
+	</f:if>
+	<f:if condition="{event.categories -> f:count()}">
+		<dt><f:translate key="tx_t3events_domain_model_event.categories" /></dt>
+		<f:for each="{event.categories}" as="category">
+			<dd>{category.title}</dd>
+		</f:for>
+	</f:if>
+	<f:if condition="{event.keywords}">
+		<dt><f:translate key="tx_t3events_domain_model_event.keywords" /></dt>
+		<dd>{event.keywords}</dd>
+	</f:if>
+	<f:if condition="{event.organizer}">
+		<dt><f:translate key="tx_t3events_domain_model_event.organizer" /></dt>
+		<dd><f:render partial="Organizer/Item" arguments="{organizer: event.organizer}" /></dd>
+	</f:if>
+	<f:if condition="{event.newUntil}">
+		<dt><f:translate key="tx_t3events_domain_model_event.new_until" /></dt>
+		<dd><f:format.date format="d.m.Y">{event.newUntil}</f:format.date></dd>
+	</f:if>
+	<f:if condition="{event.archiveDate}">
+		<dt><f:translate key="tx_t3events_domain_model_event.archive_date" /></dt>
+		<dd><f:format.date format="d.m.Y">{event.archiveDate}</f:format.date></dd>
+	</f:if>
+</dl>

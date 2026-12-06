@@ -68,8 +68,8 @@ class PluginSettingsTest extends AbstractShowcaseFrontendTestCase
     public static function hideIfEmptyResultDataProvider(): array
     {
         return [
-            'event list' => ['NEWcontentConcerts', 'concerts', 'eventList'],
-            'performance list' => ['NEWcontentPerformances', 'performances', 'performance-list'],
+            'event list' => ['NEWcontentConcerts', 'concerts', 'tx-t3events-event-list'],
+            'performance list' => ['NEWcontentPerformances', 'performances', 'tx-t3events-performance-list'],
         ];
     }
 

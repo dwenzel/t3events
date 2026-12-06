@@ -1,0 +1,22 @@
+<f:comment>
+	Images (file references) with title, alternative text and description.
+	An image with a link in its file reference is linked.
+	Arguments: images, maxWidth, maxHeight
+</f:comment>
+<f:for each="{images}" as="image">
+	<figure class="tx-t3events-image">
+		<f:if condition="{image.originalResource.link}">
+			<f:then>
+				<f:link.typolink parameter="{image.originalResource.link}">
+					<f:image image="{image}" title="{image.originalResource.title}" alt="{image.originalResource.alternative}" maxWidth="{maxWidth}" maxHeight="{maxHeight}" />
+				</f:link.typolink>
+			</f:then>
+			<f:else>
+				<f:image image="{image}" title="{image.originalResource.title}" alt="{image.originalResource.alternative}" maxWidth="{maxWidth}" maxHeight="{maxHeight}" />
+			</f:else>
+		</f:if>
+		<f:if condition="{image.originalResource.description}">
+			<figcaption>{image.originalResource.description}</figcaption>
+		</f:if>
+	</figure>
+</f:for>

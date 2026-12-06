@@ -1,131 +1,80 @@
-<f:if condition="{settings.debug.event}">
-	<f:debug title="event">{event}</f:debug>
-</f:if>
-<f:if condition="{settings.debug.settings}">
-	<f:debug title="settings">{settings}</f:debug>
-</f:if>
-
-<div class="eventSingle clearfix" data-t3events-event-detail="{event.uid}">
-	<f:if condition="{event.images}">
-		<f:then>
-			<div class="eventImg eventLeft fl">
-                <f:for each="{event.images}" as="image">
-                    <f:image image="{image}"
-                        width="{settings.event.single.image.width}"
-                        height="{settings.event.single.image.height}"
-                        alt="{f:if(condition: event.headline, then: event.headline, else: event.title)}"
-                        title="{f:if(condition: event.headline, then: event.headline, else: event.title)} {event.subtitle}"
-                    />
-                </f:for>
-			</div>
-		</f:then>
-		<f:else>
-			<div class="eventImg eventLeft fl">
-				<f:image src="{settings.event.single.dummyImage}"
-					width="{settings.event.single.image.width}"
-					height="{settings.event.single.image.height}"
-					alt="{f:if(condition: event.headline, then: event.headline, else: event.title)}"
-					title="{f:if(condition: event.headline, then: event.headline, else: event.title)} {event.subtitle}" />
-			</div>
-		</f:else>
+<f:comment>
+	Detail view of an event: texts, images, classification, content elements,
+	performances, files, related events and related performances.
+	Arguments: event, settings
+</f:comment>
+<article class="tx-t3events-event-detail" data-t3events-event-detail="{event.uid}">
+	<h1>{event.headline}</h1>
+	<f:if condition="{event.subtitle}">
+		<p class="tx-t3events-subtitle">{event.subtitle}</p>
+	</f:if>
+	<f:if condition="{event.teaser}">
+		<p class="tx-t3events-teaser">{event.teaser}</p>
 	</f:if>
 
-    <f:if condition="{event.images}">
-        <f:for each="{event.images}" as="image">
-            <f:if condition="{image.originalResource.link}">
-                <f:then>
-                    <f:link.typolink parameter="{image.originalResource.link}">
-                        <f:image
-                            image="{image}"
-                            title="{image.title}"
-                            alt="{image.alternative}"
-                            maxHeight="{settings.event.detail.media.image.maxHeight}"
-                            maxWidth="{settings.event.detail.media.image.maxWidth}"
-                        />
-
-                        <f:if condition="{image.originalResource.description}">
-                            <p class="event-single-imgcaption">{image.originalResource.description}</p>
-                        </f:if>
-                    </f:link.typolink>
-                </f:then>
-                <f:else>
-                    <f:image
-                        image="{image}"
-                        title="{image.title}"
-                        alt="{image.alternative}"
-                        maxHeight="{settings.event.detail.media.image.maxHeight}"
-                        maxWidth="{settings.event.detail.media.image.maxWidth}"
-                    />
-
-                    <f:if condition="{image.originalResource.description}">
-                        <p class="event-single-imgcaption">{image.originalResource.description}</p>
-                    </f:if>
-                </f:else>
-            </f:if>
-        </f:for>
-    </f:if>
-</div>
-<div class="eventRight fl">
-	<div class="eventDescription">
-		<f:if condition="{event.headline} || {event.title}"><h2>{f:if(condition: event.headline, then: event.headline, else: event.title)}</h2></f:if>
-
-		<div>
-			<f:if condition="{event.subtitle}"><h3>{event.subtitle}</h3></f:if>
-			<f:format.html>{event.description}</f:format.html>
+	<f:if condition="{event.images}">
+		<div class="tx-t3events-images">
+			<f:render partial="Common/Images" arguments="{images: event.images, maxWidth: settings.event.detail.media.image.maxWidth, maxHeight: settings.event.detail.media.image.maxHeight}" />
 		</div>
-	</div>
-	<div class="eventPerformances">
-		<f:for each="{event.performances}" as="performance" iteration="iteration">
-			<f:render partial="Performance/Item" arguments="{performance: performance, event: event, iteration: iteration, settings: settings}" />
-		</f:for>
-		<f:if condition="{settings.iCalendar.showLinks} && {event.performances}">
-			<p class="iCalendar">
-				<f:link.action action="show" controller="Event" pluginName="EventList" extensionName="T3events" arguments="{event: event}" format="ical" pageType="1481289580" data="{'t3events-icalendar': 'event'}"><f:translate key="tx_t3events.iCalendar.event" extensionName="T3events" /></f:link.action>
-			</p>
-		</f:if>
-	</div>
-    <div class="eventRelations">
-        <f:if condition="{event.files -> f:count()} > 0">
-            <dl class="events-single-files">
-                <dt><f:translate key="tx_t3events_domain_model_event.files" /></dt>
-                <f:for each="{event.files}" as="file">
-                    <dd>
-                        <f:link.typolink parameter="{file.originalResource.publicUrl}" target="_blank">
-                            <f:if condition="{file.title}">
-                                <f:then>
-                                    {file.title}
-                                </f:then>
-                                <f:else>
-                                    <f:if condition="{file.originalResource.title}">
-                                        <f:then>
-                                            {file.originalResource.title}
-                                        </f:then>
-                                        <f:else>
-                                            {file.originalResource.originalFile.name}
-                                        </f:else>
-                                    </f:if>
-                                </f:else>
-                            </f:if>
-                        </f:link.typolink>
-                    </dd>
-                </f:for>
-            </dl>
-        </f:if>
+	</f:if>
 
-        <f:if condition="{event.related -> f:count()} > 0">
-            <dl class="events-single-related">
-                <dt><f:translate key="tx_t3events_domain_model_event.related" /></dt>
-                <f:for each="{event.related}" as="relatedEvent">
-                    <dd>
-                        <f:link.action
-                            action="show"
-                            arguments="{event: relatedEvent}"
-                            pageUid="{settings.detailPid}">
-                            {relatedEvent.headline}
-                        </f:link.action>
-                    </dd>
-                </f:for>
-            </dl>
-        </f:if>
-    </div>
-</div>
+	<f:if condition="{event.description}">
+		<div class="tx-t3events-description"><f:format.html>{event.description}</f:format.html></div>
+	</f:if>
+
+	<f:render partial="Event/Classification" arguments="{event: event}" />
+
+	<f:if condition="{event.contentElements -> f:count()}">
+		<div class="tx-t3events-content-elements">
+			<f:for each="{event.contentElements}" as="contentElement">
+				<f:cObject typoscriptObjectPath="lib.tx_t3events.contentElementRendering">{contentElement.uid}</f:cObject>
+			</f:for>
+		</div>
+	</f:if>
+
+	<f:if condition="{event.performances -> f:count()}">
+		<section class="tx-t3events-performances">
+			<h2><f:translate key="tx_t3events_domain_model_event.performances" /></h2>
+			<f:for each="{event.performances}" as="performance">
+				<f:render partial="Performance/Item" arguments="{performance: performance, settings: settings}" />
+			</f:for>
+			<f:if condition="{settings.iCalendar.showLinks}">
+				<p class="tx-t3events-icalendar">
+					<f:link.action action="show" controller="Event" pluginName="EventList" extensionName="T3events" arguments="{event: event}" format="ical" pageType="1481289580" data="{'t3events-icalendar': 'event'}"><f:translate key="tx_t3events.iCalendar.event" extensionName="T3events" /></f:link.action>
+				</p>
+			</f:if>
+		</section>
+	</f:if>
+
+	<f:if condition="{event.files -> f:count()}">
+		<section class="tx-t3events-files">
+			<h2><f:translate key="tx_t3events_domain_model_event.files" /></h2>
+			<f:render partial="Common/Files" arguments="{files: event.files}" />
+		</section>
+	</f:if>
+
+	<f:if condition="{event.related -> f:count()}">
+		<section class="tx-t3events-related" data-t3events-related="{event.uid}">
+			<h2><f:translate key="tx_t3events_domain_model_event.related" /></h2>
+			<ul>
+				<f:for each="{event.related}" as="relatedEvent">
+					<li><f:link.action action="show" controller="Event" pluginName="EventList" arguments="{event: relatedEvent}" pageUid="{settings.detailPid}">{relatedEvent.headline}</f:link.action></li>
+				</f:for>
+			</ul>
+		</section>
+	</f:if>
+
+	<f:if condition="{event.relatedSchedules -> f:count()}">
+		<section class="tx-t3events-related-schedules">
+			<h2><f:translate key="tx_t3events_domain_model_event.related_schedules" /></h2>
+			<ul>
+				<f:for each="{event.relatedSchedules}" as="schedule">
+					<li>
+						<f:format.date format="d.m.Y">{schedule.date}</f:format.date>:
+						<f:link.action action="show" controller="Event" pluginName="EventList" arguments="{event: schedule.event}" pageUid="{settings.detailPid}">{schedule.event.headline}</f:link.action>
+					</li>
+				</f:for>
+			</ul>
+		</section>
+	</f:if>
+</article>

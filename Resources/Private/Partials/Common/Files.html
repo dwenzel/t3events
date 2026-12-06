@@ -1,0 +1,16 @@
+<f:comment>
+	Download links of files (file references): title of the reference, else
+	title of the file, else the file name. Arguments: files
+</f:comment>
+<ul>
+	<f:for each="{files}" as="file">
+		<li>
+			<a href="{file.originalResource.publicUrl}">
+				<f:if condition="{file.originalResource.title}">
+					<f:then>{file.originalResource.title}</f:then>
+					<f:else>{file.originalResource.name}</f:else>
+				</f:if>
+			</a>
+		</li>
+	</f:for>
+</ul>

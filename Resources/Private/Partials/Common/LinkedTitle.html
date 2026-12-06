@@ -1,0 +1,4 @@
+<f:comment>
+	A title, linked if a link is set (field "link" of event types, genres,
+	venues, audiences and organizers). Arguments: title, link
+</f:comment><f:if condition="{link}"><f:then><f:link.typolink parameter="{link}">{title}</f:link.typolink></f:then><f:else>{title}</f:else></f:if>

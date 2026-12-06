@@ -143,12 +143,10 @@ Other objects
 =============
 
 ``page.includeCSS.t3eventsBasic``
-    Basic CSS ``EXT:t3events/Resources/Public/Css/t3eventsBasic.css``.
-    Assumes the page object is named ``page``. Remove it with
-    ``page.includeCSS.t3eventsBasic >``.
-
-``plugin.tx_t3events._CSS_DEFAULT_STYLE``
-    Some default styles for tables and forms.
+    Minimal CSS for the default templates,
+    ``EXT:t3events/Resources/Public/Css/t3eventsBasic.css``. It only affects
+    elements inside ``.tx-t3events``. Assumes the page object is named
+    ``page``. Remove it with ``page.includeCSS.t3eventsBasic >``.
 
 ``pagePerformanceICS``, ``pageEventICS``
     Page types 1481289579 (performance) and 1481289580 (event) for

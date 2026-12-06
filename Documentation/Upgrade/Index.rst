@@ -112,6 +112,21 @@ These fixes after 4.0.3 change what the plugins show:
     ``TaskRepositoryTrait``, ``Configuration\ExtensionConfiguration`` and
     ``Configuration\Module\*``. With the last two, 5.0 drops the dependency
     on ``dwenzel/t3extension-tools``.
+*   **Frontend templates** are simple examples that render every field with
+    a label. Templates and partials were rewritten: check custom templates
+    that render t3events partials. Removed partials: ``Event/Properties``,
+    ``EventLocation/Properties``, ``Location/Properties``,
+    ``Organizer/Properties``, ``Person/Properties``,
+    ``Performance/Properties``, ``TicketClass/Item``,
+    ``TicketClass/Properties`` and ``Venue/Properties``; the ticket class
+    list no longer contains the order form for wt_cart (``settings.order.*``).
+    New partials: ``Event/Classification``, ``Common/LinkedTitle``,
+    ``Common/Images`` and ``Common/Files``. CSS classes changed (prefix
+    ``tx-t3events-``); the data attributes are kept. ``t3eventsBasic.css``
+    is now a small file that only styles elements inside ``.tx-t3events``,
+    and ``plugin.tx_t3events._CSS_DEFAULT_STYLE`` is removed. Several
+    English labels were placeholders (e.g. "eventType") and are now
+    readable.
 *   **iCalendar downloads** of the detail views work again: the page types
     1481289580 (event) and 1481289579 (performance) render the plugins *Event
     list* and *Performance list* with the format ``ical``. Links need

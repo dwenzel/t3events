@@ -27,10 +27,10 @@ class PerformanceTimesTest extends AbstractShowcaseFrontendTestCase
             'tx_t3events_eventlist',
             ['action' => 'show', 'controller' => 'Event', 'event' => $this->uids[self::EVENT_TABLE]['NEWeventJazz']]
         ));
-        $dateInfo = trim((string)$this->xpath($response)->evaluate('string(//*[contains(@class, "infos date")])'));
+        $dateInfo = trim((string)$this->xpath($response)->evaluate('string(//*[@data-t3events-performance-date])'));
 
         // the performance of the showcase is in 14 days
-        $date = (new \DateTimeImmutable('today +14 days', new \DateTimeZone('Europe/Berlin')))->format('d.m.y');
+        $date = (new \DateTimeImmutable('today +14 days', new \DateTimeZone('Europe/Berlin')))->format('d.m.Y');
         self::assertStringContainsString($date, $dateInfo);
         self::assertStringContainsString('19:30', $dateInfo);
         self::assertStringNotContainsString('20:30', $dateInfo);

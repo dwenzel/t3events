@@ -3,12 +3,12 @@
 <f:layout name="Default" />
 
 <f:section name="main">
-	<div class="eventList" data-t3events-filter-list="1">
+	<div class="tx-t3events-event-list" data-t3events-filter-list="1">
 		<f:render partial="Common/FilterForm" arguments="{pluginNamespace: pluginNamespace, filterOptions: filterOptions, overwriteDemand: overwriteDemand, data: data, sortOptions: sortOptions}" />
 		<f:if condition="{paginator.paginatedItems -> f:count()}">
 			<f:then>
 				<f:for each="{paginator.paginatedItems}" as="event">
-					<f:render partial="Event/ListItem" arguments="{event: event}" />
+					<f:render partial="Event/ListItem" arguments="{event: event, settings: settings}" />
 				</f:for>
 				<f:render partial="Common/Pagination" arguments="{paginator: paginator, pagination: pagination, action: 'filterList', overwriteDemand: overwriteDemand}" />
 			</f:then>
