@@ -14,6 +14,7 @@ namespace DWenzel\T3events\Controller;
  *
  * The TYPO3 project - inspiring people to share!
  */
+use TYPO3\CMS\Core\Pagination\ArrayPaginator;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use Psr\Http\Message\ResponseInterface;
@@ -122,7 +123,11 @@ class EventController extends ActionController
 
         if ($paginate) {
             $itemsPerPage = (int)($this->settings['event']['list']['itemsPerPage'] ?? 5);
-            $paginator = new QueryResultPaginator($events, $currentPage, $itemsPerPage);
+            // With "Items count (max)" the result is already limited; the query
+            // paginator would replace that limit by the items per page.
+            $paginator = empty($this->settings['maxItems'])
+                ? new QueryResultPaginator($events, $currentPage, $itemsPerPage)
+                : new ArrayPaginator($events->toArray(), $currentPage, $itemsPerPage);
             $templateVariables['paginator'] = $paginator;
             $templateVariables['pagination'] = new SimplePagination($paginator);
         }

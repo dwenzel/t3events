@@ -15,6 +15,8 @@ namespace DWenzel\T3events\Tests\Controller;
  * The TYPO3 project - inspiring people to share!
  */
 
+use TYPO3\CMS\Core\Pagination\ArrayPaginator;
+use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use DWenzel\T3events\Controller\EventController;
 use DWenzel\T3events\Domain\Factory\Dto\EventDemandFactory;
 use DWenzel\T3events\Domain\Model\Dto\EventDemand;
@@ -334,6 +336,7 @@ class EventControllerTest extends UnitTestCase
         $query->method('execute')->willReturn($unlimitedResult);
         $limitedResult = $this->getMockBuilder(QueryResultInterface::class)->getMock();
         $limitedResult->method('getQuery')->willReturn($query);
+        $limitedResult->method('toArray')->willReturn([]);
         $this->eventRepository = $this->getMockBuilder(EventRepository::class)
             ->onlyMethods(['findDemanded'])
             ->disableOriginalConstructor()
@@ -344,7 +347,9 @@ class EventControllerTest extends UnitTestCase
 
         $this->view->expects($this->once())
             ->method('assignMultiple')
-            ->with($this->callback(fn(array $variables) => $variables['events'] === $expectedEvents));
+            ->with($this->callback(fn(array $variables) => $variables['events'] === $expectedEvents
+                // with a maximum the limited result is paginated, the query paginator would replace its limit
+                && $variables['paginator'] instanceof ($expectedUnsetLimitCalls > 0 ? QueryResultPaginator::class : ArrayPaginator::class)));
 
         $this->subject->listAction();
     }
