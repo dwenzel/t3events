@@ -78,11 +78,32 @@ class EventDemandFactory extends AbstractDemandFactory implements DemandFactoryI
         /** @var EventDemand $demand */
         $demand = GeneralUtility::makeInstance(EventDemand::class);
 
+        if (isset($settings['order']) && is_string($settings['order'])) {
+            $settings['order'] = $this->mapOrderFields($settings['order']);
+        }
+
         if ($demand instanceof PeriodAwareDemandInterface) {
             $this->setPeriodConstraints($demand, $settings);
         }
         $this->applySettings($demand, $settings);
 
         return $demand;
+    }
+
+    /**
+     * The plugin form is shared with the performance list and offers fields of
+     * the performance (e.g. "event.headline" for the option "Title"). For the
+     * event list these are fields of the event itself.
+     */
+    protected function mapOrderFields(string $order): string
+    {
+        $orderings = GeneralUtility::trimExplode(',', $order, true);
+        foreach ($orderings as &$ordering) {
+            if (str_starts_with($ordering, 'event.')) {
+                $ordering = substr($ordering, strlen('event.'));
+            }
+        }
+
+        return implode(',', $orderings);
     }
 }
