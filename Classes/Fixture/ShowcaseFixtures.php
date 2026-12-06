@@ -99,6 +99,7 @@ class ShowcaseFixtures
             ],
             'tx_t3events_domain_model_event' => $this->events(),
             'tx_t3events_domain_model_performance' => $this->performances($today),
+            'tx_t3events_domain_model_notification' => $this->notifications($today),
             'tt_content' => $this->contentElements(),
         ];
     }
@@ -311,6 +312,52 @@ class ShowcaseFixtures
                 'status' => 'NEWstatusCancelled',
             ]),
             'NEWperfHidden' => $performance('+3 days', self::time(18, 0), self::time(20, 0)),
+        ];
+    }
+
+    /**
+     * Sent notifications as extensions based on t3events store them: one in
+     * HTML (with formatting and a script, which the backend must not run) and
+     * one in plain text.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    protected function notifications(\DateTimeImmutable $today): array
+    {
+        $notification = static fn(array $values): array => $values + [
+            'pid' => self::STORAGE_FOLDER,
+            'recipient' => 'visitor@example.org',
+            'sender' => 'events@example.org',
+            'sender_email' => 'events@example.org',
+            'sender_name' => 'Showcase cultural centre',
+            'sent_at' => $today->modify('-1 day')->getTimestamp(),
+        ];
+
+        return [
+            'NEWnotificationHtml' => $notification([
+                'subject' => 'Booking confirmation (HTML)',
+                'format' => 'html',
+                'bodytext' => implode(LF, [
+                    '<h1 style="color: #b00;">Booking confirmed</h1>',
+                    '<p>Dear visitor,</p>',
+                    '<p>thank you for your <strong>booking</strong> for <em>Jazz evening</em>.</p>',
+                    '<ul><li>2 tickets</li><li>Total: 48.00 EUR</li></ul>',
+                    '<p><a href="https://example.org">Your booking</a></p>',
+                    '<script>document.body.textContent = "The script was run.";</script>',
+                ]),
+            ]),
+            'NEWnotificationPlain' => $notification([
+                'subject' => 'Booking confirmation (plain text)',
+                'format' => 'plain',
+                'bodytext' => implode(LF, [
+                    'Dear visitor,',
+                    '',
+                    'thank you for your booking for Jazz evening.',
+                    '',
+                    '- 2 tickets',
+                    '- Total: 48.00 EUR',
+                ]),
+            ]),
         ];
     }
 

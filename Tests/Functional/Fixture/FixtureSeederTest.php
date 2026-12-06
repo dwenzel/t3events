@@ -51,6 +51,7 @@ class FixtureSeederTest extends FunctionalTestCase
             'locations' => ['tx_t3events_domain_model_eventlocation', 1],
             'events' => ['tx_t3events_domain_model_event', 7],
             'performances' => ['tx_t3events_domain_model_performance', 9],
+            'notifications' => ['tx_t3events_domain_model_notification', 2],
             'content elements' => ['tt_content', 7],
             'event genre relations' => ['tx_t3events_event_genre_mm', 6],
             'event venue relations' => ['tx_t3events_event_venue_mm', 7],
@@ -180,6 +181,26 @@ class FixtureSeederTest extends FunctionalTestCase
             ->fetchOne();
 
         self::assertSame(3, (int)$count);
+    }
+
+    #[Test]
+    public function notificationsAreStoredWithTextAndFormat(): void
+    {
+        $this->subject->seed(self::PARENT_PAGE, new \DateTimeImmutable('today'));
+        $folderUid = $this->findUid('pages', 'title', 'Event records');
+
+        $queryBuilder = $this->getConnectionPool()->getQueryBuilderForTable('tx_t3events_domain_model_notification');
+        $rows = $queryBuilder->select('pid', 'subject', 'format', 'bodytext')
+            ->from('tx_t3events_domain_model_notification')
+            ->orderBy('subject')
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        self::assertCount(2, $rows);
+        self::assertSame([$folderUid, $folderUid], array_map(static fn(array $row): int => (int)$row['pid'], $rows));
+        self::assertSame(['html', 'plain'], array_column($rows, 'format'));
+        self::assertStringContainsString('<strong>booking</strong>', (string)$rows[0]['bodytext']);
+        self::assertStringContainsString("Dear visitor,\n\nthank you", (string)$rows[1]['bodytext']);
     }
 
     #[Test]
