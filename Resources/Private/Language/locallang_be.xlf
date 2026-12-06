@@ -76,6 +76,9 @@
               <trans-unit id="label.end"><source>End</source></trans-unit>
               <trans-unit id="label.now"><source>Now</source></trans-unit>
               <trans-unit id="label.start"><source>Start</source></trans-unit>
+              <trans-unit id="plugin.eventlist.title"><source>Event list</source></trans-unit>
+              <trans-unit id="plugin.performancelist.title"><source>Performance list</source></trans-unit>
+              <trans-unit id="flexforms_general.legendPeriodConstraints"><source>Legend: period</source></trans-unit>
               <trans-unit id="plugin.combined.title"><source>Events</source></trans-unit>
 
         </body>
