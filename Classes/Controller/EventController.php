@@ -96,7 +96,7 @@ class EventController extends ActionController
             'data' => $this->configurationManager->getContentObject()->data
         ];
 
-        $this->emitSignal(__CLASS__, self::EVENT_LIST_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::EVENT_LIST_ACTION, $templateVariables);
         $this->view->assignMultiple($templateVariables);
     }
 
@@ -114,7 +114,7 @@ class EventController extends ActionController
             SI::SETTINGS => $this->settings,
             'event' => $event
         ];
-        $this->emitSignal(__CLASS__, self::EVENT_SHOW_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::EVENT_SHOW_ACTION, $templateVariables);
         $this->view->assignMultiple($templateVariables);
     }
 
@@ -143,7 +143,7 @@ class EventController extends ActionController
             SI::OVERWRITE_DEMAND => $overwriteDemand
         ];
 
-        $this->emitSignal(__CLASS__, self::EVENT_QUICK_MENU_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::EVENT_QUICK_MENU_ACTION, $templateVariables);
         $this->view->assignMultiple(
             $templateVariables
         );

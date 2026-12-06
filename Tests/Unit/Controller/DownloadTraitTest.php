@@ -201,7 +201,7 @@ class DownloadTraitTest extends UnitTestCase
 
         $this->objectManager->expects($this->once())
             ->method('get')
-            ->with(Response::class)
+            ->with(\TYPO3\CMS\Extbase\Mvc\Response::class)
             ->will($this->returnValue($mockResponse));
 
         $this->subject->sendDownloadHeaders($unknownValidExtension, $fileName);
@@ -222,11 +222,11 @@ class DownloadTraitTest extends UnitTestCase
 
     /**
      * @param array $methods Methods to mock
-     * @return Response|\PHPUnit_Framework_MockObject_MockObject
+     * @return \TYPO3\CMS\Extbase\Mvc\Response|\PHPUnit_Framework_MockObject_MockObject
      */
     protected function getMockResponse(array $methods = ['sendHeaders', 'setHeader'])
     {
-        return $this->getMockBuilder(Response::class)
+        return $this->getMockBuilder(\TYPO3\CMS\Extbase\Mvc\Response::class)
             ->setMethods($methods)->getMock();
     }
 }

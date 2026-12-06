@@ -217,7 +217,7 @@ class PerformanceController
             'data' => $this->contentObject->data
         ];
 
-        $this->emitSignal(__CLASS__, self::PERFORMANCE_LIST_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::PERFORMANCE_LIST_ACTION, $templateVariables);
         $this->view->assignMultiple($templateVariables);
     }
 
@@ -236,7 +236,7 @@ class PerformanceController
             'performance' => $performance
         ];
 
-        $this->emitSignal(__CLASS__, self::PERFORMANCE_SHOW_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::PERFORMANCE_SHOW_ACTION, $templateVariables);
         $this->view->assignMultiple($templateVariables);
     }
 
@@ -268,7 +268,7 @@ class PerformanceController
             SI::SETTINGS => $this->settings,
             SI::OVERWRITE_DEMAND => $overwriteDemand
         ];
-        $this->emitSignal(__CLASS__, self::PERFORMANCE_QUICK_MENU_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::PERFORMANCE_QUICK_MENU_ACTION, $templateVariables);
         $this->view->assignMultiple(
             $templateVariables
         );

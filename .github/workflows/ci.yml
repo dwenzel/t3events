@@ -42,6 +42,27 @@ jobs:
             find . -name '*.php' -not -path './.Build/*' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
           fi
 
+  rector-fractor:
+    name: Rector and Fractor (dry run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - name: Allow packages with security advisories
+        run: composer config audit.block-insecure false
+      # The classes of the extension and of TYPO3 are loaded from .Build/vendor
+      - name: Install dependencies
+        run: composer update --no-progress --prefer-dist
+      # Rector and Fractor need nikic/php-parser 5 and are installed separately
+      - name: Install Rector and Fractor
+        run: composer tools:install
+      - run: composer rector:check
+      - run: composer fractor:check
+
   unit-tests:
     name: Unit tests TYPO3 11.5, PHP ${{ matrix.php }}
     runs-on: ubuntu-latest

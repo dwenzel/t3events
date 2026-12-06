@@ -78,11 +78,8 @@ class Typo3BackendSession implements SessionInterface
         if (empty($this->data)) {
             //should read from backend user session
         }
-        if (isset($this->data[$identifier])) {
-            return $this->data[$identifier];
-        }
 
-        return null;
+        return $this->data[$identifier] ?? null;
     }
 
     public function clean()

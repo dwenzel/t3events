@@ -1,5 +1,5 @@
 <?php
-if (!defined('TYPO3_MODE')) {
+if (!defined('TYPO3')) {
     die('Access denied.');
 }
 $ll = 'LLL:EXT:t3events/Resources/Private/Language/locallang_db.xlf';
@@ -61,16 +61,7 @@ return [
         'sys_language_uid' => [
             'exclude' => 1,
             'label' => $cll . 'LGL.language',
-            'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'sys_language',
-                'foreign_table_where' => 'ORDER BY sys_language.title',
-                'items' => [
-                    [$cll . 'LGL.allLanguages', -1],
-                    [$cll . 'LGL.default_value', 0]
-                ]
-            ],
+            'config' => ['type' => 'language'],
         ],
         'l10n_parent' => [
             'displayCond' => 'FIELD:sys_language_uid:>:0',
@@ -302,8 +293,8 @@ return [
                 'foreign_table' => 'tx_t3events_domain_model_event',
                 'foreign_table_where' => 'AND tx_t3events_domain_model_event.deleted != 1 AND tx_t3events_domain_model_event.sys_language_uid=###REC_FIELD_sys_language_uid### AND tx_t3events_domain_model_event.uid != ###THIS_UID###',
                 'MM' => 'tx_t3events_event_event_mm',
-                'MM_match_fields' => array('foreign_field' => 'related'),
-                'MM_insertfields' => array('foreign_field' => 'related'),
+                'MM_match_fields' => ['foreign_field' => 'related'],
+                'MM_insertfields' => ['foreign_field' => 'related'],
                 'size' => 30,
                 'maxitems' => 100,
                 'multiple' => 0,
@@ -319,8 +310,8 @@ return [
                 'foreign_table_where' => 'AND tx_t3events_domain_model_performance.deleted != 1 
                           AND tx_t3events_domain_model_performance.sys_language_uid=###REC_FIELD_sys_language_uid### ',
                 'MM' => 'tx_t3events_event_performance_mm',
-                'MM_match_fields' => array('foreign_field' => 'related_schedules'),
-                'MM_insertfields' => array('foreign_field' => 'related_schedules'),
+                'MM_match_fields' => ['foreign_field' => 'related_schedules'],
+                'MM_insertfields' => ['foreign_field' => 'related_schedules'],
                 'size' => 30,
                 'maxitems' => 10,
                 'multiple' => 0,
@@ -405,7 +396,6 @@ return [
             'label' => $ll . ':tx_t3events_domain_model_event.organizer',
             'config' => [
                 'type' => 'group',
-                'internal_type' => 'db',
                 'allowed' => 'tx_t3events_domain_model_organizer',
                 'foreign_table' => 'tx_t3events_domain_model_organizer',
                 'l10nmode' => 'mergeIfNotBlank',

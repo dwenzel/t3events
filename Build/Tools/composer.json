@@ -1,0 +1,18 @@
+{
+  "name": "dwenzel/t3events-tools",
+  "description": "Rector and Fractor for the 2.x line, separate from the extension because TYPO3 11 requires nikic/php-parser 4",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": "^8.2",
+    "a9f/typo3-fractor": "^0.5",
+    "ssch/typo3-rector": "^3.0"
+  },
+  "config": {
+    "vendor-dir": "../../.Build/tools/vendor",
+    "bin-dir": "../../.Build/tools/bin",
+    "sort-packages": true,
+    "allow-plugins": {
+      "a9f/fractor-extension-installer": true
+    }
+  }
+}

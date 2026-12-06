@@ -125,7 +125,7 @@ class PerformancesViewHelper extends AbstractTagBasedViewHelper
             $format = $GLOBALS['TYPO3_CONF_VARS']['SYS']['ddmmyy'] ?: 'Y-m-d';
         }
 
-        $timestamps = array();
+        $timestamps = [];
         $dateRange = '';
         /** @var Performance $performance */
         foreach ($this->performances as $performance) {
@@ -150,23 +150,21 @@ class PerformancesViewHelper extends AbstractTagBasedViewHelper
      */
     public function getCrucialStatus()
     {
-        $states = array();
+        $states = [];
         foreach ($this->performances as $performance) {
             $status = $performance->getStatus();
             if ($status) {
                 array_push($states,
-                    array(
+                    [
                         'title' => $status->getTitle(),
                         'priority' => $status->getPriority(),
                         'cssClass' => $status->getCssClass()
-                    )
+                    ]
                 );
             }
         }
         if (count($states)) {
-            usort($states, function ($a, $b) {
-                return $a['priority'] - $b['priority'];
-            });
+            usort($states, fn($a, $b) => $a['priority'] - $b['priority']);
 
             return $states[0];
         } else {
@@ -181,11 +179,11 @@ class PerformancesViewHelper extends AbstractTagBasedViewHelper
      */
     private function getLowestPrice()
     {
-        $prices = array();
+        $prices = [];
         foreach ($this->performances as $performance) {
             $ticketClasses = $performance->getTicketClass();
             foreach ($ticketClasses as $ticketClass) {
-                $prices[] = ($ticketClass->getPrice()) ? $ticketClass->getPrice() : 0;
+                $prices[] = $ticketClass->getPrice() ?: 0;
             }
         }
         sort($prices);

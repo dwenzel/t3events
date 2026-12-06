@@ -118,7 +118,7 @@ trait EntityNotFoundHandlerTrait
             case 'redirectToPage':
                 if (count($conf) === 1 || count($conf) > 3) {
                     $msg = sprintf('If error handling "%s" is used, either 2 or 3 arguments, splitted by "," must be used', $configuration[0]);
-                    throw new \InvalidArgumentException($msg);
+                    throw new \InvalidArgumentException($msg, 3199143878);
                 }
                 $this->uriBuilder->reset();
                 $this->uriBuilder->setTargetPageUid($conf[1]);

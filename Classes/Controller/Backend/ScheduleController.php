@@ -88,7 +88,7 @@ class ScheduleController extends PerformanceController
             SI::MODULE => SI::ROUTE_SCHEDULE_MODULE
         ];
 
-        $this->emitSignal(__CLASS__, self::PERFORMANCE_LIST_ACTION, $templateVariables);
+        $this->emitSignal(self::class, self::PERFORMANCE_LIST_ACTION, $templateVariables);
         $this->view->assignMultiple($templateVariables);
     }
 

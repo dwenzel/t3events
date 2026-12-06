@@ -82,16 +82,13 @@ class Typo3Session implements SessionInterface
         if (empty($this->data)) {
             $this->data = (array) $GLOBALS['TSFE']->fe_user->getKey('ses', $this->namespace);
         }
-        if (isset($this->data[$identifier])) {
-            return $this->data[$identifier];
-        }
 
-        return null;
+        return $this->data[$identifier] ?? null;
     }
 
     public function clean()
     {
-        $GLOBALS['TSFE']->fe_user->setKey('ses', $this->namespace, array());
+        $GLOBALS['TSFE']->fe_user->setKey('ses', $this->namespace, []);
         $GLOBALS['TSFE']->fe_user->storeSessionData();
         $this->data = [];
     }

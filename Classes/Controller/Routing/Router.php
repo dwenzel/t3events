@@ -35,9 +35,7 @@ class Router implements SingletonInterface, RouterInterface
      */
     public function addRoute($route, $identifier = null)
     {
-        if (is_null($identifier)) {
-            $identifier = $route->getOrigin();
-        }
+        $identifier ??= $route->getOrigin();
 
         $this->routes[$identifier] = $route;
     }
