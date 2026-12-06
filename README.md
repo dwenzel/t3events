@@ -8,25 +8,16 @@ Events
 Manage events,show them in teasers, list and single views in TYPO3.  
 This is an extension for the TYPO3 CMS. 
 
-## Table of Contents
+## Documentation
 
-* [Introduction](./Documentation/Introduction/WhatDoesItDo/Index.rst)
-* Configuration
-    * [Overview](./Documentation/Configuration/Overview/Index.rst)
-    * [Templates](./Documentation/Configuration/Templates.md)
-    * [Backend](./Documentation/Configuration/Backend.md)
-* [ViewHelpers](./Documentation/ViewHelpers/ViewHelpers.md)
-    * Format
-        * [ArrayToCsv](./Documentation/ViewHelpers/Format/ArrayToCsv.md)
-    * Location
-        * [Count](./Documentation/ViewHelpers/Location/CountViewHelper.md)
-        * [Unique](./Documentation/ViewHelpers/Location/UniqueViewHelper.md)
-* Users Manual
-    * [Auxiliary Records](./Documentation/UsersManual/AuxiliaryRecords/Index.rst)
-    * [Events](./Documentation/UsersManual/Events/Index.rst)
-    * [Plugins](./Documentation/UsersManual/InsertPlugins/Index.rst)
-* [How To](./Documentation/HowTo/HowTo.md)
-* [Releases](./Documentation/Releases/Notes.md)
+The documentation of 3.x (TYPO3 12.4) is published on
+[docs.typo3.org](https://docs.typo3.org/p/dwenzel/t3events/3.0/en-us/).
+Its sources are in [Documentation/](./Documentation/Index.rst); render them locally with
+
+```bash
+docker run --rm --pull always -v $(pwd):/project ghcr.io/typo3-documentation/render-guides:latest --config=Documentation
+```
+
 ## Credits 
 Thanks for contribution and feedback
 * Michael Kasten

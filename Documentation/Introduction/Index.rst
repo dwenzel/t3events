@@ -1,26 +1,77 @@
-﻿.. ==================================================
-.. FOR YOUR INFORMATION
-.. --------------------------------------------------
-.. -*- coding: utf-8 -*- with BOM.
+..  _introduction:
 
-.. ==================================================
-.. DEFINE SOME TEXTROLES
-.. --------------------------------------------------
-.. role::   underline
-.. role::   typoscript(code)
-.. role::   ts(typoscript)
-		:class:  typoscript
-.. role::   php(code)
-
-
+============
 Introduction
-------------
+============
 
+t3events manages events and displays them in the frontend. An *event* holds
+the description (headline, teaser, text, images, classification). Its dates
+are separate records, the *performances*: an event has one or more
+performances, each with a date, times, a location and a status.
 
-.. toctree::
-		:maxdepth: 5
-		:titlesonly:
-		:glob:
+Features
+========
 
-		WhatDoesItDo/Index
+*   Events with any number of performances (dates), each with its own location,
+    times, status, links and ticket classes.
+*   Classification by event type, genres, venues, audiences and system
+    categories.
+*   Two list plugins: *Events: List* (one entry per event) and *Performances:
+    List* (one entry per date). Both render the detail view, too.
+*   Filters set in the plugin: period (upcoming, past, a date range or a
+    range relative to today), event types, genres, venues, categories and,
+    for performances, statuses.
+*   Sorting by date or title; the event list template offers visitors a form
+    to change the order.
+*   Backend modules to list events and performances (see
+    :ref:`known-problems`).
+*   PSR-14 events to change the query and the template variables.
 
+Records
+=======
+
+..  list-table::
+    :header-rows: 1
+    :widths: 25 75
+
+    *   -   Record
+        -   Purpose
+    *   -   Event
+        -   The event with headline, teaser, description, images, files,
+            related events, organizer and classification.
+    *   -   Performance
+        -   One date of an event: date and end date, admission, begin and end
+            time, location, status, links and ticket classes. Created inside
+            the event (tab *Performances*).
+    *   -   Event type
+        -   One per event, e.g. concert or workshop.
+    *   -   Genre, venue, audience
+        -   Any number per event. A *venue* is a classification (a facility
+            or a site), not an address; addresses belong to event locations.
+    *   -   Event location
+        -   The place of a performance with address and coordinates.
+    *   -   Organizer
+        -   One per event.
+    *   -   Performance status
+        -   E.g. "sold out" or "cancelled", with a CSS class and a priority.
+    *   -   Ticket class
+        -   Price categories of a performance, created inside the performance.
+
+How a list is built
+===================
+
+A list plugin does not show records selected by hand. It shows all records
+of the storage folder that match its settings:
+
+#.  The editor or integrator configures the plugin: period, classification
+    filters, sort order, maximum number of items, detail page.
+#.  On each request the plugin merges these settings with the TypoScript
+    settings and builds a *demand* object from them.
+#.  The repository turns the demand into a database query. Hidden records
+    and records outside their start and end time are excluded. Event lists
+    only show records of the storage folder; performance lists only if the
+    extension setting ``respectPerformanceStoragePage`` is on.
+#.  The template renders the result. Each item links to the detail view on
+    the configured detail page.
+
+:ref:`plugin-logic` describes each step in detail.

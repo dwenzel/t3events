@@ -89,5 +89,10 @@
     "rector:fix": "Apply Rector changes (PHP)",
     "fractor:check": "Show changes Fractor would make (TypoScript, FlexForms, Fluid, YAML)",
     "fractor:fix": "Apply Fractor changes"
+  },
+  "support": {
+    "docs": "https://docs.typo3.org/p/dwenzel/t3events/3.0/en-us/",
+    "issues": "https://github.com/dwenzel/t3events/issues",
+    "source": "https://github.com/dwenzel/t3events"
   }
 }
