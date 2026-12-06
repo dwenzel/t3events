@@ -201,10 +201,16 @@ The modules read ``module.tx_t3events``:
     *   -   ``persistence.storagePid``
         -   Not set. If set, the modules list the records of this folder,
             independent of the page selected in the tree. New events are
-            created in this folder.
+            created in this folder, otherwise on the page selected in the
+            tree.
     *   -   ``settings.event.list.maxItems``,
             ``settings.schedule.list.maxItems``
         -   Maximum number of rows (not set by default).
+    *   -   ``settings.event.list.itemsPerPage``,
+            ``settings.schedule.list.itemsPerPage``
+        -   ``25``. Rows per page of the list; ``0`` shows all rows without
+            page browser. The CSV download always contains all rows of the
+            filter.
     *   -   ``settings.event.list.filter.*``,
             ``settings.schedule.list.filter.*``
         -   Options of the filter form: ``genre``, ``venue``, ``audience``,

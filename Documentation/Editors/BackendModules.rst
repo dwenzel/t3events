@@ -29,7 +29,8 @@ Events
     Lists the events of the selected pages, hidden events included, with ID,
     title, event type, genres and audience. The title and the edit icon open
     the event in the form. The button *New Event* in the doc header opens the
-    form for a new event on the selected page.
+    form for a new event on the selected page, or in the storage folder
+    configured for the modules (see :ref:`typoscript-modules`).
 
 Schedules
     Lists the performances of the selected pages with ID, date, location,
@@ -51,6 +52,13 @@ Genre, venue, audience and event type
 The selection is
 stored for each backend user and is still active after a new login; *reset*
 clears it. The button with the arrows in the doc header reloads the list.
+
+Long lists are split into pages of 25 rows; the page browser below the list
+shows the rows and the page. The button *CSV download* in the doc header
+downloads all rows of the current selection as CSV file (UTF-8, separator
+``;``), for example for a spreadsheet. Text starting with ``=``, ``+``, ``-``
+or ``@`` is prefixed with an apostrophe, so that a spreadsheet does not read
+it as formula.
 
 Editors need access to the modules in their backend user group (Access
 Lists > Modules) and to the pages with the records (DB mounts). In t3events

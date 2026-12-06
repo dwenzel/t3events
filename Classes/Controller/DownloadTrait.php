@@ -8,6 +8,10 @@ use DWenzel\T3events\InvalidFileTypeException;
 
 /**
  * Class DownloadTrait
+ *
+ * @deprecated after 4.0.3, will be removed in 5.0. Not used by t3events; it sends
+ *   headers with header() instead of returning a response. The backend modules
+ *   use ModuleListTrait::createCsvResponse() for the CSV download.
  */
 // @phpstan-ignore-next-line trait.unused (trait consumed in Tests/Unit/ — outside PHPStan scan scope)
 trait DownloadTrait

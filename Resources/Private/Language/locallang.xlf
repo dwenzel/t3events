@@ -605,6 +605,51 @@
 		<trans-unit id="tx_t3events_domain_model_eventlocation.coordinates" xml:space="preserve">
 			<source>Coordinates</source>
 		</trans-unit>
+		<trans-unit id="button.downloadCsv" xml:space="preserve">
+			<source>CSV download</source>
+		</trans-unit>
+		<trans-unit id="label.begin" xml:space="preserve">
+			<source>Begin</source>
+		</trans-unit>
+		<trans-unit id="label.dates" xml:space="preserve">
+			<source>Dates</source>
+		</trans-unit>
+		<trans-unit id="label.event" xml:space="preserve">
+			<source>Event</source>
+		</trans-unit>
+		<trans-unit id="label.eventLocation" xml:space="preserve">
+			<source>Location</source>
+		</trans-unit>
+		<trans-unit id="label.genres" xml:space="preserve">
+			<source>Genres</source>
+		</trans-unit>
+		<trans-unit id="label.status" xml:space="preserve">
+			<source>Status</source>
+		</trans-unit>
+		<trans-unit id="label.subtitle" xml:space="preserve">
+			<source>Subtitle</source>
+		</trans-unit>
+		<trans-unit id="pagination.first" xml:space="preserve">
+			<source>first page</source>
+		</trans-unit>
+		<trans-unit id="pagination.label" xml:space="preserve">
+			<source>Page browser</source>
+		</trans-unit>
+		<trans-unit id="pagination.last" xml:space="preserve">
+			<source>last page</source>
+		</trans-unit>
+		<trans-unit id="pagination.next" xml:space="preserve">
+			<source>next page</source>
+		</trans-unit>
+		<trans-unit id="pagination.page" xml:space="preserve">
+			<source>Page %1$s of %2$s</source>
+		</trans-unit>
+		<trans-unit id="pagination.previous" xml:space="preserve">
+			<source>previous page</source>
+		</trans-unit>
+		<trans-unit id="pagination.records" xml:space="preserve">
+			<source>Records %1$s to %2$s</source>
+		</trans-unit>
 	</body>
 	</file>
 </xliff>

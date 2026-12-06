@@ -105,7 +105,14 @@ These fixes after 4.0.3 change what the plugins show:
     The actions ``show`` (*Events*), ``show``, ``edit`` and ``delete``
     (*Schedules*), which were registered but not implemented, and the
     extension setting ``showEventModule``, which had no effect, are
-    removed.
+    removed. The selection of the filter is kept again (it was lost on the
+    next request), long lists have a page browser
+    (``settings.*.list.itemsPerPage``, default 25), the button *CSV
+    download* downloads the list, and *New Event* creates the event on the
+    selected page or in the configured storage folder instead of at
+    the root level (page 0). Custom templates ``Backend/Event/List.html`` and
+    ``Backend/Schedule/List.html`` should render the partial
+    ``Backend/Pagination`` and iterate over ``paginator.paginatedItems``.
 *   **Notifications**: templates are looked up in ``view.templateRootPaths``
     (``view.templateRootPath`` was used before, and is still the fallback);
     attachments are attached as files instead of by public URL. The text of
@@ -116,7 +123,9 @@ These fixes after 4.0.3 change what the plugins show:
     hidden in the backend, existing records are kept), the relation table
     ``tx_t3events_event_person_mm`` (no field uses it), the classes
     ``Task``, ``TaskRepository``, ``TaskRepositoryInterface``,
-    ``TaskRepositoryTrait``, ``Configuration\ExtensionConfiguration`` and
+    ``TaskRepositoryTrait``, ``Controller\DownloadTrait`` (not used; the
+    modules return the CSV download as response),
+    ``Configuration\ExtensionConfiguration`` and
     ``Configuration\Module\*``. With the last two, 5.0 drops the dependency
     on ``dwenzel/t3extension-tools``.
 *   **Frontend templates** are simple examples that render every field with

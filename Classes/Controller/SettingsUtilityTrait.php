@@ -25,8 +25,9 @@ trait SettingsUtilityTrait
     public function mergeSettings(): array
     {
         $actionName = (string) preg_replace('/Action$/', '', $this->actionMethodName);
-        if ($actionName === 'filterList') {
-            // the lists with filter use the settings of the list (settings.<controller>.list.*)
+        if ($actionName === 'filterList' || $actionName === 'download') {
+            // the lists with filter and the CSV download of the backend modules
+            // use the settings of the list (settings.<controller>.list.*)
             $actionName = 'list';
         }
         $controllerKey = $this->settingsUtility->getControllerKey($this);

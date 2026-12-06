@@ -31,7 +31,7 @@
                             <th class="col-control"></th>
                         </tr>
                         </thead>
-                        <f:for each="{performances}" as="schedule">
+                        <f:for each="{f:if(condition: paginator, then: paginator.paginatedItems, else: performances)}" as="schedule">
                             <tr class="db_list_normal">
                                 <td nowrap="nowrap">{schedule.uid}</td>
                                 <td nowrap="nowrap">
@@ -58,6 +58,7 @@
                         </f:for>
                     </table>
                 </div>
+                <f:render partial="Backend/Pagination" arguments="{paginator: paginator, pagination: pagination}"/>
         </f:then>
     </f:if>
 </f:section>
