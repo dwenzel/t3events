@@ -23,14 +23,24 @@ class EventDemand extends AbstractDemand implements
     PeriodAwareDemandInterface,
     SearchAwareDemandInterface,
     AudienceAwareDemandInterface,
-    OrderAwareDemandInterface
+    OrderAwareDemandInterface,
+    StatusAwareDemandInterface
 {
     use PeriodAwareDemandTrait, SearchAwareDemandTrait,
-        AudienceAwareDemandTrait, OrderAwareDemandTrait;
+        AudienceAwareDemandTrait, OrderAwareDemandTrait, StatusAwareDemandTrait;
 
     const START_DATE_FIELD = 'performances.date';
     const END_DATE_FIELD = 'performances.endDate';
     const AUDIENCE_FIELD = 'audience';
+    const STATUS_FIELD = 'performances.status';
+
+    /**
+     * Status of the performances: an event matches if one of its performances does.
+     */
+    public function getStatusField(): string
+    {
+        return static::STATUS_FIELD;
+    }
 
     /**
      * Genre

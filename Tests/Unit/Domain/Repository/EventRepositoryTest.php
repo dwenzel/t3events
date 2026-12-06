@@ -26,6 +26,7 @@ use DWenzel\T3events\Domain\Repository\EventRepository;
 use Nimut\TestingFramework\MockObject\AccessibleMockObjectInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use TYPO3\CMS\Extbase\Persistence\Generic\Qom\ConstraintInterface;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 
 
@@ -516,6 +517,63 @@ class EventRepositoryTest extends UnitTestCase
             [$mockConstraint, $mockConstraint],
             $this->fixture->createCategoryConstraints($query, $demand)
         );
+    }
+
+    /**
+     * excludeSelectedStatuses, expected conjunction
+     */
+    public static function statusConjunctionDataProvider(): array
+    {
+        return [
+            'selected statuses' => [false, 'OR'],
+            'excluded statuses' => [true, 'NOTOR'],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider statusConjunctionDataProvider
+     * @covers ::createConstraintsFromDemand
+     */
+    public function createConstraintsFromDemandCombinesStatusConstraints(bool $exclude, string $expectedConjunction)
+    {
+        $this->fixture = $this->getAccessibleMock(
+            EventRepository::class,
+            ['createStatusConstraints', 'combineConstraints'], [], '', false);
+        $demand = new EventDemand();
+        $demand->setStatuses('1,2');
+        $demand->setExcludeSelectedStatuses($exclude);
+        $constraints = [];
+        $query = $this->getMockQuery();
+        $mockStatusConstraints = ['foo'];
+
+        $this->fixture->expects($this->once())
+            ->method('createStatusConstraints')
+            ->with($query, $demand)
+            ->willReturn($mockStatusConstraints);
+        $this->fixture->expects($this->once())
+            ->method('combineConstraints')
+            ->with($query, $constraints, $mockStatusConstraints, $expectedConjunction);
+
+        $this->fixture->createConstraintsFromDemand($query, $demand);
+    }
+
+    /**
+     * @test
+     * @covers ::createConstraintsFromDemand
+     */
+    public function createConstraintsFromDemandCreatesStatusConstraintOnPerformances()
+    {
+        $demand = new EventDemand();
+        $demand->setStatuses('1,2');
+        $query = $this->getMockQuery(['in']);
+        $mockConstraint = $this->createStub(ConstraintInterface::class);
+        $query->expects($this->once())
+            ->method('in')
+            ->with('performances.status', [1, 2])
+            ->willReturn($mockConstraint);
+
+        $this->assertNotEmpty($this->fixture->createConstraintsFromDemand($query, $demand));
     }
 
     /**

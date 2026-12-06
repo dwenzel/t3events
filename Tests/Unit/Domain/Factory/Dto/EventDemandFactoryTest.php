@@ -84,6 +84,8 @@ class EventDemandFactoryTest extends UnitTestCase
             // FlexForm option "Title" (shared with the performance list)
             ['order', 'event.headline|asc', 'headline|asc'],
             ['order', 'performances.date|asc, event.headline|desc', 'performances.date|asc,headline|desc'],
+            ['statuses', '1,2', '1,2'],
+            ['excludeSelectedStatuses', true, true],
         ];
     }
 
