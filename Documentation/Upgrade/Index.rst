@@ -99,6 +99,13 @@ These fixes after 4.0.3 change what the plugins show:
     ``settings.performance.list.search.radius`` (there is no radius search).
 *   **Files of an event** accept any file type, not only images; the
     templates offer them as downloads.
+*   **Backend modules**: the filter fields for genre, venue, audience and
+    event type are shown; the value ``all`` of
+    ``module.tx_t3events.settings.*.list.filter.*`` offers all records.
+    The actions ``show`` (*Events*), ``show``, ``edit`` and ``delete``
+    (*Schedules*), which were registered but not implemented, and the
+    extension setting ``showEventModule``, which had no effect, are
+    removed.
 *   **Notifications**: templates are looked up in ``view.templateRootPaths``
     (``view.templateRootPath`` was used before, and is still the fallback);
     attachments are attached as files instead of by public URL. The text of

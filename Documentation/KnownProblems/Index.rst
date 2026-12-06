@@ -20,9 +20,12 @@ Known problems of 4.0 and their issues on GitHub:
             module *Schedules*, no records listed (TYPO3 14).
         -   Fixed in 4.0.1, see
             `#154 <https://github.com/dwenzel/t3events/issues/154>`__
-    *   -   Backend modules: filter fields never shown, schedule limit
-            constant missing.
-        -   `#154 <https://github.com/dwenzel/t3events/issues/154>`__
+    *   -   Backend modules: filter fields for genre, venue, audience and
+            event type never shown; actions registered without
+            implementation; extension setting ``showEventModule`` without
+            effect.
+        -   Fixed in the next 4.0.x release, see
+            `#154 <https://github.com/dwenzel/t3events/issues/154>`__
     *   -   Plugin settings without or with unexpected effect: sorting by
             title and statuses in event lists, conjunction, period
             *specific*, empty plugin options, default limit, pagination of

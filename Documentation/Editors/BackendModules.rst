@@ -44,8 +44,11 @@ Period
     *upcoming*, *past* or *all*. Without a selection, the period is not
     restricted.
 
-The filter fields for genre, venue, audience and event type are not shown
-with the default configuration (see :ref:`known-problems`). The selection is
+Genre, venue, audience and event type
+    All records of the type, or those configured in the module TypoScript
+    (see :ref:`typoscript-modules`).
+
+The selection is
 stored for each backend user and is still active after a new login; *reset*
 clears it. The button with the arrows in the doc header reloads the list.
 

@@ -110,6 +110,3 @@ Admin Tools > Settings > Extension Configuration > t3events:
             standard pages, as in 3.x. Sets the TCA option
             ``ctrl.security.ignorePageTypeRestriction`` of these tables. Flush
             the caches after changing it.
-    *   -   ``showEventModule``
-        -   on
-        -   Has no effect in 4.0; the modules are always registered.
