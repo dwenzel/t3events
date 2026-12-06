@@ -19,8 +19,10 @@ Plugins
 *   **Conjunction in event lists**: the selected genres, venues, event types
     and categories form one group, so *Or* lists events that match any value
     of any field (see :ref:`plugin-filtering`).
-*   **Period *specific***: the end of the range is included; with *respect end
-    date*, performances without end date match after the end of the range.
+*   **Period *specific***: the end of the range is counted from today, not
+    from its start, and is included (see :ref:`plugin-logic`); with *respect
+    end date*, performances without end date match after the end of the
+    range.
 *   **Limit**: without *Items count (max)* lists show at most 100 records,
     also over all pages of a paginated event list. Performance lists are not
     paginated.
