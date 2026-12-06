@@ -24,6 +24,8 @@ use Nimut\TestingFramework\MockObject\AccessibleMockObjectInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class CountTest
@@ -90,9 +92,7 @@ class UniqueViewHelperTest extends UnitTestCase
         return $dataSets;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeArgumentsRegistersArgumentEvent()
     {
         $this->subject->expects($this->once())
@@ -101,9 +101,7 @@ class UniqueViewHelperTest extends UnitTestCase
         $this->subject->initializeArguments();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function renderInitiallyReturnsNull()
     {
         $this->assertSame(
@@ -112,10 +110,8 @@ class UniqueViewHelperTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @dataProvider eventDataProvider
-     */
+    #[DataProvider('eventDataProvider')]
+    #[Test]
     public function renderReturnsCorrectLocationCount($event, $expectedResult)
     {
         $this->subject->setArguments(['event' => $event]);

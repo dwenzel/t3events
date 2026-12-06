@@ -24,6 +24,7 @@ use DWenzel\T3events\Domain\Repository\VenueRepository;
 use DWenzel\T3events\Tests\Unit\Domain\Model\Dto\MockDemandTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\VenueRepository.
@@ -45,9 +46,7 @@ class VenueRepositoryTest extends UnitTestCase
             [], [], '', false);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockDemand();

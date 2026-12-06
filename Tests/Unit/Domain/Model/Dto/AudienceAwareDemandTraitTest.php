@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\AudienceAwareDemandTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\AudienceAwareDemandTrait.
@@ -28,17 +29,13 @@ class AudienceAwareDemandTraitTest extends UnitTestCase
         unset($this->subject);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAudiencesReturnsInitialValueForString()
     {
         $this->assertNull($this->subject->getAudiences());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setAudiencesForStringSetsAudience()
     {
         $this->subject->setAudiences('foo');

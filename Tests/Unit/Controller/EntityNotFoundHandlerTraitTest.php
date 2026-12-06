@@ -15,6 +15,8 @@ use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Mvc\Web\Routing\UriBuilder;
 use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class DummyParent
@@ -78,9 +80,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
             ->getMockForTrait();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function emptyHandleEntityNotFoundErrorConfigurationReturns()
     {
         $this->subject->expects($this->never())
@@ -91,9 +91,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->assertNull($result);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorConfigurationRedirectsToListView()
     {
         $this->subject->expects(self::once())
@@ -102,9 +100,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->subject->handleEntityNotFoundError('redirectToListView');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorConfigurationWithTooFeeOptionsForRedirectToPageThrowsError()
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -112,18 +108,14 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorConfigurationWithTooManyOptionsForRedirectToPageThrowsError()
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->subject->handleEntityNotFoundError('redirectToPage, arg1, arg2, arg3');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorConfigurationRedirectsToCorrectPage()
     {
         $mockUriBuilder = $this->getAccessibleMock(
@@ -144,9 +136,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->subject->handleEntityNotFoundError('redirectToPage, 55');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorConfigurationRedirectsToCorrectPageWithStatus()
     {
         $mockUriBuilder = $this->getAccessibleMock(
@@ -170,9 +160,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->subject->handleEntityNotFoundError('redirectToPage, 1, 301');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorConfigurationRedirectsWithSSL()
     {
         $mockUriBuilder = $this->getAccessibleMock(
@@ -196,9 +184,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->subject->handleEntityNotFoundError('redirectToPage, 1, 301');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorRedirectsToUriIfSignalSetsRedirectUri()
     {
         /** @var Request|\PHPUnit\Framework\MockObject\MockObject $mockRequest */
@@ -228,9 +214,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->subject->handleEntityNotFoundError($config);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorRedirectsIfSignalSetsRedirect()
     {
         $mockRequest = $this->getMockBuilder(Request::class)->disableOriginalConstructor()->getMock();
@@ -274,9 +258,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->subject->handleEntityNotFoundError($config);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function processRequestCallsEntityNotFoundHandler()
     {
         $this->expectException(TargetNotFoundException::class);
@@ -321,9 +303,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $subject->processRequest($mockRequest);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorForwardsIfSignalSetsForward()
     {
         /** @var Request|\PHPUnit\Framework\MockObject\MockObject $mockRequest */
@@ -357,9 +337,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $this->assertInstanceOf(ForwardResponse::class, $result);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorShowsPageNotFoundIfNoListenerHandledIt()
     {
         $subject = $this->getMockBuilder(EntityNotFoundHandlerTrait::class)
@@ -384,9 +362,7 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         $subject->handleEntityNotFoundError('pageNotFoundHandler');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function handleEntityNotFoundErrorDoesNotShowPageNotFoundForOtherConfiguration()
     {
         $subject = $this->getMockBuilder(EntityNotFoundHandlerTrait::class)
@@ -437,10 +413,8 @@ class EntityNotFoundHandlerTraitTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider errorHandlingConfigurationDataProvider
-     */
+    #[DataProvider('errorHandlingConfigurationDataProvider')]
+    #[Test]
     public function getErrorHandlingConfigurationReadsActionOrDetailSettings(array $settings, string $actionName, ?string $expected)
     {
         $subject = $this->getAccessibleMock(DummyEntityNotFoundHandlerController::class, ['dummy'], [], '', false);

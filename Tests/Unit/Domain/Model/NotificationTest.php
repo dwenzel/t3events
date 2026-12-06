@@ -21,6 +21,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
      ***************************************************************/
 use DWenzel\T3events\Domain\Model\Notification;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Notification.
@@ -49,9 +50,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getRecipientReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -59,9 +58,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setRecipientForStringSetsRecipient()
     {
         $this->subject->setRecipient('Conceived at T3CON10');
@@ -72,9 +69,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSenderReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -82,9 +77,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSenderForStringSetsSender()
     {
         $this->subject->setSender('Conceived at T3CON10');
@@ -95,17 +88,13 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSubjectReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getSubject());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSubjectForStringSetsSubject()
     {
         $this->subject->setSubject('Conceived at T3CON10');
@@ -116,17 +105,13 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getBodytextReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getBodytext());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setBodytextForStringSetsBodytext()
     {
         $this->subject->setBodytext('Conceived at T3CON10');
@@ -137,9 +122,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFormatReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -147,9 +130,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setFormatForStringSetsFormat()
     {
         $this->subject->setFormat('Conceived at T3CON10');
@@ -160,9 +141,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSentAtForDateTimeInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -170,9 +149,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function sentAtCanBeSet()
     {
         $sentAt = new \DateTime();
@@ -184,9 +161,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSenderEmailInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -194,9 +169,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function senderEmailCanBeSet()
     {
         $email = 'foo';
@@ -207,9 +180,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSenderNameInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -217,9 +188,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSenderEmailReturnsValueFromLegacyField()
     {
         $sender = 'bar';
@@ -230,9 +199,7 @@ class NotificationTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function senderNameCanBeSet()
     {
         $name = 'bar';

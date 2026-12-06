@@ -23,6 +23,7 @@ use DWenzel\T3events\Service\RouteLoader;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class RouteLoaderTest
@@ -73,9 +74,7 @@ class RouteLoaderTest extends UnitTestCase
         return $mockRoute;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function registerAddsRouteToRouter()
     {
         $origin = 'foo|bar';
@@ -90,9 +89,7 @@ class RouteLoaderTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function registerSetsMethodOfRoute()
     {
         $origin = 'foo|bar';
@@ -110,9 +107,7 @@ class RouteLoaderTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function registerSetsOptionsOfRoute()
     {
         $origin = 'foo|bar';
@@ -130,9 +125,7 @@ class RouteLoaderTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function loadFromProviderGetsConfiguration()
     {
         $config = [];
@@ -148,9 +141,7 @@ class RouteLoaderTest extends UnitTestCase
         $this->subject->loadFromProvider($mockDataProvider);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function loadFromProviderRegistersRoutes()
     {
         $origin = 'origin';

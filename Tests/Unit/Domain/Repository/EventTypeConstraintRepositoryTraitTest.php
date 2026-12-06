@@ -8,6 +8,7 @@ use DWenzel\T3events\Tests\Unit\Domain\Repository\MockQueryTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\EventTypeConstraintRepositoryTrait.
@@ -52,9 +53,7 @@ class EventTypeConstraintRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createEventTypeConstraintsInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockEventTypeAwareDemand();
@@ -68,9 +67,7 @@ class EventTypeConstraintRepositoryTraitTest extends UnitTestCase
     }
 
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createEventTypeConstraintsCreatesEventTypeConstraints()
     {
         $eventTypeList = '1,2';

@@ -21,6 +21,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class PersonDemandFactoryTest extends UnitTestCase
 {
@@ -40,9 +42,7 @@ class PersonDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsReturnsPersonDemand()
     {
         $mockDemand = $this->getMockPersonDemand();
@@ -84,12 +84,12 @@ class PersonDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider settablePropertiesDataProvider
      * @param string $propertyName
      * @param string|int $settingsValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('settablePropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsSetsSettableProperties($propertyName, $settingsValue, $expectedValue)
     {
         $settings = [
@@ -117,13 +117,13 @@ class PersonDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider mappedPropertiesDataProvider
      * @param string $settingsKey
      * @param string $propertyName
      * @param string|int $settingsValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('mappedPropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsSetsMappedProperties($settingsKey, $propertyName, $settingsValue, $expectedValue)
     {
         $settings = [
@@ -151,11 +151,11 @@ class PersonDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider skippedPropertiesDataProvider
      * @param $propertyName
      * @param $propertyValue
      */
+    #[DataProvider('skippedPropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsDoesNotSetSkippedValues($propertyName, $propertyValue)
     {
         $settings = [
@@ -171,9 +171,7 @@ class PersonDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsOrderFromLegacySettings()
     {
         $settings = [

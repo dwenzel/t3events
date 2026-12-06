@@ -20,6 +20,7 @@ use DWenzel\T3events\Controller\SignalTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\Test;
 
 class MockSignalController implements SignalInterface
 {
@@ -49,9 +50,7 @@ class RoutingTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function routerCanBeInjected()
     {
         $router = $this->getMockRouter();
@@ -62,9 +61,7 @@ class RoutingTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function dispatchGetsIdentifierFromRequest()
     {
         $identifier = 'foo';
@@ -88,9 +85,7 @@ class RoutingTraitTest extends UnitTestCase
         $this->subject->dispatch();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function dispatchGetsRouteForIdentifier()
     {
         $identifier = 'foo';
@@ -107,9 +102,7 @@ class RoutingTraitTest extends UnitTestCase
         $this->subject->dispatch(null, $identifier);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function dispatchCallsMethodFromRoute()
     {
         $identifier = 'foo';
@@ -134,9 +127,7 @@ class RoutingTraitTest extends UnitTestCase
         $this->subject->dispatch(null, $identifier);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function dispatchUsesArgumentsFromOrigin()
     {
         $arguments = ['foo' => 'bar'];
@@ -196,9 +187,7 @@ class RoutingTraitTest extends UnitTestCase
         $this->subject->dispatch($arguments, $identifier);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function dispatchUsesDefaultArguments()
     {
         $defaultArguments = [
@@ -266,9 +255,7 @@ class RoutingTraitTest extends UnitTestCase
         $this->subject->dispatch($argumentsFromOrigin, $identifier);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function dispatchEmitsSignalDispatchBegin()
     {
         $this->subject = $this->getMockBuilder(MockSignalController::class)

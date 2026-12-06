@@ -29,6 +29,8 @@ use TYPO3\CMS\Extbase\Persistence\Generic\Qom\ConstraintInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\Qom\OrInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\PeriodConstraintRepositoryTrait.
@@ -120,9 +122,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockPeriodAwareDemand();
@@ -135,9 +135,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsAddsConstraintForFuture()
     {
         $period = SI::FUTURE_ONLY;
@@ -157,9 +155,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         $this->subject->createPeriodConstraints($this->query, $this->demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsAddsConstraintForPast()
     {
         $period = SI::PAST_ONLY;
@@ -200,11 +196,11 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider startDateByPeriodType
      * @param string $periodType
      * @param \DateTime $expectedStartDate
      */
+    #[DataProvider('startDateByPeriodType')]
+    #[Test]
     public function createPeriodConstraintsSetsStartDateForSpecificPeriod($periodType, $expectedStartDate)
     {
         $period = SI::SPECIFIC;
@@ -230,9 +226,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         $this->subject->createPeriodConstraints($this->query, $this->demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsSetsStartDateForSpecificPeriodFromDemand()
     {
         $period = SI::SPECIFIC;
@@ -263,9 +257,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         $this->subject->createPeriodConstraints($this->query, $this->demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsSetsEndDateForSpecificPeriodFromDemand()
     {
         $period = SI::SPECIFIC;
@@ -296,9 +288,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         $this->subject->createPeriodConstraints($this->query, $this->demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsGetsRespectEndDateFromDemand()
     {
         $this->demand->expects($this->once())
@@ -307,9 +297,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         $this->subject->createPeriodConstraints($this->query, $this->demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsAddsConstraintForFutureRespectingEndDate()
     {
         $period = SI::FUTURE_ONLY;
@@ -347,9 +335,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         $this->subject->createPeriodConstraints($this->query, $this->demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsAddsConstraintForPastRespectingEndDate()
     {
         $period = SI::PAST_ONLY;
@@ -387,9 +373,7 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
         $this->subject->createPeriodConstraints($this->query, $this->demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createPeriodConstraintsAddsConstraintForSpecificRespectingEndDate()
     {
         $startDate = new \DateTime('@' . 7000);
@@ -467,10 +451,9 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
     /**
      * The range starts at the shifted start and lasts the given duration;
      * the first day after the range is not included.
-     *
-     * @test
-     * @dataProvider specificRangeDataProvider
      */
+    #[DataProvider('specificRangeDataProvider')]
+    #[Test]
     public function createPeriodConstraintsCountsSpecificRangeFromShiftedStart(
         string $periodType,
         int $periodStart,

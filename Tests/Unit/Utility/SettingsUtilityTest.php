@@ -13,6 +13,7 @@ use TYPO3\CMS\Extbase\DomainObject\DomainObjectInterface;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -64,9 +65,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getValueByKeyInitiallyReturnsNull()
     {
         $config = [];
@@ -75,9 +74,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getValueByKeyReturnsStringValueIfFieldIsNotSet()
     {
         $key = 'foo';
@@ -92,9 +89,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getValueByKeyReturnsValueFromObjectByPath()
     {
         $mockParentObject = $this->getAccessibleMock(
@@ -124,9 +119,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getValueByKeyReturnsDefaultValueIfObjectByPathReturnsNull()
     {
         $mockParentObject = $this->getAccessibleMock(
@@ -150,9 +143,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getValueByKeyWrapsFieldValue()
     {
         $cObj = $this->getMockBuilder(ContentObjectRenderer::class)
@@ -185,9 +176,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function contentObjectRendererCanBeSet()
     {
         /** @var ContentObjectRenderer|MockObject $mockContentObjectRenderer */
@@ -201,9 +190,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getControllerKeyReturnsKeyIfSet()
     {
         $key = 'dummy';
@@ -218,9 +205,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getControllerKeyReturnsKeyByClassName()
     {
         $key = 'dummy';
@@ -231,9 +216,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileStorageInitiallyReturnsEmptyObjectStorage()
     {
         $config = [];
@@ -250,9 +233,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileStorageReturnsNonEmptyFileReferenceStorageFromObject()
     {
         $this->subject = $this->getAccessibleMock(
@@ -290,9 +271,7 @@ class SettingsUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileStorageReturnsStorageWithFileReferenceFromObject()
     {
         $this->subject = $this->getAccessibleMock(
@@ -322,9 +301,7 @@ class SettingsUtilityTest extends UnitTestCase
         $this->subject->getFileStorage($mockObject, $config);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileStorageAddsDefaultValueIfStorageFromObjectIsEmpty()
     {
         $defaultValue = 'bar';
@@ -360,9 +337,7 @@ class SettingsUtilityTest extends UnitTestCase
         $this->subject->getFileStorage($mockObject, $config);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFileStorageAddsAlwaysValue()
     {
         $defaultValue = 'bar';

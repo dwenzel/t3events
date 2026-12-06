@@ -5,6 +5,7 @@ namespace DWenzel\T3events\Tests\Controller;
 use DWenzel\T3events\Controller\CategoryRepositoryTrait;
 use DWenzel\T3events\Domain\Repository\CategoryRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -47,9 +48,7 @@ class CategoryRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function categoryRepositoryCanBeInjected()
     {
         /** @var CategoryRepository|\PHPUnit_Framework_MockObject_MockObject $categoryRepository */

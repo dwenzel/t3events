@@ -15,6 +15,8 @@ use DWenzel\T3events\Domain\Model\Notification;
 use DWenzel\T3events\Service\NotificationService;
 use TYPO3\CMS\Core\Resource\FileReference as CoreFileReference;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -75,11 +77,11 @@ class NotificationServiceTest extends UnitTestCase
         ];
     }
     /**
-     * @test
      * @param string $recipientArgument
      * @param array $expectedRecipients
-     * @dataProvider recipientDataProvider
      */
+    #[DataProvider('recipientDataProvider')]
+    #[Test]
     public function sendSetsRecipients($recipientArgument, $expectedRecipients)
     {
         $notification = new Notification();
@@ -97,11 +99,11 @@ class NotificationServiceTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @param string $recipient
      * @param array $expectedRecipients
-     * @dataProvider recipientDataProvider
      */
+    #[DataProvider('recipientDataProvider')]
+    #[Test]
     public function notifySetsRecipients($recipient, $expectedRecipients)
     {
         $this->subject = $this->getAccessibleMock(
@@ -130,9 +132,7 @@ class NotificationServiceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function renderPassesFormatAndFolderNameInTheExpectedOrder(): void
     {
         $this->subject = $this->getAccessibleMock(
@@ -149,9 +149,7 @@ class NotificationServiceTest extends UnitTestCase
         $this->subject->render('templateName', 'folderName', 'plain');
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTemplatePathAndFileNameUsesDefaultFolderIfFolderNameIsNull(): void
     {
         $configurationManager = $this->createMock(ConfigurationManagerInterface::class);
@@ -165,9 +163,7 @@ class NotificationServiceTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function sendReturnsTrueAndSetsSentAtIfMailerHasSentTheMessage(): void
     {
         $mailer = $this->createMock(Mailer::class);
@@ -184,9 +180,7 @@ class NotificationServiceTest extends UnitTestCase
         self::assertInstanceOf(\DateTime::class, $notification->getSentAt());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function sendReturnsFalseIfTransportFails(): void
     {
         $mailer = $this->createMock(Mailer::class);
@@ -203,9 +197,7 @@ class NotificationServiceTest extends UnitTestCase
         self::assertNull($notification->getSentAt());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function sendAttachesTheLocalFilesOfTheAttachments(): void
     {
         $resource = $this->createMock(CoreFileReference::class);

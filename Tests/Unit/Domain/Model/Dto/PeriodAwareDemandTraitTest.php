@@ -21,6 +21,9 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
      ***************************************************************/
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\CoversTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait.
@@ -32,8 +35,20 @@ use DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait;
  * @subpackage Events
  * @author Dirk Wenzel <wenzel@webfox01.de>
  * @author Michael Kasten <kasten@webfox01.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait
  */
+#[CoversTrait(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'getPeriod')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'setPeriod')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'getPeriodType')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'setPeriodType')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'getPeriodStart')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'setPeriodStart')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'setPeriodDuration')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'getPeriodDuration')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'getStartDate')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'setStartDate')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'getEndDate')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\PeriodAwareDemandTrait::class, 'setEndDate')]
 class PeriodAwareDemandTraitTest extends UnitTestCase
 {
 
@@ -55,19 +70,13 @@ class PeriodAwareDemandTraitTest extends UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     * @covers ::getPeriod
-     */
+    #[Test]
     public function getPeriodReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getPeriod());
     }
 
-    /**
-     * @test
-     * @covers ::setPeriod
-     */
+    #[Test]
     public function setPeriodForStringSetsDefaultEmptyString()
     {
         $this->fixture->setPeriod('');
@@ -77,10 +86,7 @@ class PeriodAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setPeriod
-     */
+    #[Test]
     public function setPeriodForStringSetsPeriod()
     {
         $this->fixture->setPeriod('foo');
@@ -90,19 +96,13 @@ class PeriodAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getPeriodType
-     */
+    #[Test]
     public function getPeriodTypeReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getPeriodType());
     }
 
-    /**
-     * @test
-     * @covers ::setPeriodType
-     */
+    #[Test]
     public function setPeriodTypeForStringSetsPeriodType()
     {
         $type = 'aType';
@@ -110,57 +110,39 @@ class PeriodAwareDemandTraitTest extends UnitTestCase
         $this->assertSame($type, $this->fixture->getPeriodType());
     }
 
-    /**
-     * @test
-     * @covers ::getPeriodStart
-     */
+    #[Test]
     public function getPeriodStartReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getPeriodStart());
     }
 
-    /**
-     * @test
-     * @covers ::setPeriodStart
-     */
+    #[Test]
     public function setPeriodStartForIntegerSetsPeriodStart()
     {
         $this->fixture->setPeriodStart(-5);
         $this->assertSame(-5, $this->fixture->getPeriodStart());
     }
 
-    /**
-     * @test
-     * @covers ::setPeriodDuration
-     */
+    #[Test]
     public function setPeriodDurationForIntegerSetsPeriodDuration()
     {
         $this->fixture->setPeriodDuration(-5);
         $this->assertSame(-5, $this->fixture->getPeriodDuration());
     }
 
-    /**
-     * @test
-     * @covers ::getPeriodDuration
-     */
+    #[Test]
     public function getPeriodDurationReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getPeriodDuration());
     }
 
-    /**
-     * @test
-     * @covers ::getStartDate
-     */
+    #[Test]
     public function getStartDateReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getStartDate());
     }
 
-    /**
-     * @test
-     * @covers ::setStartDate
-     */
+    #[Test]
     public function setStartDateForDateTimeSetsStartDate()
     {
         $date = new \DateTime();
@@ -168,19 +150,13 @@ class PeriodAwareDemandTraitTest extends UnitTestCase
         $this->assertSame($date, $this->fixture->getStartDate());
     }
 
-    /**
-     * @test
-     * @covers ::getEndDate
-     */
+    #[Test]
     public function getEndDateReturnsInitialNull()
     {
         $this->assertNull($this->fixture->getEndDate());
     }
 
-    /**
-     * @test
-     * @covers ::setEndDate
-     */
+    #[Test]
     public function setEndDateForDateTimeSetsEndDate()
     {
         $date = new \DateTime();
@@ -188,9 +164,7 @@ class PeriodAwareDemandTraitTest extends UnitTestCase
         $this->assertSame($date, $this->fixture->getEndDate());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function isRespectEndDateInitiallyReturnsFalse()
     {
         $this->assertFalse(
@@ -198,9 +172,7 @@ class PeriodAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function isRespectEndDateForBooleanCanBeSet()
     {
         $this->fixture->setRespectEndDate(true);

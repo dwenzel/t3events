@@ -7,6 +7,8 @@ use DWenzel\T3events\Domain\Model\Dto\EventDemand;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -50,9 +52,7 @@ class EventDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsReturnsEventDemand()
     {
         $mockDemand = $this->getMockEventDemand();
@@ -92,12 +92,12 @@ class EventDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider settablePropertiesDataProvider
      * @param string $propertyName
      * @param string|int $settingsValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('settablePropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsSetsSettableProperties($propertyName, $settingsValue, $expectedValue)
     {
         $settings = [
@@ -129,13 +129,13 @@ class EventDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider mappedPropertiesDataProvider
      * @param string $settingsKey
      * @param string $propertyName
      * @param string|int $settingsValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('mappedPropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsSetsMappedProperties($settingsKey, $propertyName, $settingsValue, $expectedValue)
     {
         $settings = [
@@ -167,11 +167,11 @@ class EventDemandFactoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider skippedPropertiesDataProvider
      * @param $propertyName
      * @param $propertyValue
      */
+    #[DataProvider('skippedPropertiesDataProvider')]
+    #[Test]
     public function createFromSettingsDoesNotSetSkippedValues($propertyName, $propertyValue = null)
     {
         $settings = [
@@ -188,9 +188,7 @@ class EventDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsPeriodTypeForSpecificPeriod()
     {
         $periodType = 'foo';
@@ -209,9 +207,7 @@ class EventDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsPeriodStartAndDurationIfPeriodTypeIsNotByDate()
     {
         $periodType = 'fooPeriodType-notByDate';
@@ -239,9 +235,7 @@ class EventDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsStartDateForPeriodTypeByDate()
     {
         $periodType = 'byDate';
@@ -265,9 +259,7 @@ class EventDemandFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createFromSettingsSetsEndDateForPeriodTypeByDate()
     {
         $periodType = 'byDate';

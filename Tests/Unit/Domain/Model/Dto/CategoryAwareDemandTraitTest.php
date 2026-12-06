@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\CategoryAwareDemandTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\CategoryAwareDemandTrait.
@@ -28,17 +29,13 @@ class CategoryAwareDemandTraitTest extends UnitTestCase
         unset($this->subject);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCategoriesReturnsInitialValueForString()
     {
         $this->assertNull($this->subject->getCategories());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCategoriesForStringSetsCategory()
     {
         $this->subject->setCategories('foo');

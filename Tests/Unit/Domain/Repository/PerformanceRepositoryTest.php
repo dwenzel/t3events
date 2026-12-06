@@ -15,6 +15,10 @@ use TYPO3\CMS\Extbase\Persistence\Generic\Qom\ConstraintInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\Query;
 use TYPO3\CMS\Extbase\Persistence\Generic\Typo3QuerySettings;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -40,13 +44,13 @@ use TYPO3\CMS\Extbase\Persistence\QueryInterface;
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
-
 /**
  * Class PerformanceRepositoryTest
  *
  * @package DWenzel\T3events\Tests\Unit\Domain\Repository
- * @coversDefaultClass \DWenzel\T3events\Domain\Repository\PerformanceRepository
  */
+#[CoversClass(\DWenzel\T3events\Domain\Repository\PerformanceRepository::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Repository\PerformanceRepository::class, 'createConstraintsFromDemand')]
 class PerformanceRepositoryTest extends UnitTestCase
 {
     use MockQueryTrait, MockObjectManagerTrait, MockQuerySettingsTrait;
@@ -68,10 +72,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandReturnsDefaultConstraints()
     {
         $demand = $this->getMockPerformanceDemand(['getEventLocations']);
@@ -100,10 +101,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCallsCreateStatusConstraints()
     {
         $this->subject = $this->getAccessibleMock(
@@ -122,9 +120,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandBuildsEventLocationConstraints()
     {
         $locationIds = '1,2,3';
@@ -151,9 +147,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesStatusConstraintsLogicalOr()
     {
         $this->subject = $this->getAccessibleMock(
@@ -181,9 +175,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesStatusConstraintsLogicalNotOr()
     {
         $this->subject = $this->getAccessibleMock(
@@ -215,9 +207,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeObjectInitiallySetsRespectStoragePageFalse()
     {
         $mockQuerySettings = $this->getMockQuerySettings(['setRespectStoragePage']);
@@ -230,9 +220,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->initializeObject();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeObjectSetsRespectStoragePageFromEmConfiguration()
     {
         $emSettings = [
@@ -275,11 +263,11 @@ class PerformanceRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider emptyDemandValuesDataProvider
      * @param string $getter
      * @param string|null $value
      */
+    #[DataProvider('emptyDemandValuesDataProvider')]
+    #[Test]
     public function createConstraintsFromDemandDoesNotCreateConstraintsForEmptyValues($getter, $value)
     {
         $this->subject = $this->getAccessibleMock(
@@ -339,14 +327,14 @@ class PerformanceRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider nonEmptyDemandValuesDataProvider
      * @param string $getter
      * @param string|null $demandValue
      * @param string $comparisonMethod
      * @param string $propertyName
      * @param int|string $operand
      */
+    #[DataProvider('nonEmptyDemandValuesDataProvider')]
+    #[Test]
     public function createConstraintsFromDemandCreateConstraintsForNonEmptyValues(
         $getter,
         $demandValue,
@@ -395,9 +383,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandSetsStoragePages()
     {
         $this->subject = $this->getAccessibleMock(
@@ -429,9 +415,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandCreatesPeriodConstraints()
     {
         $this->subject = $this->getAccessibleMock(
@@ -454,9 +438,7 @@ class PerformanceRepositoryTest extends UnitTestCase
         $this->subject->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesPeriodConstraintsLogicalAnd()
     {
         $this->subject = $this->getAccessibleMock(

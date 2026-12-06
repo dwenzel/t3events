@@ -21,6 +21,9 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
  ***************************************************************/
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\EventDemand;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\EventDemand.
@@ -32,8 +35,16 @@ use DWenzel\T3events\Domain\Model\Dto\EventDemand;
  * @subpackage Events
  * @author Dirk Wenzel <wenzel@webfox01.de>
  * @author Michael Kasten <kasten@webfox01.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\Dto\EventDemand
  */
+#[CoversClass(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'getGenre')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'setGenre')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'getVenue')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'setVenue')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'getEventType')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'setEventType')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'getCategoryConjunction')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Dto\EventDemand::class, 'setCategoryConjunction')]
 class EventDemandTest extends UnitTestCase
 {
 
@@ -53,48 +64,33 @@ class EventDemandTest extends UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     * @covers ::getGenre
-     */
+    #[Test]
     public function getGenreReturnsInitialNull()
     {
         $this->assertSame(null, $this->fixture->getGenre());
     }
 
-    /**
-     * @test
-     * @covers ::setGenre
-     */
+    #[Test]
     public function setGenreForStringSetsGenre()
     {
         $this->fixture->setGenre('1');
         $this->assertSame('1', $this->fixture->getGenre());
     }
 
-    /**
-     * @test
-     * @covers ::getVenue
-     */
+    #[Test]
     public function getVenueReturnsInitialNull()
     {
         $this->assertSame(null, $this->fixture->getVenue());
     }
 
-    /**
-     * @test
-     * @covers ::setVenue
-     */
+    #[Test]
     public function setVenueForStringSetsVenue()
     {
         $this->fixture->setVenue('1');
         $this->assertSame('1', $this->fixture->getVenue());
     }
 
-    /**
-     * @test
-     * @covers ::getEventType
-     */
+    #[Test]
     public function getEventTypeReturnsInitialNull()
     {
         $this->assertEquals(
@@ -103,10 +99,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setEventType
-     */
+    #[Test]
     public function setEventTypeForStringSetsEventType()
     {
         $this->fixture->setEventType('1,2,3');
@@ -117,10 +110,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getCategoryConjunction
-     */
+    #[Test]
     public function getCategoryConjunctionReturnsInitialNull()
     {
         $this->assertEquals(
@@ -129,10 +119,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setCategoryConjunction
-     */
+    #[Test]
     public function setCategoryConjunctionForStringSetsCategoryConjunction()
     {
         $this->fixture->setCategoryConjunction('asc');
@@ -143,9 +130,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getStartDateFieldForStringReturnsStartDateFieldConstant()
     {
         $this->assertSame(
@@ -154,9 +139,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEndDateFieldForStringReturnsEndDateFieldConstant()
     {
         $this->assertSame(
@@ -165,9 +148,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCategoriesInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -175,9 +156,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function categoriesCanBeSet()
     {
         $categories = '1,2,3';
@@ -188,9 +167,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAudienceFieldReturnsClassConstant()
     {
         $this->assertSame(
@@ -199,9 +176,7 @@ class EventDemandTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getStatusFieldReturnsStatusOfPerformances()
     {
         $this->assertSame('performances.status', $this->fixture->getStatusField());

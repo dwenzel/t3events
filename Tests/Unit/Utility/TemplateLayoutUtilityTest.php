@@ -15,6 +15,7 @@ namespace DWenzel\T3events\Tests\Unit\Utility;
  */
 use DWenzel\T3events\Utility\TemplateLayoutUtility;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Tests for  TemplateLayoutUtility
@@ -38,9 +39,7 @@ class TemplateLayoutUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasLayoutsInitiallyReturnsFalse()
     {
         $extensionKey = 'foo';
@@ -49,9 +48,7 @@ class TemplateLayoutUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasLayoutsReturnsTrueIfIssetInTYPO3ConfVars()
     {
         $extensionKey = 'foo';
@@ -63,12 +60,7 @@ class TemplateLayoutUtilityTest extends UnitTestCase
         unset($GLOBALS['TYPO3_CONF_VARS']['EXT'][$extensionKey]);
     }
 
-    /**
-     * @test
-     */
-    /**
-     * @test
-     */
+    #[Test]
     public function hasLayoutsReturnsTrueIfIssetInPagesTsConfig()
     {
         $extensionKey = 'foo';
@@ -89,9 +81,7 @@ class TemplateLayoutUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLayoutsInitiallyReturnsEmptyArray()
     {
         $this->assertSame(
@@ -100,9 +90,7 @@ class TemplateLayoutUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLayoutsReturnsValueFromTYPO3ConfVars()
     {
         $templateLayouts = [
@@ -117,9 +105,7 @@ class TemplateLayoutUtilityTest extends UnitTestCase
         unset($GLOBALS['TYPO3_CONF_VARS']['EXT'][$extensionKey]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLayoutsReturnsValueFromPageTSConfig()
     {
         $extensionKey = 'foo';

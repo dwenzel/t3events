@@ -13,6 +13,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Extbase\Service\ExtensionService;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -115,9 +116,7 @@ class FlashMessageTraitTest extends UnitTestCase
         return $mockExtensionService;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFlashMessageQueueInstantiatesQueue()
     {
         $namespace = 'fooNamespace';
@@ -154,9 +153,7 @@ class FlashMessageTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addFlashMessageEnqueuesMessage()
     {
         $messageBody = 'foo';

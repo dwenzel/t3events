@@ -27,6 +27,9 @@ use Nimut\TestingFramework\MockObject\AccessibleMockObjectInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
@@ -37,8 +40,10 @@ use DWenzel\T3events\Utility\SettingsInterface as SI;
  * @package TYPO3
  * @subpackage Events
  * @author Dirk Wenzel <dirk.wenzel@cps-it.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Repository\EventRepository
  */
+#[CoversClass(\DWenzel\T3events\Domain\Repository\EventRepository::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Repository\EventRepository::class, 'createConstraintsFromDemand')]
+#[CoversMethod(\DWenzel\T3events\Domain\Repository\EventRepository::class, 'createSearchConstraints')]
 class EventRepositoryTest extends UnitTestCase
 {
     use MockQueryTrait;
@@ -55,10 +60,7 @@ class EventRepositoryTest extends UnitTestCase
             [], [], '', false);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockEventDemand();
@@ -70,10 +72,7 @@ class EventRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCallsCreatePeriodConstraints()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -88,10 +87,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCallsCreateClassificationConstraints()
     {
         $this->fixture = $this->getAccessibleMock(EventRepository::class,
@@ -106,10 +102,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCallsCreateSearchConstraints()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -124,10 +117,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCallsCreateLocationConstraints()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -142,10 +132,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCallsCreateAudienceConstraints()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -160,10 +147,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesSearchConstraintsLogicalOr()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -185,10 +169,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesLocationConstraintsLogicalAnd()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -210,10 +191,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesAudienceConstraintsLogicalAnd()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -235,10 +213,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createConstraintsFromDemand($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesEachClassificationGroup()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -266,10 +241,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->assertSame([[$genreConstraints, 'OR'], [$venueConstraints, 'OR']], $calls);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandCombinesPeriodConstraintsLogicalAnd()
     {
         $this->fixture = $this->getAccessibleMock(
@@ -292,10 +264,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @covers ::createSearchConstraints
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createSearchConstraintsInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockEventDemand();
@@ -308,10 +279,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @covers ::createSearchConstraints
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createSearchConstraintsReturnsEmptyArrayForEmptySubject()
     {
         $demand = $this->getMockEventDemand(['getSearch']);
@@ -332,10 +302,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @covers ::createSearchConstraints
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createSearchConstraintsThrowsExceptionForMissingSearchFields()
     {
         $this->expectException(\UnexpectedValueException::class);
@@ -356,10 +325,7 @@ class EventRepositoryTest extends UnitTestCase
         $this->fixture->createSearchConstraints($query, $demand);
     }
 
-    /**
-     * @test
-     * @covers ::createSearchConstraints
-     */
+    #[Test]
     public function createSearchConstraintsThrowsExceptionForSearchFieldsNull()
     {
         $this->expectException(\UnexpectedValueException::class);
@@ -375,10 +341,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @covers ::createSearchConstraints
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createSearchConstraintsCreatesConstraints()
     {
         $demand = $this->getMockEventDemand(['getSearch']);
@@ -417,9 +382,7 @@ class EventRepositoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createCategoryConstraintsInitiallyReturnsEmptyArray()
     {
         $query = $this->getMockQuery();
@@ -431,9 +394,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createCategoryConstraintsCreatesGenreConstraints()
     {
         $genreList = '1,2';
@@ -460,9 +423,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createCategoryConstraintsCreatesVenueConstraints()
     {
         $venueList = '1,2';
@@ -489,9 +452,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createCategoryConstraintsCreatesEventTypeConstraints()
     {
         $eventTypeList = '1,2';
@@ -518,9 +481,9 @@ class EventRepositoryTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException
      */
+    #[Test]
     public function createCategoryConstraintsCreatesCategoryConstraints()
     {
         $categoryList = '1,2';

@@ -17,6 +17,7 @@ namespace DWenzel\T3events\Tests\Controller;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Controller\PersistenceManagerTrait;
 use TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class PersistenceManagerTraitTest
@@ -41,9 +42,7 @@ class PersistenceManagerTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function persistenceManagerCanBeInjected()
     {
         $persistenceManager = $this->getMockForAbstractClass(

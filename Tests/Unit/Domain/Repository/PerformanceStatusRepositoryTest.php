@@ -24,6 +24,7 @@ use DWenzel\T3events\Domain\Repository\PerformanceStatusRepository;
 use DWenzel\T3events\Tests\Unit\Domain\Model\Dto\MockDemandTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\PerformanceStatusRepository.
@@ -46,9 +47,7 @@ class PerformanceStatusRepositoryTest extends UnitTestCase
             [], [], '', false);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function createConstraintsFromDemandInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockDemand();

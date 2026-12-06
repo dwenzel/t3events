@@ -22,6 +22,8 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\Search;
 use DWenzel\T3events\Domain\Model\Dto\SearchAwareDemandTrait;
+use PHPUnit\Framework\Attributes\CoversTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\SearchAwareDemandTrait.
@@ -33,8 +35,8 @@ use DWenzel\T3events\Domain\Model\Dto\SearchAwareDemandTrait;
  * @subpackage Events
  * @author Dirk Wenzel <wenzel@webfox01.de>
  * @author Michael Kasten <kasten@webfox01.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\Dto\SearchAwareDemandTrait
  */
+#[CoversTrait(\DWenzel\T3events\Domain\Model\Dto\SearchAwareDemandTrait::class)]
 class SearchAwareDemandTraitTest extends UnitTestCase
 {
 
@@ -49,9 +51,7 @@ class SearchAwareDemandTraitTest extends UnitTestCase
         $this->subject = $this->getMockForTrait(SearchAwareDemandTrait::class);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSearchInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -59,9 +59,7 @@ class SearchAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSearchForObjectSetsSearch()
     {
         $search = new Search();

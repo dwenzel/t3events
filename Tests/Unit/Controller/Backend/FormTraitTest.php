@@ -8,6 +8,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\VersionNumberUtility;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 class FormTraitTest extends UnitTestCase
 {
@@ -50,10 +52,10 @@ class FormTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider getModuleKeyReturnsGetParameterDataProvider
      * @param string $expectedValue
      */
+    #[DataProvider('getModuleKeyReturnsGetParameterDataProvider')]
+    #[Test]
     public function getModuleKeyReturnsGetParameter(string $expectedValue) {
         self::assertSame(
             $expectedValue,

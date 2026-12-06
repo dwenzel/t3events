@@ -9,6 +9,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Core\Core\ApplicationContext;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Lang\LanguageService;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -70,9 +71,7 @@ class PeriodConstraintLegendTest extends UnitTestCase
             ->onlyMethods(['get'])->getMock();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeThrowsMissingFileException()
     {
         // Re-create subject without mocking any methods so the real initialize() runs.
@@ -88,9 +87,9 @@ class PeriodConstraintLegendTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \DWenzel\T3events\MissingFileException
      */
+    #[Test]
     public function initializeSetsDataProvider()
     {
         $this->subject = $this->getMockBuilder(PeriodConstraintLegend::class)
@@ -123,9 +122,7 @@ class PeriodConstraintLegendTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getDataProviderFactoryReturnsFactory()
     {
         $this->assertInstanceOf(
@@ -134,9 +131,7 @@ class PeriodConstraintLegendTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function renderUpdatesLayers()
     {
         $this->subject = $this->getMockBuilder(PeriodConstraintLegend::class)
@@ -167,9 +162,7 @@ class PeriodConstraintLegendTest extends UnitTestCase
         $this->subject->render($params);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function renderSetsLabels()
     {
         $this->subject = $this->getMockBuilder(PeriodConstraintLegend::class)

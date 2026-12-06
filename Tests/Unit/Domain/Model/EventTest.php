@@ -32,6 +32,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Event.
@@ -49,17 +50,13 @@ class EventTest extends UnitTestCase
         $this->subject = new Event();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getHeadlineReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getHeadline());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setHeadlineForStringSetsHeadline()
     {
         $this->subject->setHeadline('Conceived at T3CON10');
@@ -70,9 +67,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSubtitleReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -80,9 +75,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSubtitleForStringSetsSubtitle()
     {
         $this->subject->setSubtitle('Conceived at T3CON10');
@@ -93,9 +86,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTeaserForStringReturnsInitiallyNull()
     {
         $this->assertNull(
@@ -103,9 +94,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTeaserForStringSetsTeaser()
     {
         $this->subject->setTeaser('foo');
@@ -116,9 +105,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getDescriptionReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -126,9 +113,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setDescriptionForStringSetsDescription()
     {
         $this->subject->setDescription('Conceived at T3CON10');
@@ -139,9 +124,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getKeywordsReturnsInitialValueForString()
     {
         $this->assertNull(
@@ -149,9 +132,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setKeywordsForStringSetsKeywords()
     {
         $this->subject->setKeywords('Conceived at T3CON10');
@@ -162,9 +143,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getImagesReturnsInitialValueForObjectStorageContainingImages()
     {
         $newObjectStorage = new ObjectStorage();
@@ -174,9 +153,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setImagesForObjectStorageContainingImagesSetsImages()
     {
         $images = new FileReference();
@@ -190,9 +167,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addImagesToObjectStorageHoldingImages()
     {
         $images = new FileReference();
@@ -206,9 +181,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeImagesFromObjectStorageHoldingImages()
     {
         $images = new FileReference();
@@ -224,9 +197,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFilesReturnsInitialValueForObjectStorageContainingFiles()
     {
         $newObjectStorage = new ObjectStorage();
@@ -236,9 +207,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setFilesForObjectStorageContainingFilesSetsFiles()
     {
         $files = new FileReference();
@@ -252,9 +221,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addFilesToObjectStorageHoldingFiles()
     {
         $files = new FileReference();
@@ -268,9 +235,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeFilesFromObjectStorageHoldingFiles()
     {
         $files = new FileReference();
@@ -286,9 +251,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getRelatedReturnsInitialValueForObjectStorageContainingRelated()
     {
         $newObjectStorage = new ObjectStorage();
@@ -298,9 +261,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setRelatedForObjectStorageContainingRelatedSetsRelated()
     {
         $related = new Event();
@@ -314,9 +275,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addRelatedToObjectStorageHoldingRelated()
     {
         $related = new Event();
@@ -330,9 +289,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeRelatedFromObjectStorageHoldingRelated()
     {
         $related = new Event();
@@ -348,9 +305,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getGenreReturnsInitialValueForObjectStorageContainingGenre()
     {
         $newObjectStorage = new ObjectStorage();
@@ -360,9 +315,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setGenreForObjectStorageContainingGenreSetsGenre()
     {
         $genre = new Genre();
@@ -376,9 +329,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addGenreToObjectStorageHoldingGenre()
     {
         $genre = new Genre();
@@ -392,9 +343,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeGenreFromObjectStorageHoldingGenre()
     {
         $genre = new Genre();
@@ -410,9 +359,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getVenueReturnsInitialValueForObjectStorageContainingVenue()
     {
         $newObjectStorage = new ObjectStorage();
@@ -422,9 +369,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setVenueForObjectStorageContainingVenueSetsVenue()
     {
         $venue = new Venue();
@@ -438,9 +383,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addVenueToObjectStorageHoldingVenue()
     {
         $venue = new Venue();
@@ -454,9 +397,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeVenueFromObjectStorageHoldingVenue()
     {
         $venue = new Venue();
@@ -472,9 +413,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEventTypeReturnsInitialValueForEventType()
     {
         $this->assertEquals(
@@ -483,9 +422,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setEventTypeForEventTypeSetsEventType()
     {
         $dummyObject = new EventType();
@@ -497,9 +434,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPerformancesReturnsInitialValueForObjectStorageContainingPerformance()
     {
         $newObjectStorage = new ObjectStorage();
@@ -509,9 +444,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPerformancesForObjectStorageContainingPerformanceSetsPerformances()
     {
         $performance = new Performance();
@@ -525,9 +458,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addPerformanceToObjectStorageHoldingPerformances()
     {
         $performance = new Performance();
@@ -541,9 +472,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removePerformanceFromObjectStorageHoldingPerformances()
     {
         $performance = new Performance();
@@ -559,9 +488,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOrganizerReturnsInitialValueForOrganizer()
     {
         $this->assertEquals(
@@ -570,9 +497,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setOrganizerForOrganizerSetsOrganizer()
     {
         $dummyObject = new Organizer();
@@ -584,9 +509,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEarliestDateReturnsInitiallyNull()
     {
         $this->assertNull($this->subject->getEarliestDate());
@@ -614,9 +537,7 @@ class EventTest extends UnitTestCase
             ->getMock();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEarliestDateReturnsEarliestDate()
     {
         $earliestDate = new \DateTime('@1');
@@ -636,17 +557,13 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getHiddenReturnsInitialyNull()
     {
         $this->assertSame(0, $this->subject->getHidden());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setHiddenForIntegerSetsHidden()
     {
         $this->subject->setHidden(3);
@@ -656,9 +573,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAudienceReturnsInitialValueForObjectStorageContainingAudience()
     {
         $newObjectStorage = new ObjectStorage();
@@ -668,9 +583,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setAudienceForObjectStorageContainingAudienceSetsAudience()
     {
         $audience = new Audience();
@@ -684,9 +597,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addAudienceToObjectStorageHoldingAudience()
     {
         $audience = new Audience();
@@ -700,9 +611,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeAudienceFromObjectStorageHoldingAudience()
     {
         $audience = new Audience();
@@ -718,9 +627,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getNewUntilInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -728,9 +635,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function newUntilCanBeSet()
     {
         $date = new \DateTime();
@@ -742,9 +647,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getArchiveDateInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -752,9 +655,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function archiveDateCanBeSet()
     {
         $date = new \DateTime();
@@ -766,9 +667,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getContentElementsReturnsInitialValueForObjectStorageContainingContentElements()
     {
         $newObjectStorage = new ObjectStorage();
@@ -778,9 +677,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setContentElementsForObjectStorageContainingContentElementSetsContentElements()
     {
         $contentElements = new Content();
@@ -794,9 +691,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function addContentElementToObjectStorageHoldingContentElements()
     {
         $contentElements = new Content();
@@ -810,9 +705,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function removeContentElementFromObjectStorageHoldingContentElements()
     {
         $contentElements = new Content();
@@ -828,9 +721,7 @@ class EventTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getRelatedSchedulesInitiallyReturnsEmptyObjectStorage()
     {
         $emptyObjectStorage = new ObjectStorage();

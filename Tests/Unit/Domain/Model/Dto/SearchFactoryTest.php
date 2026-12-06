@@ -9,6 +9,7 @@ use Nimut\TestingFramework\MockObject\AccessibleMockObjectInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Object\ObjectManager;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -45,9 +46,7 @@ class SearchFactoryTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSetsSearchFields()
     {
         $subject = 'foo';
@@ -69,9 +68,7 @@ class SearchFactoryTest extends UnitTestCase
         $this->subject->get($searchRequest, $settings);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSetsSearchSubject()
     {
         $subject = 'foo';
@@ -93,9 +90,7 @@ class SearchFactoryTest extends UnitTestCase
         $this->subject->get($searchRequest, $settings);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSetsLocationAndRadius()
     {
         $location = 'foo';

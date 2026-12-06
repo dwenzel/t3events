@@ -4,6 +4,7 @@ namespace DWenzel\T3events\Tests\Controller;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Controller\EventTypeRepositoryTrait;
 use DWenzel\T3events\Domain\Repository\EventTypeRepository;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -40,9 +41,7 @@ class EventTypeRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function eventTypeRepositoryCanBeInjected()
     {
         /** @var EventTypeRepository|\PHPUnit_Framework_MockObject_MockObject $eventTypeRepository */

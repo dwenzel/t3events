@@ -4,6 +4,7 @@ namespace DWenzel\T3events\Tests\Controller;
 
 use DWenzel\T3events\Domain\Repository\CompanyRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -40,9 +41,7 @@ class CompanyRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function companyRepositoryCanBeInjected()
     {
         /** @var CompanyRepository|\PHPUnit_Framework_MockObject_MockObject $companyRepository */

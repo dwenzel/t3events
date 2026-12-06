@@ -26,6 +26,9 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 use DWenzel\T3events\Domain\Model\Event;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Performance.
@@ -37,8 +40,51 @@ use DWenzel\T3events\Domain\Model\Event;
  * @subpackage Events
  * @author Dirk Wenzel <wenzel@webfox01.de>
  * @author Michael Kasten <kasten@webfox01.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Model\Performance
  */
+#[CoversClass(\DWenzel\T3events\Domain\Model\Performance::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getDate')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setDate')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getEndDate')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setEndDate')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getAdmission')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setAdmission')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getBegin')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setBegin')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getEnd')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setEnd')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getStatusInfo')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setStatusInfo')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getExternalProviderLink')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setExternalProviderLink')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getAdditionalLink')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setAdditionalLink')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getProviderType')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setProviderType')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getImage')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setImage')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getImages')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setImages')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'addImages')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'removeImages')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getPlan')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setPlan')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getNoHandlingFee')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'isNoHandlingFee')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setNoHandlingFee')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getPriceNotice')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setPriceNotice')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getEventLocation')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setEventLocation')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getTicketClass')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setTicketClass')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'addTicketClass')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'removeTicketClass')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getStatus')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setStatus')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getHidden')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setHidden')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'getEvent')]
+#[CoversMethod(\DWenzel\T3events\Domain\Model\Performance::class, 'setEvent')]
 class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
 {
     /**
@@ -57,19 +103,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     * @covers ::getDate
-     */
+    #[Test]
     public function getDateReturnsInitialValueForDateTime()
     {
         $this->assertNull($this->fixture->getDate());
     }
 
-    /**
-     * @test
-     * @covers ::setDate
-     */
+    #[Test]
     public function setDateForDateTimeSetsDate()
     {
         $date = new \DateTime();
@@ -80,19 +120,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getEndDate
-     */
+    #[Test]
     public function getEndDateReturnsInitialValueForDateTime()
     {
         $this->assertNull($this->fixture->getEndDate());
     }
 
-    /**
-     * @test
-     * @covers ::setEndDate
-     */
+    #[Test]
     public function setEndDateForDateTimeSetsEndDate()
     {
         $endDate = new \DateTime();
@@ -103,19 +137,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getAdmission
-     */
+    #[Test]
     public function getAdmissionReturnsInitialValueForInt()
     {
         $this->assertNull($this->fixture->getAdmission());
     }
 
-    /**
-     * @test
-     * @covers ::setAdmission
-     */
+    #[Test]
     public function setAdmissionForIntSetsAdmission()
     {
         $this->fixture->setAdmission(99);
@@ -125,19 +153,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getBegin
-     */
+    #[Test]
     public function getBeginReturnsInitialValueForInt()
     {
         $this->assertNull($this->fixture->getBegin());
     }
 
-    /**
-     * @test
-     * @covers ::setBegin
-     */
+    #[Test]
     public function setBeginForIntSetsBegin()
     {
         $this->fixture->setBegin(9999);
@@ -147,19 +169,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getEnd
-     */
+    #[Test]
     public function getEndReturnsInitialValueForInt()
     {
         $this->assertNull($this->fixture->getEnd());
     }
 
-    /**
-     * @test
-     * @covers ::setEnd
-     */
+    #[Test]
     public function setEndForIntSetsEnd()
     {
         $this->fixture->setEnd(123);
@@ -169,19 +185,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getStatusInfo
-     */
+    #[Test]
     public function getStatusInfoReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getStatusInfo());
     }
 
-    /**
-     * @test
-     * @covers ::setStatusInfo
-     */
+    #[Test]
     public function setStatusInfoForStringSetsStatusInfo()
     {
         $this->fixture->setStatusInfo('Conceived at T3CON10');
@@ -192,19 +202,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getExternalProviderLink
-     */
+    #[Test]
     public function getExternalProviderLinkReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getExternalProviderLink());
     }
 
-    /**
-     * @test
-     * @covers ::setExternalProviderLink
-     */
+    #[Test]
     public function setExternalProviderLinkForStringSetsExternalProviderLink()
     {
         $this->fixture->setExternalProviderLink('Conceived at T3CON10');
@@ -215,19 +219,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getAdditionalLink
-     */
+    #[Test]
     public function getAdditionalLinkReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getAdditionalLink());
     }
 
-    /**
-     * @test
-     * @covers ::setAdditionalLink
-     */
+    #[Test]
     public function setAdditionalLinkForStringSetsAdditionalLink()
     {
         $this->fixture->setAdditionalLink('Conceived at T3CON10');
@@ -238,10 +236,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getProviderType
-     */
+    #[Test]
     public function getProviderTypeReturnsInitialValueForInteger()
     {
         $this->assertSame(
@@ -250,10 +245,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setProviderType
-     */
+    #[Test]
     public function setProviderTypeForIntegerSetsProviderType()
     {
         $this->fixture->setProviderType(12);
@@ -264,19 +256,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getImage
-     */
+    #[Test]
     public function getImageReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getImage());
     }
 
-    /**
-     * @test
-     * @covers ::setImage
-     */
+    #[Test]
     public function setImageForStringSetsImage()
     {
         $this->fixture->setImage('Conceived at T3CON10');
@@ -287,10 +273,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getImages
-     */
+    #[Test]
     public function getImagesReturnsInitialValueForObjectStorageContainingImages()
     {
         $newObjectStorage = new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
@@ -300,10 +283,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setImages
-     */
+    #[Test]
     public function setImagesForObjectStorageContainingImagesSetsImages()
     {
         $images = new \TYPO3\CMS\Extbase\Domain\Model\FileReference();
@@ -317,10 +297,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::addImages
-     */
+    #[Test]
     public function addImagesToObjectStorageHoldingImages()
     {
         $images = new \TYPO3\CMS\Extbase\Domain\Model\FileReference();
@@ -334,10 +311,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::removeImages
-     */
+    #[Test]
     public function removeImagesFromObjectStorageHoldingImages()
     {
         $images = new \TYPO3\CMS\Extbase\Domain\Model\FileReference();
@@ -353,10 +327,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getPlan
-     */
+    #[Test]
     public function getPlanReturnsInitialValueForString()
     {
         $this->assertInstanceOf(
@@ -366,10 +337,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         $this->assertCount(0, $this->fixture->getPlan());
     }
 
-    /**
-     * @test
-     * @covers ::setPlan
-     */
+    #[Test]
     public function setPlanForStringSetsPlan()
     {
         $planStorage = new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
@@ -382,10 +350,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getNoHandlingFee
-     */
+    #[Test]
     public function getNoHandlingFeeReturnsInitialValueForBoolean()
     {
         $this->assertSame(
@@ -394,10 +359,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::isNoHandlingFee
-     */
+    #[Test]
     public function isNoHandlingFeeReturnsInitialValueForBoolean()
     {
         $this->assertSame(
@@ -406,10 +368,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::isNoHandlingFee
-     */
+    #[Test]
     public function isNoHandlingFeeForBooleanReturnsCorrectValueForBoolean()
     {
         $this->fixture->setNoHandlingFee(true);
@@ -420,10 +379,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setNoHandlingFee
-     */
+    #[Test]
     public function setNoHandlingFeeForBooleanSetsNoHandlingFee()
     {
         $this->fixture->setNoHandlingFee(true);
@@ -434,19 +390,13 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getPriceNotice
-     */
+    #[Test]
     public function getPriceNoticeReturnsInitialValueForString()
     {
         $this->assertNull($this->fixture->getPriceNotice());
     }
 
-    /**
-     * @test
-     * @covers ::setPriceNotice
-     */
+    #[Test]
     public function setPriceNoticeForStringSetsPriceNotice()
     {
         $this->fixture->setPriceNotice('Conceived at T3CON10');
@@ -457,10 +407,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getEventLocation
-     */
+    #[Test]
     public function getEventLocationReturnsInitialValueForEventLocation()
     {
         $this->assertEquals(
@@ -469,10 +416,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setEventLocation
-     */
+    #[Test]
     public function setEventLocationForEventLocationSetsEventLocation()
     {
         $dummyObject = new \DWenzel\T3events\Domain\Model\EventLocation();
@@ -484,10 +428,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getTicketClass
-     */
+    #[Test]
     public function getTicketClassReturnsInitialValueForObjectStorageContainingTicketClass()
     {
         $newObjectStorage = new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
@@ -497,10 +438,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setTicketClass
-     */
+    #[Test]
     public function setTicketClassForObjectStorageContainingTicketClassSetsTicketClass()
     {
         $ticketClas = new \DWenzel\T3events\Domain\Model\TicketClass();
@@ -514,10 +452,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::addTicketClass
-     */
+    #[Test]
     public function addTicketClassToObjectStorageHoldingTicketClass()
     {
         $ticketClass = new \DWenzel\T3events\Domain\Model\TicketClass();
@@ -531,10 +466,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::removeTicketClass
-     */
+    #[Test]
     public function removeTicketClassFromObjectStorageHoldingTicketClass()
     {
         $ticketClass = new \DWenzel\T3events\Domain\Model\TicketClass();
@@ -550,10 +482,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getStatus
-     */
+    #[Test]
     public function getStatusReturnsInitialValueForPerformanceStatus()
     {
         $this->assertEquals(
@@ -562,10 +491,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setStatus
-     */
+    #[Test]
     public function setStatusForPerformanceStatusSetsStatus()
     {
         $dummyObject = new \DWenzel\T3events\Domain\Model\PerformanceStatus();
@@ -577,29 +503,20 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::getHidden
-     */
+    #[Test]
     public function getHiddenForIntegerReturnsInitialNull()
     {
         $this->assertSame(0, $this->fixture->getHidden());
     }
 
-    /**
-     * @test
-     * @covers ::setHidden
-     */
+    #[Test]
     public function setHiddenForIntegerSetsHidden()
     {
         $this->fixture->setHidden(1);
         $this->assertSame(1, $this->fixture->getHidden());
     }
 
-    /**
-     * @test
-     * @covers ::getEvent
-     */
+    #[Test]
     public function getEventForObjectInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -607,10 +524,7 @@ class PerformanceTest extends \Nimut\TestingFramework\TestCase\UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::setEvent
-     */
+    #[Test]
     public function setEventForObjectSetsEvent()
     {
         $event = new Event();

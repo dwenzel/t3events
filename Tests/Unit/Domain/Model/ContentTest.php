@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Content;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -47,9 +48,7 @@ class ContentTest extends UnitTestCase
         $this->ttContentDomainModelInstance = new Content();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function crdateCanBeSet()
     {
         $fieldValue = new \DateTime();
@@ -57,9 +56,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getCrdate());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function tstampCanBeSet()
     {
         $fieldValue = new \DateTime();
@@ -67,9 +64,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getTstamp());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cTypeCanBeSet()
     {
         $fieldValue = 'fo123';
@@ -77,9 +72,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getCType());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function headerCanBeSet()
     {
         $fieldValue = 'fo123';
@@ -87,9 +80,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getHeader());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function headerPositionCanBeSet()
     {
         $fieldValue = 'fo123';
@@ -97,9 +88,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getHeaderPosition());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function bodytextCanBeSet()
     {
         $fieldValue = 'fo123';
@@ -107,9 +96,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getBodytext());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function colPosCanBeSet()
     {
         $fieldValue = 1;
@@ -117,9 +104,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getColPos());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageCanBeSet()
     {
         $fieldValue = 'fo123';
@@ -127,9 +112,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImage());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageWidthCanBeSet()
     {
         $fieldValue = 123;
@@ -137,9 +120,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImagewidth());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageOrientCanBeSet()
     {
         $fieldValue = 123;
@@ -147,9 +128,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImageorient());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageCaptionCanBeSet()
     {
         $fieldValue = 'Test123';
@@ -157,9 +136,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImagecaption());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageColsCanBeSet()
     {
         $fieldValue = 123;
@@ -167,9 +144,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImagecols());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageBorderCanBeSet()
     {
         $fieldValue = 123;
@@ -177,9 +152,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImageborder());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function mediaCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -187,9 +160,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getMedia());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function layoutCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -197,9 +168,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getLayout());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function colsCanBeSet()
     {
         $fieldValue = 123;
@@ -207,9 +176,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getCols());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function subheaderCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -217,9 +184,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getSubheader());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function headerLinkCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -227,9 +192,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getHeaderLink());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageLinkCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -237,9 +200,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImageLink());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageZoomCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -247,9 +208,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getImageZoom());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function altTextCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -257,9 +216,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getAltText());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function titleTextCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -267,9 +224,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getTitleText());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function headerLayoutCanBeSet()
     {
         $fieldValue = 'Test 123';
@@ -277,9 +232,7 @@ class ContentTest extends UnitTestCase
         $this->assertEquals($fieldValue, $this->ttContentDomainModelInstance->getHeaderLayout());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function listTypeCanBeSet()
     {
         $fieldValue = 'Test 123';

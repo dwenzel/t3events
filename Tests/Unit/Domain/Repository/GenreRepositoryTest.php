@@ -26,13 +26,17 @@ use DWenzel\T3events\Tests\Unit\Domain\Model\Dto\MockDemandTrait;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Repository\GenreRepository.
  *
  * @author Dirk Wenzel <dirk.wenzel@cps-it.de>
- * @coversDefaultClass \DWenzel\T3events\Domain\Repository\GenreRepository
  */
+#[CoversClass(\DWenzel\T3events\Domain\Repository\GenreRepository::class)]
+#[CoversMethod(\DWenzel\T3events\Domain\Repository\GenreRepository::class, 'createConstraintsFromDemand')]
 class GenreRepositoryTest extends UnitTestCase
 {
     use MockDemandTrait, MockQueryTrait;
@@ -50,10 +54,7 @@ class GenreRepositoryTest extends UnitTestCase
             [], [], '', false);
     }
 
-    /**
-     * @test
-     * @covers ::createConstraintsFromDemand
-     */
+    #[Test]
     public function createConstraintsFromDemandInitiallyReturnsEmptyArray()
     {
         $demand = $this->getMockDemand();

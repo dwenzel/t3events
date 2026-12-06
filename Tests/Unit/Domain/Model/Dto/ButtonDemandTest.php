@@ -4,6 +4,7 @@ namespace DWenzel\T3events\Tests;
 use DWenzel\T3events\Domain\Model\Dto\ButtonDemand;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Core\Imaging\IconSize;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -38,16 +39,12 @@ class ButtonDemandTest extends  UnitTestCase
         $this->subject = new ButtonDemand();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTableInitiallyReturnsNull() {
         $this->assertSame('', $this->subject->getTable());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTableForStringSetsTable() {
         $table = 'foo';
         $this->subject->setTable($table);
@@ -57,16 +54,12 @@ class ButtonDemandTest extends  UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getActionInitiallyReturnsNull() {
         $this->assertSame('', $this->subject->getAction());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setActionForStringSetsAction() {
         $action = 'foo';
         $this->subject->setAction($action);
@@ -76,16 +69,12 @@ class ButtonDemandTest extends  UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOverlayInitiallyReturnsNull() {
         $this->assertSame('', $this->subject->getOverlay());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setOverlayForStringSetsOverlay() {
         $overlay = 'foo';
         $this->subject->setOverlay($overlay);
@@ -95,17 +84,13 @@ class ButtonDemandTest extends  UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLabelKeyInitiallyReturnsNull()
     {
         $this->assertSame('', $this->subject->getLabelKey());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLabelKeyForStringSetsLabelKey()
     {
         $labelKey = 'foo';
@@ -116,17 +101,13 @@ class ButtonDemandTest extends  UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getIconKeyInitiallyReturnsNull()
     {
         $this->assertSame('', $this->subject->getIconKey());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setIconKeyForStringSetsIconKey()
     {
         $iconKey = 'foo';
@@ -137,9 +118,7 @@ class ButtonDemandTest extends  UnitTestCase
         );
     }
 
-     /**
-     * @test
-     */
+     #[Test]
     public function getIconSizeInitiallyDefaultValue()
     {
         $this->assertSame(
@@ -148,9 +127,7 @@ class ButtonDemandTest extends  UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setIconSizeForStringSetsIconSize()
     {
         $iconSize = IconSize::SMALL;

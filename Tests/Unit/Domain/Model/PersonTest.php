@@ -25,6 +25,7 @@ use DWenzel\T3events\Domain\Model\PersonType;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Person.
@@ -42,17 +43,13 @@ class PersonTest extends UnitTestCase
         $this->subject = new Person();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getGenderReturnsInitialValueForInteger()
     {
         $this->assertSame(0, $this->subject->getGender());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setGenderForIntegerSetsGender()
     {
         $this->subject->setGender(12);
@@ -64,17 +61,13 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getFirstNameReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getFirstName());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setFirstNameForStringSetsFirstName()
     {
         $this->subject->setFirstName('Conceived at T3CON10');
@@ -86,17 +79,13 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLastNameReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getLastName());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLastNameForStringSetsLastName()
     {
         $this->subject->setLastName('Conceived at T3CON10');
@@ -108,17 +97,13 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getNameReturnsInitialValueForString()
     {
         $this->assertSame('', $this->subject->getName());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNameForStringSetsName()
     {
         $this->subject->setName('Conceived at T3CON10');
@@ -130,9 +115,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getAddressReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -141,9 +124,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setAddressForStringSetsAddress()
     {
         $this->subject->setAddress('Conceived at T3CON10');
@@ -155,9 +136,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getZipReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -166,9 +145,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setZipForStringSetsZip()
     {
         $this->subject->setZip('Conceived at T3CON10');
@@ -180,9 +157,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getCityReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -191,9 +166,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setCityForStringSetsCity()
     {
         $this->subject->setCity('Conceived at T3CON10');
@@ -205,9 +178,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPhoneReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -216,9 +187,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPhoneForStringSetsPhone()
     {
         $this->subject->setPhone('Conceived at T3CON10');
@@ -230,9 +199,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getEmailReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -241,9 +208,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setEmailForStringSetsEmail()
     {
         $this->subject->setEmail('Conceived at T3CON10');
@@ -255,9 +220,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getPersonTypeInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -265,9 +228,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setPersonTypeForObjectSetsPersonType()
     {
         $personType = new PersonType();
@@ -279,9 +240,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getBirthdayForDateTimeReturnsInitiallyNull()
     {
         $this->assertNull(
@@ -289,9 +248,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function birthdayCanBeSet()
     {
         $date = new \DateTime();
@@ -302,9 +259,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTypeReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -313,9 +268,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function typeCanBeSet()
     {
         $type = 'foo';
@@ -327,17 +280,13 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getWwwInitiallyReturnsNull()
     {
         $this->assertSame('', $this->subject->getWww());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function wwwCanBeSet()
     {
         $www = 'foo';
@@ -349,17 +298,13 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTitleInitiallyReturnsNull()
     {
         $this->assertSame('', $this->subject->getTitle());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function titleCanBeSet()
     {
         $title = 'foo';
@@ -371,9 +316,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getImagesInitiallyReturnsEmptyObjectStorage()
     {
         $emptyObjectStorage = new ObjectStorage();
@@ -385,9 +328,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imagesCanBeSet()
     {
         $emptyObjectStorage = new ObjectStorage();
@@ -399,9 +340,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageCanBeAdded()
     {
         $this->subject->initializeObject();
@@ -413,9 +352,7 @@ class PersonTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function imageCanBeRemoved()
     {
         $this->subject->initializeObject();

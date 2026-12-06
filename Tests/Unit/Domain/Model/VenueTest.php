@@ -23,6 +23,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model;
 
 use DWenzel\T3events\Domain\Model\Venue;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Venue.
@@ -54,9 +55,7 @@ class VenueTest extends UnitTestCase
         unset($this->fixture);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getTitleReturnsInitialValueForString()
     {
         $this->assertSame(
@@ -65,9 +64,7 @@ class VenueTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setTitleForStringSetsTitle()
     {
         $this->fixture->setTitle('Conceived at T3CON10');
@@ -78,9 +75,7 @@ class VenueTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getLinkReturnsInitiallyNull()
     {
         $this->assertSame(
@@ -89,9 +84,7 @@ class VenueTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setLinkForStringSetsLink()
     {
         $link = 'foo';

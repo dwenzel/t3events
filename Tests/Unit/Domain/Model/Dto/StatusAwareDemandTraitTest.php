@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\StatusAwareDemandTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Domain\Model\Dto\StatusAwareDemandTrait.
@@ -28,17 +29,13 @@ class StatusAwareDemandTraitTest extends UnitTestCase
         unset($this->subject);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getStatusReturnsInitialNull()
     {
         $this->assertSame(null, $this->subject->getStatus());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setStatusForPerformanceStatusSetsStatus()
     {
         $status = new \DWenzel\T3events\Domain\Model\PerformanceStatus();
@@ -48,17 +45,13 @@ class StatusAwareDemandTraitTest extends UnitTestCase
         $this->assertEquals($status, $this->subject->getStatus());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getStatusesReturnsInitialValueForString()
     {
         $this->assertNull($this->subject->getStatuses());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setStatusesForStringSetsStatuses()
     {
         $this->subject->setStatuses('foo');
@@ -68,9 +61,7 @@ class StatusAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function isExcludeSelectesStatusesInitiallyReturnsNull()
     {
         $this->assertFalse(
@@ -78,9 +69,7 @@ class StatusAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function excludeSelectedStatusesCanBeSet()
     {
         $this->subject->setExcludeSelectedStatuses(true);

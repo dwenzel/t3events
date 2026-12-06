@@ -3,6 +3,7 @@ namespace DWenzel\T3events\Tests\Unit\Domain\Model\Dto;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\OrderAwareDemandTrait;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -36,9 +37,7 @@ class OrderAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOrderInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -46,9 +45,7 @@ class OrderAwareDemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function orderCanBeSet()
     {
         $order = 'foo|bar';

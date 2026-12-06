@@ -6,6 +6,8 @@ use DWenzel\T3events\Controller\DownloadTrait;
 use DWenzel\T3events\InvalidFileTypeException;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use TYPO3\CMS\Core\Resource\Driver\LocalDriver;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class DownloadTraitTest
@@ -31,9 +33,7 @@ class DownloadTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function localDriverCanBeInjected()
     {
         $mockLocalDriver = $this->getMockLocalDriver();
@@ -47,9 +47,9 @@ class DownloadTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \TYPO3\CMS\Core\Resource\Exception\InvalidFileNameException
      */
+    #[Test]
     public function getDownloadFileNameReturnsSanitizedFileName()
     {
         $fileName = 'foo';
@@ -70,9 +70,9 @@ class DownloadTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws \TYPO3\CMS\Core\Resource\Exception\InvalidFileNameException
      */
+    #[Test]
     public function getDownloadFileNamePrependsDate()
     {
         $date = date('Y-m-d_H-i');
@@ -118,11 +118,11 @@ class DownloadTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
-     * @dataProvider allowedFileTypesForDownloadHeadersDataProvider
      * @param $fileExtension
      * @throws InvalidFileTypeException
      */
+    #[DataProvider('allowedFileTypesForDownloadHeadersDataProvider')]
+    #[Test]
     public function sendDownloadHeadersSendsHeaderForAllowedFileTypes($fileExtension)
     {
         $fileName = 'foo';
@@ -149,10 +149,8 @@ class DownloadTraitTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider forbiddenFileTypesForDownloadHeadersDataProvider
-     */
+    #[DataProvider('forbiddenFileTypesForDownloadHeadersDataProvider')]
+    #[Test]
     public function sendDownloadHeadersDoesNotSendHeadersForForbiddenFileTypes($fileExtension)
     {
         $this->expectException(InvalidFileTypeException::class);
@@ -162,9 +160,9 @@ class DownloadTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws InvalidFileTypeException
      */
+    #[Test]
     public function sendDownloadHeadersSendsHeadersForDefaultType()
     {
         // Unknown extensions fall through to 'application/force-download' — no exception expected
@@ -173,9 +171,9 @@ class DownloadTraitTest extends UnitTestCase
     }
 
     /**
-     * @test
      * @throws InvalidFileTypeException
      */
+    #[Test]
     public function sendDownloadHeadersSetsResponse()
     {
         // sendDownloadHeaders() uses header() directly and needs no response object

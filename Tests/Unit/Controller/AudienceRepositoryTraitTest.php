@@ -5,6 +5,7 @@ namespace DWenzel\T3events\Tests\Controller;
 use DWenzel\T3events\Controller\AudienceRepositoryTrait;
 use DWenzel\T3events\Domain\Repository\AudienceRepository;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -41,9 +42,7 @@ class AudienceRepositoryTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function audienceRepositoryCanBeInjected()
     {
         /** @var AudienceRepository|\PHPUnit_Framework_MockObject_MockObject $audienceRepository */

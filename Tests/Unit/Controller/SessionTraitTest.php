@@ -16,6 +16,7 @@ use DWenzel\T3events\Controller\SessionTrait;
 use DWenzel\T3events\Session\SessionInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\Attributes\Test;
 
 class DummyClassWithNamespace
 {
@@ -45,9 +46,7 @@ class SessionTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function sessionCanBeInjected()
     {
 
@@ -61,9 +60,7 @@ class SessionTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function injectSessionSetsNamespace()
     {
         $namespace = 'foo';

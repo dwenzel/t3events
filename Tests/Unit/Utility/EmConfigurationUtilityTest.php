@@ -4,6 +4,7 @@ namespace DWenzel\T3events\Utility;
 use DWenzel\T3events\Utility\EmConfigurationUtility;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Domain\Model\Dto\EmConfiguration;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -43,9 +44,7 @@ class EmConfigurationUtilityTest extends UnitTestCase
         parent::tearDown();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function parseSettingsInitiallyReturnsEmptyArray()
     {
         $this->assertEquals(
@@ -54,9 +53,7 @@ class EmConfigurationUtilityTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getSettingsReturnsEmConfigurationWithSettings()
     {
         $emSettings = [

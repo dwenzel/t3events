@@ -18,6 +18,7 @@ namespace DWenzel\T3events\Tests\Controller;
 use DWenzel\T3events\Controller\NotificationServiceTrait;
 use DWenzel\T3events\Service\NotificationService;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 
 /**
@@ -39,9 +40,7 @@ class NotificationServiceTraitTest extends UnitTestCase
         $this->subject = $this->getMockBuilder(NotificationServiceTrait::class)->getMockForTrait();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function notificationServiceCanBeInjected()
     {
         /** @var NotificationService|\PHPUnit_Framework_MockObject_MockObject $notificationService */

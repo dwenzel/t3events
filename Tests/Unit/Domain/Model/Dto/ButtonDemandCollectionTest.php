@@ -7,6 +7,7 @@ use Nimut\TestingFramework\TestCase\UnitTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *  Copyright notice
@@ -42,9 +43,7 @@ class ButtonDemandCollectionTest extends UnitTestCase
         $this->subject = new ButtonDemandCollection();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getDemandInitiallyReturnsEmptyObjectStorage() {
         $this->assertInstanceOf(
             ObjectStorage::class,
@@ -52,9 +51,7 @@ class ButtonDemandCollectionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function demandsCanBeSet() {
         $demands = new  ObjectStorage();
         $this->subject->setDemands($demands);
@@ -64,9 +61,7 @@ class ButtonDemandCollectionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function demandCanBeAdded() {
         $demand = new ButtonDemand();
         $this->subject->addDemand($demand);
@@ -76,9 +71,7 @@ class ButtonDemandCollectionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function demandCanBeRemoved() {
         $demands = new ObjectStorage();
         $demandToBeRemoved = new ButtonDemand();
@@ -92,9 +85,7 @@ class ButtonDemandCollectionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function constructorCreatesDemandFromSettings() {
         $singleButtonConfig = [
             ButtonDemand::TABLE_KEY => 'foo',

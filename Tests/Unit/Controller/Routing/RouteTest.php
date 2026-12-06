@@ -4,6 +4,8 @@ namespace DWenzel\T3events\Tests\Controller\Routing;
 use DWenzel\T3events\Controller\Routing\Route;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * This file is part of the TYPO3 CMS project.
@@ -43,9 +45,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOriginInitialValue()
     {
         $this->assertSame(
@@ -54,9 +54,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getMethodReturnsInitialValue()
     {
         $this->assertSame(
@@ -80,10 +78,8 @@ class RouteTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @dataProvider setMethodDataProvider
-     * @test
-     */
+    #[DataProvider('setMethodDataProvider')]
+    #[Test]
     public function setMethodForStringSetsMethod($argument, $expectedValue)
     {
         $this->subject->setMethod($argument);
@@ -93,9 +89,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setMethodReturnsObject()
     {
         $this->assertSame(
@@ -104,9 +98,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOptionReturnsDefaultOptions()
     {
         $expectedOptions = [
@@ -125,9 +117,7 @@ class RouteTest extends UnitTestCase
         $this->assertSame($expectedOptions, $actualOptions);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function getOptionInitiallyReturnsNull()
     {
         $this->assertNull(
@@ -135,9 +125,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setOptionSetsOption()
     {
         $optionName = 'foo';
@@ -149,9 +137,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setOptionReturnsObject()
     {
         $this->assertSame(
@@ -160,9 +146,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setOptionsSetsOptions()
     {
         $options = [
@@ -176,9 +160,7 @@ class RouteTest extends UnitTestCase
         $this->assertSame($options, $actualOptions);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setOptionsReturnsObject()
     {
         // @extensionScannerIgnoreLine false positive: own Route::setOptions(), not a deprecated TYPO3 method
@@ -186,9 +168,7 @@ class RouteTest extends UnitTestCase
         $this->assertSame($this->subject, $result);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasOptionReturnsTrueIfOptionIsSet()
     {
         $optionName = 'foo';
@@ -199,9 +179,7 @@ class RouteTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasOptionReturnsFalseIfOptionIsNotSet()
     {
         $this->assertFalse(

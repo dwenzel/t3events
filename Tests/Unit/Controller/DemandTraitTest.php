@@ -17,6 +17,8 @@ use DWenzel\T3events\Domain\Model\Dto\VenueAwareDemandInterface;
 use DWenzel\T3events\Domain\Repository\PeriodConstraintRepositoryInterface;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class DemandTraitTest
@@ -42,9 +44,7 @@ class DemandTraitTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsGenres()
     {
         $demand = $this->getMockBuilder(PerformanceDemand::class)
@@ -58,9 +58,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsGenre()
     {
         // support for legacy field 'genre'
@@ -76,9 +74,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsVenues()
     {
         $demand = $this->getMockBuilder(PerformanceDemand::class)
@@ -92,9 +88,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsEventType()
     {
         $demand = $this->getMockBuilder(PerformanceDemand::class)
@@ -108,9 +102,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsEventLocations()
     {
         $demand = $this->getMockBuilder(PerformanceDemand::class)
@@ -124,9 +116,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsCategoryConjunction()
     {
         $demand = $this->getMockForAbstractClass(
@@ -142,9 +132,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSearch()
     {
         $fieldNames = 'foo,bar';
@@ -181,9 +169,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSortBy()
     {
         $demand = $this->getMockForAbstractClass(
@@ -199,9 +185,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSortOrder()
     {
         $demand = $this->getMockForAbstractClass(
@@ -218,9 +202,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsDefaultSortDirectionAscending()
     {
         $demand = $this->getMockForAbstractClass(
@@ -236,9 +218,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSortDirectionDescending()
     {
         $demand = $this->getMockForAbstractClass(
@@ -254,9 +234,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsStartDate()
     {
         $demand = $this->getMockBuilder(PerformanceDemand::class)->getMock();
@@ -273,9 +251,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsEndDate()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -293,9 +269,7 @@ class DemandTraitTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overWriteDemandSetsPeriodAllForInvalidStartDate()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -338,10 +312,8 @@ class DemandTraitTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider emptyOverwriteDemandKeysDataProvider
-     */
+    #[DataProvider('emptyOverwriteDemandKeysDataProvider')]
+    #[Test]
     public function overWriteDemandNeverSetsEmptyValues($key)
     {
         $method = 'set' . ucfirst($key);

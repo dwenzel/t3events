@@ -40,6 +40,9 @@ use TYPO3\CMS\Core\View\ViewInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Test case for class \DWenzel\T3events\Controller\PerformanceController.
@@ -50,8 +53,12 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  * @subpackage Events
  * @author Dirk Wenzel <wenzel@webfox01.de>
  * @author Michael Kasten <kasten@webfox01.de>
- * @coversDefaultClass \DWenzel\T3events\Controller\PerformanceController
  */
+#[CoversClass(\DWenzel\T3events\Controller\PerformanceController::class)]
+#[CoversMethod(\DWenzel\T3events\Controller\PerformanceController::class, 'injectPerformanceRepository')]
+#[CoversMethod(\DWenzel\T3events\Controller\PerformanceController::class, 'createDemandFromSettings')]
+#[CoversMethod(\DWenzel\T3events\Controller\PerformanceController::class, 'overwriteDemandObject')]
+#[CoversMethod(\DWenzel\T3events\Controller\PerformanceController::class, 'listAction')]
 class PerformanceControllerTest extends UnitTestCase
 {
     use MockObjectManagerTrait;
@@ -137,10 +144,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->_set(SI::SETTINGS, $this->settings);
     }
 
-    /**
-     * @test
-     * @covers ::injectPerformanceRepository
-     */
+    #[Test]
     public function injectPerformanceRepositorySetsPerformanceRepository()
     {
         /** @var PerformanceRepository $repository */
@@ -168,9 +172,7 @@ class PerformanceControllerTest extends UnitTestCase
             ->will(self::returnValue('performance'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeActionInitializesOverwriteDemandSession()
     {
         $this->subject = $this->getAccessibleMock(
@@ -188,10 +190,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->initializeAction();
     }
 
-    /**
-     * @test
-     * @covers ::createDemandFromSettings
-     */
+    #[Test]
     public function createDemandFromSettingsReturnsDemandObject()
     {
         $this->assertInstanceOf(
@@ -200,10 +199,7 @@ class PerformanceControllerTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsGenres()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -219,10 +215,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsVenues()
     {
         $demand = $this->getMockBuilder(PerformanceDemand::class)
@@ -235,10 +228,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsEventType()
     {
         $demand = $this->getMockBuilder(PerformanceDemand::class)->getMock();
@@ -250,10 +240,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsEventLocations()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -266,10 +253,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsCategoryConjunction()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -282,9 +266,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSearch()
     {
         $this->mockSettingsUtility();
@@ -317,10 +299,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSortBy()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -335,10 +314,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSortOrder()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -354,10 +330,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsDefaultSortDirectionAscending()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -372,10 +345,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::overwriteDemandObject
-     */
+    #[Test]
     public function overwriteDemandObjectSetsSortDirectionDescending()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -390,9 +360,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsStartDate()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -410,9 +378,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function overwriteDemandObjectSetsEndDate()
     {
         /** @var PerformanceDemand|\PHPUnit_Framework_MockObject_MockObject $demand */
@@ -430,10 +396,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->overwriteDemandObject($demand, $overwriteDemand);
     }
 
-    /**
-     * @test
-     * @covers ::listAction
-     */
+    #[Test]
     public function listActionCallsOverwriteDemandObject()
     {
         $this->subject = $this->getAccessibleMock(
@@ -470,10 +433,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->listAction([]);
     }
 
-    /**
-     * @test
-     * @covers ::listAction
-     */
+    #[Test]
     public function listActionCallsFindDemanded()
     {
         $this->subject = $this->getAccessibleMock(
@@ -517,9 +477,7 @@ class PerformanceControllerTest extends UnitTestCase
         $this->subject->listAction([]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function showActionAssignsVariables()
     {
         //$this->markTestSkipped('wrong arguments in assignMultiple');

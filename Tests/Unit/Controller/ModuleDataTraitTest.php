@@ -9,6 +9,7 @@ use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Extbase\Http\ForwardResponse;
+use PHPUnit\Framework\Attributes\Test;
 
 /***************************************************************
  *
@@ -58,9 +59,7 @@ class ModuleDataTraitTest extends UnitTestCase
             ->getMockForTrait();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function moduleDataStorageServiceCanBeInjected()
     {
         $mockService = $this->getMockModuleDataStorageService();
@@ -71,9 +70,7 @@ class ModuleDataTraitTest extends UnitTestCase
         $this->assertSame($mockService, $prop->getValue($this->subject));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function resetActionResetsAndPersistsModuleData()
     {
         $moduleKey = 'foo';
@@ -94,9 +91,7 @@ class ModuleDataTraitTest extends UnitTestCase
         $this->assertInstanceOf(ForwardResponse::class, $result);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function initializeActionMergesSettings()
     {
         $expectedSettings = ['foo'];
@@ -115,9 +110,7 @@ class ModuleDataTraitTest extends UnitTestCase
         $this->assertSame($expectedSettings, $prop->getValue($this->subject));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function moduleDataCanBeSet()
     {
         $moduleData = $this->getMockBuilder(ModuleData::class)->getMock();

@@ -13,6 +13,7 @@ namespace DWenzel\T3events\Tests\Unit\Session;
 
 use Nimut\TestingFramework\TestCase\UnitTestCase;
 use DWenzel\T3events\Session\Typo3BackendSession;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class Typo3BackendSessionTest
@@ -39,9 +40,7 @@ class Typo3BackendSessionTest extends UnitTestCase
         $this->subject->setNamespace(self::SESSION_NAMESPACE);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function constructorSetsNameSpace()
     {
         $namespace = 'foo';
@@ -53,9 +52,7 @@ class Typo3BackendSessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setNamespaceForStringSetsNamespace()
     {
         $namespace = 'foo';
@@ -67,9 +64,7 @@ class Typo3BackendSessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function setSetsData()
     {
         $value = 'foo';
@@ -82,9 +77,7 @@ class Typo3BackendSessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasReturnsInitiallyFalse()
     {
         $identifier = 'bar';
@@ -93,9 +86,7 @@ class Typo3BackendSessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function hasReturnsTrueIfIdentifierIsSet()
     {
         $value = 'foo';
@@ -107,9 +98,7 @@ class Typo3BackendSessionTest extends UnitTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function cleanEmptiesData()
     {
         $value = 'foo';
