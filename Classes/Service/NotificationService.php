@@ -61,7 +61,7 @@ class NotificationService
      */
     public function render(string $templateName, ?string $folderName = null, ?string $format = null, array $variables = []): string
     {
-        $templateView = $this->buildTemplateView($templateName, $folderName, $format);
+        $templateView = $this->buildTemplateView($templateName, $format, $folderName);
         $templateView->assignMultiple($variables);
 
         return $templateView->render();
@@ -116,7 +116,7 @@ class NotificationService
         /** @var StandaloneView $emailView */
         $emailView = GeneralUtility::makeInstance(StandaloneView::class);
         $emailView->setTemplatePathAndFilename(
-            $this->getTemplatePathAndFileName($templateName, $folderName)
+            $this->getTemplatePathAndFileName($templateName, $folderName ?? 'Email')
         );
         $emailView->setTemplateRootPaths($this->getTemplateRootPaths());
         $emailView->setPartialRootPaths($this->getPartialRootPaths());
