@@ -28,9 +28,9 @@ Period
     *upcoming*, *past* or *all*. Without a selection, the period is not
     restricted.
 
-The filter fields for genre, venue, audience and event type are shown from
-the release after 3.0.2; in 3.0.2 they are missing with the default
-configuration (see :ref:`known-problems`). The selection is
+The module *Events* also has filter fields for genre, venue, audience and
+event type, from the release after 3.0.2; in 3.0.2 they are missing with
+the default configuration (see :ref:`known-problems`). The selection is
 stored for each backend user and is still active after a new login; *reset*
 clears it. Up to 3.0.2 the selection was lost with the next request.
 
