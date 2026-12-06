@@ -70,8 +70,8 @@
             <target>alle Veranstaltungstypen</target>
         </trans-unit>
         <trans-unit id="label.allGenres" approved="yes" xml:space="preserve">
-            <source>all Products</source>
-            <target>alle Produkte</target>
+            <source>all genres</source>
+            <target>alle Genres</target>
         </trans-unit>
         <trans-unit id="label.audience" approved="yes" xml:space="preserve">
             <source>Audience</source>
