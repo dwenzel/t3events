@@ -30,6 +30,8 @@ use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\Persistence\Generic\Query;
+use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 
 /**
@@ -291,6 +293,58 @@ class EventControllerTest extends UnitTestCase
     {
         $this->view->expects($this->once())
             ->method('assignMultiple');
+
+        $this->subject->listAction();
+    }
+
+    /**
+     * maxItems, expected calls of unsetLimit
+     */
+    public static function paginatedListLimitDataProvider(): array
+    {
+        return [
+            'without maximum' => ['', 1],
+            'with maximum' => ['20', 0],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider paginatedListLimitDataProvider
+     */
+    public function listActionLimitsPaginatedListOnlyByMaximum(string $maxItems, int $expectedUnsetLimitCalls)
+    {
+        $this->subject->_set(SI::SETTINGS, [
+            'maxItems' => $maxItems,
+            'event' => ['list' => ['paginate' => '1', 'itemsPerPage' => '5']],
+        ]);
+        // query of the pages of the paginator
+        $pageQuery = $this->getMockBuilder(QueryInterface::class)->getMockForAbstractClass();
+        $pageQuery->method('setLimit')->willReturnSelf();
+        $pageQuery->method('setOffset')->willReturnSelf();
+        $pageQuery->method('execute')->willReturn($this->getMockBuilder(QueryResultInterface::class)->getMock());
+        $unlimitedResult = $this->getMockBuilder(QueryResultInterface::class)->getMock();
+        $unlimitedResult->method('getQuery')->willReturn($pageQuery);
+        $query = $this->getMockBuilder(Query::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getLimit', 'unsetLimit', 'execute'])
+            ->getMock();
+        $query->method('getLimit')->willReturn(100);
+        $query->expects($this->exactly($expectedUnsetLimitCalls))->method('unsetLimit');
+        $query->method('execute')->willReturn($unlimitedResult);
+        $limitedResult = $this->getMockBuilder(QueryResultInterface::class)->getMock();
+        $limitedResult->method('getQuery')->willReturn($query);
+        $this->eventRepository = $this->getMockBuilder(EventRepository::class)
+            ->onlyMethods(['findDemanded'])
+            ->disableOriginalConstructor()
+            ->getMock();
+        $this->eventRepository->method('findDemanded')->willReturn($limitedResult);
+        $this->subject->_set('eventRepository', $this->eventRepository);
+        $expectedEvents = $expectedUnsetLimitCalls > 0 ? $unlimitedResult : $limitedResult;
+
+        $this->view->expects($this->once())
+            ->method('assignMultiple')
+            ->with($this->callback(fn(array $variables) => $variables['events'] === $expectedEvents));
 
         $this->subject->listAction();
     }
