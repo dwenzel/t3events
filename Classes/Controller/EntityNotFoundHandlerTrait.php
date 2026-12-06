@@ -3,12 +3,15 @@
 namespace DWenzel\T3events\Controller;
 
 use DWenzel\T3events\Utility\SettingsInterface as SI;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Http\ForwardResponse;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Property\Exception as PropertyException;
+use TYPO3\CMS\Frontend\Controller\ErrorController;
+use TYPO3\CMS\Frontend\Page\PageAccessFailureReasons;
 
 /**
  * Class EntityNotFoundHandlerTrait
@@ -42,10 +45,11 @@ trait EntityNotFoundHandlerTrait
                     || ($exception instanceof PropertyException\InvalidSourceException))
                 && $request instanceof Request
             ) {
-                $controllerName = lcfirst($request->getControllerName());
-                $actionName = $request->getControllerActionName();
-                if (isset($this->settings[$controllerName][$actionName][SI::ERROR_HANDLING])) {
-                    $configuration = $this->settings[$controllerName][$actionName][SI::ERROR_HANDLING];
+                $configuration = $this->getErrorHandlingConfiguration(
+                    lcfirst($request->getControllerName()),
+                    $request->getControllerActionName()
+                );
+                if ($configuration !== null) {
                     $response = $this->handleEntityNotFoundError($configuration);
                     if ($response !== null) {
                         return $response;
@@ -54,6 +58,25 @@ trait EntityNotFoundHandlerTrait
             }
             throw $exception;
         }
+    }
+
+    /**
+     * Error handling configuration of the action:
+     * settings.<controller>.<action>.errorHandling. The show action falls back
+     * to settings.<controller>.detail.errorHandling.
+     */
+    protected function getErrorHandlingConfiguration(string $controllerName, string $actionName): ?string
+    {
+        $settings = $this->settings[$controllerName] ?? [];
+        if (!is_array($settings)) {
+            return null;
+        }
+        $configuration = $settings[$actionName][SI::ERROR_HANDLING] ?? null;
+        if ($configuration === null && $actionName === 'show') {
+            $configuration = $settings['detail'][SI::ERROR_HANDLING] ?? null;
+        }
+
+        return is_scalar($configuration) ? (string)$configuration : null;
     }
 
     /**
@@ -117,8 +140,26 @@ trait EntityNotFoundHandlerTrait
                         ->withExtensionName($params[SI::FORWARD][SI::KEY_EXTENSION_NAME])
                         ->withArguments($params[SI::FORWARD][SI::ARGUMENTS]);
                 }
+                if ($configuration[0] === 'pageNotFoundHandler') {
+                    $this->pageNotFound();
+                }
         }
         return null;
+    }
+
+    /**
+     * Ends the request with the "page not found" handling of the site (404).
+     *
+     * @throws PropagateResponseException
+     */
+    protected function pageNotFound(): never
+    {
+        $response = GeneralUtility::makeInstance(ErrorController::class)->pageNotFoundAction(
+            $this->request,
+            $this->getEntityNotFoundMessage(),
+            ['code' => PageAccessFailureReasons::PAGE_NOT_FOUND]
+        );
+        throw new PropagateResponseException($response, 1796371200);
     }
 
     /**
