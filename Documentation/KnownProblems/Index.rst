@@ -39,6 +39,10 @@ Known problems of 4.0 and their issues on GitHub:
             *Record storage page*.
         -   Fixed in the next 4.0.x release, see
             `#155 <https://github.com/dwenzel/t3events/issues/155>`__
+    *   -   Paginated lists ignore *Items count (max)* and count at most
+            1000 records.
+        -   Fixed in the next 4.0.x release, see
+            `#239 <https://github.com/dwenzel/t3events/issues/239>`__
     *   -   Combined plugin *Events* without settings; order of the upgrade
             wizards not enforced.
         -   Fixed in the next 4.0.x release (wizard

@@ -20,7 +20,6 @@ use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
-use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use DWenzel\T3events\Domain\Factory\Dto\EventDemandFactory;
 use DWenzel\T3events\Domain\Model\Dto\SearchFactory;
 use DWenzel\T3events\Domain\Model\Event;
@@ -44,7 +43,8 @@ use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 class EventController extends ActionController
 {
     use DemandTrait, EntityNotFoundHandlerTrait, FilterableControllerTrait, FilterListTrait,
-        ICalendarResponseTrait, OverwriteDemandSessionTrait, SettingsUtilityTrait, SearchTrait, TranslateTrait;
+        ICalendarResponseTrait, OverwriteDemandSessionTrait, PaginatorTrait, SettingsUtilityTrait, SearchTrait,
+        TranslateTrait;
 
     /** @deprecated since 4.0, the quick menu was removed; will be removed in 5.0 */
     const EVENT_QUICK_MENU_ACTION = 'quickMenuAction';
@@ -106,7 +106,7 @@ class EventController extends ActionController
 
         if (!empty($this->settings['event']['list']['paginate'])) {
             $itemsPerPage = (int)($this->settings['event']['list']['itemsPerPage'] ?? 5);
-            $paginator = new QueryResultPaginator($events, $currentPage, $itemsPerPage);
+            $paginator = $this->createPaginator($events, $this->settings, $currentPage, $itemsPerPage);
             $templateVariables['paginator'] = $paginator;
             $templateVariables['pagination'] = new SimplePagination($paginator);
         }
@@ -145,7 +145,7 @@ class EventController extends ActionController
         $events = $this->eventRepository->findDemanded($demand);
 
         $itemsPerPage = (int)($this->settings['event']['list']['itemsPerPage'] ?? 5);
-        $paginator = new QueryResultPaginator($events, max(1, $currentPage), $itemsPerPage > 0 ? $itemsPerPage : 5);
+        $paginator = $this->createPaginator($events, $this->settings, $currentPage, $itemsPerPage > 0 ? $itemsPerPage : 5);
         $templateVariables = [
             'events' => $events,
             'demand' => $demand,

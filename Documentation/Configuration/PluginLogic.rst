@@ -335,9 +335,10 @@ an event with several performances appears once.
 Limit and pagination
 ====================
 
-*Items count (max)* limits the number of records of a list that is not
-paginated. Without a value the limit is 1000. Paginated lists are not limited:
-the page browser sets the limit and offset of each page itself.
+*Items count (max)* limits the number of records of a list, also of a
+paginated list: the page browser divides these records into pages. Without a
+value the limit of a list that is not paginated is 1000; a paginated list is
+not limited.
 
 Event lists are paginated if ``settings.event.list.paginate`` is set
 (default ``1``) with ``settings.event.list.itemsPerPage`` items per page
