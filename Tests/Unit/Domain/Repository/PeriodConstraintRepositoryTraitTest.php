@@ -448,6 +448,54 @@ class PeriodConstraintRepositoryTraitTest extends UnitTestCase
     }
 
     /**
+     * periodType, periodStart, periodDuration, expected first day, expected first day after the range
+     */
+    public static function specificRangeDataProvider(): array
+    {
+        $timeZone = new \DateTimeZone(date_default_timezone_get());
+        $date = static fn(string $modifier): \DateTime => new \DateTime($modifier, $timeZone);
+
+        return [
+            'last month' => ['byMonth', -1, 1, $date('first day of last month 00:00'), $date('first day of this month 00:00')],
+            'this and next month' => ['byMonth', 0, 2, $date('first day of this month 00:00'), $date('first day of +2 month 00:00')],
+            'next 7 days' => ['byDay', 0, 7, $date('today'), $date('today +7 day')],
+            'from yesterday, 3 days' => ['byDay', -1, 3, $date('yesterday'), $date('today +2 day')],
+            'last year' => ['byYear', -1, 1, $date('first day of january last year 00:00'), $date('first day of january this year 00:00')],
+        ];
+    }
+
+    /**
+     * The range starts at the shifted start and lasts the given duration;
+     * the first day after the range is not included.
+     *
+     * @test
+     * @dataProvider specificRangeDataProvider
+     */
+    public function createPeriodConstraintsCountsSpecificRangeFromShiftedStart(
+        string $periodType,
+        int $periodStart,
+        int $periodDuration,
+        \DateTime $expectedStart,
+        \DateTime $expectedFirstDayAfter
+    ) {
+        $this->demand->method('getPeriod')->willReturn(SI::SPECIFIC);
+        $this->demand->method('getPeriodType')->willReturn($periodType);
+        $this->demand->method('getPeriodStart')->willReturn($periodStart);
+        $this->demand->method('getPeriodDuration')->willReturn($periodDuration);
+        $this->demand->method('getStartDateField')->willReturn(self::START_DATE_FIELD);
+        $this->query->expects($this->once())
+            ->method('greaterThanOrEqual')
+            ->with(self::START_DATE_FIELD, $expectedStart->getTimestamp())
+            ->willReturn($this->mockConstraint);
+        $this->query->expects($this->once())
+            ->method('lessThanOrEqual')
+            ->with(self::START_DATE_FIELD, $expectedFirstDayAfter->getTimestamp() - 1)
+            ->willReturn($this->mockConstraint);
+
+        $this->subject->createPeriodConstraints($this->query, $this->demand);
+    }
+
+    /**
      * @param array $methods Methods to mock
      * @return PeriodAwareDemandInterface|MockObject
      */
