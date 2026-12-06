@@ -44,8 +44,8 @@ Backend modules
     Extbase's default storage page; the button *New Event* does not know a
     target page.
 
-Fixed after 3.0.2
-=================
+Fixed in 3.0.3
+==============
 
 ..  list-table::
     :header-rows: 1
