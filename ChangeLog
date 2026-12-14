@@ -1,3 +1,8 @@
+2026-12-14         [RELEASE] Release of t3events 2.0.5 (Dirk Wenzel)
+2026-12-06 1d20dae [TASK] Apply Rector to the access check (Dirk Wenzel)
+2026-12-03 720519a [TASK] Read the backend user in one place (Dirk Wenzel)
+2026-12-03 98fb15c [SECURITY] Check page access in the backend modules (Dirk Wenzel)
+2026-11-16 e3c9dc0 [SECURITY] Do not overwrite storage pages and limit by request arguments (Dirk Wenzel)
 2026-12-06         [RELEASE] Release of t3events 2.0.4 (Dirk Wenzel)
 2026-12-06 26bfbb4 [BUGFIX] Render the events of the event list (Dirk Wenzel)
 2026-12-06 35c7d60 [TASK] rector.php without PHP 8 syntax (Dirk Wenzel)
