@@ -42,6 +42,7 @@ use DWenzel\T3events\Controller\SettingsUtilityTrait;
 use DWenzel\T3events\Controller\SignalTrait;
 use DWenzel\T3events\Controller\TranslateTrait;
 use DWenzel\T3events\Controller\VenueRepositoryTrait;
+use DWenzel\T3events\Domain\Model\Dto\AbstractDemand;
 use DWenzel\T3events\Domain\Model\Dto\ButtonDemand;
 use DWenzel\T3events\Domain\Model\Dto\DemandInterface;
 use DWenzel\T3events\Domain\Model\Event;
@@ -201,6 +202,11 @@ class EventController extends AbstractBackendController implements FilterableCon
     {
         $demand = $this->eventDemandFactory->createFromSettings($this->settings);
         $this->overwriteDemandObject($demand, $overwriteDemand);
+        // Only pages the backend user has access to. The Extbase query settings
+        // contain the requested page unchecked, so the demand overrides them.
+        if ($demand instanceof AbstractDemand) {
+            $demand->setStoragePages($this->getStoragePages());
+        }
         $this->moduleData->setDemand($demand);
 
         return $demand;
@@ -213,7 +219,7 @@ class EventController extends AbstractBackendController implements FilterableCon
      */
     protected function findListRecords(DemandInterface $demand): QueryResultInterface|array
     {
-        // The query is restricted to the storage pages by the Extbase query settings
+        // The demand is restricted to the accessible storage pages (createListDemand())
         if ($this->getStoragePages() === '') {
             return [];
         }
