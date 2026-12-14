@@ -15,6 +15,7 @@ namespace DWenzel\T3events\Tests\Unit\Controller\Backend;
  * The TYPO3 project - inspiring people to share!
  */
 
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use DWenzel\T3events\Controller\Backend\EventController;
 use DWenzel\T3events\Domain\Factory\Dto\EventDemandFactory;
 use DWenzel\T3events\Domain\Model\Dto\DemandInterface;
@@ -81,16 +82,20 @@ class EventControllerTest extends UnitTestCase
     /**
      * set up
      */
+    protected bool $hasAccessiblePages = true;
+
     public function setUp(): void
     {
         parent::setUp();
         $mockResponse = $this->getMockBuilder(ResponseInterface::class)->getMockForAbstractClass();
         $this->subject = $this->getAccessibleMock(
             EventController::class,
-            ['emitSignal', 'getFilterOptions', 'overwriteDemandObject', 'addFlashMessage', 'translate', 'callStatic', 'renderWithModuleTemplate'],
+            ['emitSignal', 'getFilterOptions', 'overwriteDemandObject', 'addFlashMessage', 'translate', 'callStatic', 'renderWithModuleTemplate', 'restrictDemandToAccessiblePages'],
             [], '', false
         );
         $this->subject->method('renderWithModuleTemplate')->willReturn($mockResponse);
+        $this->subject->method('restrictDemandToAccessiblePages')
+            ->willReturnCallback(fn(): bool => $this->hasAccessiblePages);
         $this->view = $this->getMockForAbstractClass(
             ViewInterface::class
         );
@@ -362,5 +367,36 @@ class EventControllerTest extends UnitTestCase
             $this->configurationManager,
             $this->subject->getConfigurationManager()
         );
+    }
+
+    /**
+     * @test
+     */
+    public function listActionFindsEventsWithAccessibleStoragePages()
+    {
+        $this->mockCreateDemandFromSettings();
+        $this->subject->expects($this->once())
+            ->method('restrictDemandToAccessiblePages');
+        $this->subject->_get('eventRepository')->expects($this->once())
+            ->method('findDemanded');
+
+        $this->subject->listAction();
+    }
+
+    /**
+     * @test
+     */
+    public function listActionDoesNotFindEventsWithoutAccessibleStoragePages()
+    {
+        $this->hasAccessiblePages = false;
+        $this->mockCreateDemandFromSettings();
+        $this->subject->_get('eventRepository')->expects($this->never())
+            ->method('findDemanded');
+        $this->subject->method('translate')->willReturnArgument(0);
+        $this->subject->expects($this->once())
+            ->method('addFlashMessage')
+            ->with('message.noPageAccess.text', 'message.noPageAccess.title', ContextualFeedbackSeverity::INFO);
+
+        $this->subject->listAction();
     }
 }

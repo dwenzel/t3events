@@ -120,12 +120,22 @@ class EventController extends AbstractBackendController implements FilterableCon
         }
 
         $this->overwriteDemandObject($demand, $overwriteDemand);
+        $hasStoragePages = $this->restrictDemandToAccessiblePages($demand);
         $this->moduleData->setDemand($demand);
 
-        $events = $this->eventRepository->findDemanded($demand);
+        if (!$hasStoragePages) {
+            $events = [];
+            $this->addFlashMessage(
+                $this->translate('message.noPageAccess.text'),
+                $this->translate('message.noPageAccess.title'),
+                ContextualFeedbackSeverity::INFO
+            );
+        } else {
+            $events = $this->eventRepository->findDemanded($demand);
+        }
 
-        if (($events instanceof QueryResultInterface && !$events->count())
-            || !count($events)
+        if ($hasStoragePages && (($events instanceof QueryResultInterface && !$events->count())
+            || !count($events))
         ) {
             $this->addFlashMessage(
                 $this->translate('message.noEventFound.text'),
