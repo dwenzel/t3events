@@ -11,6 +11,8 @@ use DWenzel\T3events\Domain\Repository\PerformanceRepository;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\MockObject\AccessibleMockObjectInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use PHPUnit\Framework\MockObject\MockObject;
+use TYPO3\CMS\Core\Messaging\FlashMessage;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Extbase\Mvc\View\ViewInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
@@ -59,6 +61,16 @@ class ScheduleControllerTest extends UnitTestCase
     /**
      * set up
      */
+    /**
+     * @var bool
+     */
+    protected $hasAccessiblePages = true;
+
+    /**
+     * @var PerformanceRepository|MockObject
+     */
+    protected $performanceRepository;
+
     protected function setUp(): void
     {
         $this->subject = $this->getMockBuilder(ScheduleController::class)
@@ -67,10 +79,15 @@ class ScheduleControllerTest extends UnitTestCase
                     'createDemandFromSettings',
                     'emitSignal',
                     'getFilterOptions',
-                    'overwriteDemandObject'
+                    'overwriteDemandObject',
+                    'restrictDemandToAccessiblePages',
+                    'addFlashMessage',
+                    'translate',
                 ])
             ->disableOriginalConstructor()
             ->getMock();
+        $this->subject->method('restrictDemandToAccessiblePages')
+            ->willReturnCallback(fn(): bool => $this->hasAccessiblePages);
         $this->view = $this->getMockForAbstractClass(
             ViewInterface::class
         );
@@ -96,6 +113,7 @@ class ScheduleControllerTest extends UnitTestCase
             $this->moduleData
         );
         $this->subject->injectPerformanceRepository($mockPerformanceRepository);
+        $this->performanceRepository = $mockPerformanceRepository;
         /** @var PerformanceDemandFactory|\PHPUnit_Framework_MockObject_MockObject performanceDemandFactory */
         $this->performanceDemandFactory = $this->getMockBuilder(PerformanceDemandFactory::class)
             ->setMethods(['createFromSettings'])->getMock();
@@ -206,6 +224,35 @@ class ScheduleControllerTest extends UnitTestCase
         // can not match expectedTemplateVariables as soon as method 'emitSignal' is called.
         $this->view->expects($this->once())
             ->method('assignMultiple');
+        $this->subject->listAction();
+    }
+
+    /**
+     * @test
+     */
+    public function listActionFindsPerformancesWithAccessibleStoragePages()
+    {
+        $this->subject->expects($this->once())
+            ->method('restrictDemandToAccessiblePages');
+        $this->performanceRepository->expects($this->once())
+            ->method('findDemanded');
+
+        $this->subject->listAction();
+    }
+
+    /**
+     * @test
+     */
+    public function listActionDoesNotFindPerformancesWithoutAccessibleStoragePages()
+    {
+        $this->hasAccessiblePages = false;
+        $this->performanceRepository->expects($this->never())
+            ->method('findDemanded');
+        $this->subject->method('translate')->willReturnArgument(0);
+        $this->subject->expects($this->once())
+            ->method('addFlashMessage')
+            ->with('message.noPageAccess.text', 'message.noPageAccess.title', FlashMessage::INFO);
+
         $this->subject->listAction();
     }
 }

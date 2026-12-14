@@ -25,6 +25,7 @@ use DWenzel\T3events\Service\ModuleDataStorageService;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use Nimut\TestingFramework\MockObject\AccessibleMockObjectInterface;
 use Nimut\TestingFramework\TestCase\UnitTestCase;
+use TYPO3\CMS\Core\Messaging\FlashMessage;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Core\FormProtection\FormProtectionFactory;
@@ -89,13 +90,20 @@ class EventControllerTest extends UnitTestCase
     /**
      * set up
      */
+    /**
+     * @var bool
+     */
+    protected $hasAccessiblePages = true;
+
     protected function setUp(): void
     {
         $this->subject = $this->getAccessibleMock(
             EventController::class,
-            ['emitSignal', 'getFilterOptions', 'overwriteDemandObject', 'addFlashMessage', 'translate', 'callStatic'],
+            ['emitSignal', 'getFilterOptions', 'overwriteDemandObject', 'addFlashMessage', 'translate', 'callStatic', 'restrictDemandToAccessiblePages'],
             [$this->createMock(ModuleDataStorageService::class)]
         );
+        $this->subject->method('restrictDemandToAccessiblePages')
+            ->willReturnCallback(fn(): bool => $this->hasAccessiblePages);
         $this->view = $this->getMockForAbstractClass(
             ViewInterface::class
         );
@@ -374,5 +382,36 @@ class EventControllerTest extends UnitTestCase
             $this->configurationManager,
             $this->subject->getConfigurationManager()
         );
+    }
+
+    /**
+     * @test
+     */
+    public function listActionFindsEventsWithAccessibleStoragePages()
+    {
+        $this->mockCreateDemandFromSettings();
+        $this->subject->expects($this->once())
+            ->method('restrictDemandToAccessiblePages');
+        $this->subject->_get('eventRepository')->expects($this->once())
+            ->method('findDemanded');
+
+        $this->subject->listAction();
+    }
+
+    /**
+     * @test
+     */
+    public function listActionDoesNotFindEventsWithoutAccessibleStoragePages()
+    {
+        $this->hasAccessiblePages = false;
+        $this->mockCreateDemandFromSettings();
+        $this->subject->_get('eventRepository')->expects($this->never())
+            ->method('findDemanded');
+        $this->subject->method('translate')->willReturnArgument(0);
+        $this->subject->expects($this->once())
+            ->method('addFlashMessage')
+            ->with('message.noPageAccess.text', 'message.noPageAccess.title', FlashMessage::INFO);
+
+        $this->subject->listAction();
     }
 }

@@ -42,6 +42,7 @@ use DWenzel\T3events\Utility\SettingsInterface as SI;
 use TYPO3\CMS\Backend\View\BackendTemplateView;
 use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
+use TYPO3\CMS\Core\Pagination\ArrayPaginator;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
@@ -60,7 +61,7 @@ class EventController extends AbstractBackendController implements FilterableCon
         FilterableControllerTrait, FormTrait, GenreRepositoryTrait,
         ModuleDataTrait, NotificationRepositoryTrait, NotificationServiceTrait,
         PersistenceManagerTrait, SearchTrait, SettingsUtilityTrait, SignalTrait,
-        TranslateTrait, VenueRepositoryTrait;
+        TranslateTrait, VenueRepositoryTrait, PageAccessTrait;
 
     const LIST_ACTION = 'listAction';
     const EXTENSION_KEY = 't3events';
@@ -114,12 +115,22 @@ class EventController extends AbstractBackendController implements FilterableCon
         }
 
         $this->overwriteDemandObject($demand, $overwriteDemand);
+        $hasStoragePages = $this->restrictDemandToAccessiblePages($demand);
         $this->moduleData->setDemand($demand);
 
-        $events = $this->eventRepository->findDemanded($demand);
+        if ($hasStoragePages) {
+            $events = $this->eventRepository->findDemanded($demand);
+        } else {
+            $events = [];
+            $this->addFlashMessage(
+                $this->translate('message.noPageAccess.text'),
+                $this->translate('message.noPageAccess.title'),
+                FlashMessage::INFO
+            );
+        }
 
-        if (($events instanceof QueryResultInterface && !$events->count())
-            || !count($events)
+        if ($hasStoragePages && (($events instanceof QueryResultInterface && !$events->count())
+            || !count($events))
         ) {
             $this->addFlashMessage(
                 $this->translate('message.noEventFound.text'),
@@ -138,7 +149,11 @@ class EventController extends AbstractBackendController implements FilterableCon
         
         $currentPage = max(1, $this->request->hasArgument('currentPage') ? (int)$this->request->getArgument('currentPage') : 1);
         #$paginator = new ArrayPaginator($contacts->toArray(), $currentPage, $itemsPerPage);
-        $paginator = GeneralUtility::makeInstance(QueryResultPaginator::class, $events, $currentPage, $itemsPerPage, (int)($this->settings['limit'] ?? 0), (int)($this->settings['offset'] ?? 0));
+        if ($events instanceof QueryResultInterface) {
+            $paginator = GeneralUtility::makeInstance(QueryResultPaginator::class, $events, $currentPage, $itemsPerPage, (int)($this->settings['limit'] ?? 0), (int)($this->settings['offset'] ?? 0));
+        } else {
+            $paginator = GeneralUtility::makeInstance(ArrayPaginator::class, $events, $currentPage, $itemsPerPage);
+        }
         $paginationClass = $paginationConfiguration['class'] ?? NumberedPagination::class;
         #$pagination = new SimplePagination($paginator);
         $pagination = $this->getPagination($paginationClass, $maximumNumberOfLinks, $paginator);

@@ -9,9 +9,12 @@ use DWenzel\T3events\Pagination\NumberedPagination;
 use DWenzel\T3events\Utility\SettingsInterface as SI;
 use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Messaging\FlashMessage;
+use TYPO3\CMS\Core\Pagination\ArrayPaginator;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
+use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\SignalSlot\Exception\InvalidSlotException;
 use TYPO3\CMS\Extbase\SignalSlot\Exception\InvalidSlotReturnException;
 
@@ -20,7 +23,7 @@ use TYPO3\CMS\Extbase\SignalSlot\Exception\InvalidSlotReturnException;
  */
 class ScheduleController extends PerformanceController
 {
-    use ModuleDataTrait, FormTrait, SettingsUtilityTrait;
+    use ModuleDataTrait, FormTrait, SettingsUtilityTrait, PageAccessTrait;
 
     /**
      * Load and persist module data
@@ -62,7 +65,16 @@ class ScheduleController extends PerformanceController
 
         $this->overwriteDemandObject($demand, $overwriteDemand);
 
-        $performances = $this->performanceRepository->findDemanded($demand);
+        if ($this->restrictDemandToAccessiblePages($demand)) {
+            $performances = $this->performanceRepository->findDemanded($demand);
+        } else {
+            $performances = [];
+            $this->addFlashMessage(
+                $this->translate('message.noPageAccess.text'),
+                $this->translate('message.noPageAccess.title'),
+                FlashMessage::INFO
+            );
+        }
 
         // pagination
         $paginationConfiguration = $this->settings['event']['list']['paginate'] ?? [];
@@ -71,7 +83,11 @@ class ScheduleController extends PerformanceController
         
         $currentPage = max(1, $this->request->hasArgument('currentPage') ? (int)$this->request->getArgument('currentPage') : 1);
         #$paginator = new ArrayPaginator($contacts->toArray(), $currentPage, $itemsPerPage);
-        $paginator = GeneralUtility::makeInstance(QueryResultPaginator::class, $performances, $currentPage, $itemsPerPage, (int)($this->settings['limit'] ?? 0), (int)($this->settings['offset'] ?? 0));
+        if ($performances instanceof QueryResultInterface) {
+            $paginator = GeneralUtility::makeInstance(QueryResultPaginator::class, $performances, $currentPage, $itemsPerPage, (int)($this->settings['limit'] ?? 0), (int)($this->settings['offset'] ?? 0));
+        } else {
+            $paginator = GeneralUtility::makeInstance(ArrayPaginator::class, $performances, $currentPage, $itemsPerPage);
+        }
         $paginationClass = $paginationConfiguration['class'] ?? NumberedPagination::class;
         #$pagination = new SimplePagination($paginator);
         $pagination = $this->getPagination($paginationClass, $maximumNumberOfLinks, $paginator);
@@ -80,7 +96,7 @@ class ScheduleController extends PerformanceController
         $templateVariables = [
             'paginator' => $paginator,
             'pagination' => $pagination,
-            'performances' => $this->performanceRepository->findDemanded($demand),
+            'performances' => $performances,
             SI::OVERWRITE_DEMAND => $overwriteDemand,
             'demand' => $demand,
             SI::SETTINGS => $this->settings,

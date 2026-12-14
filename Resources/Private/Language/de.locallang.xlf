@@ -550,6 +550,14 @@
             <target>Titel</target>
         </trans-unit>
 
+        <trans-unit id="message.noPageAccess.title" xml:space="preserve">
+            <source>No accessible storage page</source>
+            <target>Keine zugängliche Datensatzseite</target>
+        </trans-unit>
+        <trans-unit id="message.noPageAccess.text" xml:space="preserve">
+            <source>You have no access to the page with the records. Ask an administrator for access or to configure the storage page of the module (module.tx_t3events.persistence.storagePid).</source>
+            <target>Sie haben keinen Zugriff auf die Seite mit den Datensätzen. Bitten Sie eine Administratorin oder einen Administrator um Zugriff oder um die Konfiguration der Datensatzseite des Moduls (module.tx_t3events.persistence.storagePid).</target>
+        </trans-unit>
         <trans-unit id="message.noEventFound.title" xml:space="preserve">
             <source>No event found</source>
             <target>Keine Veranstaltungen</target>
