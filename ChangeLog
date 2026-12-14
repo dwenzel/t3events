@@ -1,3 +1,7 @@
+2026-12-14         [RELEASE] Release of t3events 3.0.4 (Dirk Wenzel)
+2026-12-03 709e28d [TASK] Read the backend user in one place (Dirk Wenzel)
+2026-12-03 89004c8 [SECURITY] Check page access in the backend modules (Dirk Wenzel)
+2026-11-16 4737b65 [SECURITY] Do not overwrite storage pages and limit by request arguments (Dirk Wenzel)
 2026-12-06         [RELEASE] Release of t3events 3.0.3 (Dirk Wenzel)
 2026-12-06 dfeacb2 [DOC] Name the version 3.0.3 in the docs (Dirk Wenzel)
 2026-12-06 79b86c2 [DOC] Filter fields of the module Events (Dirk Wenzel)
